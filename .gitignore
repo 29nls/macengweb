@@ -15,6 +15,10 @@ dist/
 
 .PresenceWidget.jsx
 
+# Database & uploads lokal (SQLite)
+server/data/
+server/uploads/
+
 # Local tooling state
 .freebuff/
 

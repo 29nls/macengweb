@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
-import { supabase } from "../../supabase";
+import { api } from "../../api";
 import {
   MessageSquare,
   Pin,
@@ -32,16 +32,12 @@ export default function Comments() {
 
   const fetchComments = async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from("portfolio_comments")
-      .select("*")
-      .order("is_pinned", { ascending: false })
-      .order("created_at", { ascending: false });
-    if (error) {
+    try {
+      const data = await api.get("/api/comments");
+      setComments(data || []);
+    } catch (error) {
       // Pertahankan data lama saat gagal, jangan ganti dengan kosong.
       console.error("Failed to load comments:", error.message);
-    } else {
-      setComments(data || []);
     }
     setLoading(false);
   };
@@ -56,11 +52,9 @@ export default function Comments() {
   }, [filter, search]);
 
   const pin = async (id, value) => {
-    const { error } = await supabase
-      .from("portfolio_comments")
-      .update({ is_pinned: value })
-      .eq("id", id);
-    if (error) {
+    try {
+      await api.patch(`/api/comments/${id}/pin`, { is_pinned: value });
+    } catch (error) {
       console.error("Failed to update pin status:", error);
       alert(`Failed to update pin status: ${error.message}`);
     }
@@ -69,11 +63,9 @@ export default function Comments() {
 
   const remove = async (id) => {
     if (!confirm("Delete this comment?")) return;
-    const { error } = await supabase
-      .from("portfolio_comments")
-      .delete()
-      .eq("id", id);
-    if (error) {
+    try {
+      await api.del(`/api/comments/${id}`);
+    } catch (error) {
       console.error("Failed to delete comment:", error);
       alert(`Failed to delete comment: ${error.message}`);
     }

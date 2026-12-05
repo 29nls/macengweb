@@ -2,11 +2,25 @@
 
 Hello everyone\! 👋
 
-Let me introduce myself, I'm **Eki Zulfar Rachman**. On this occasion, I'd like to share the portfolio website project that I've developed. built with React and Supabase, featuring a public-facing site and an admin dashboard.
+Let me introduce myself, I'm **Maceng**. On this occasion, I'd like to share the portfolio website project that I've developed. built with React and Supabase, featuring a public-facing site and an admin dashboard.
 
-**Live Demo:** [https://ekizr.com](https://ekizr.com)
+**Live Demo:** [https://maceng.my.id](https://maceng.my.id)
 
 ---
+
+## Stack (lokal)
+
+Frontend React + Vite, backend API kecil di `server/` (Hono + better-sqlite3), DB file `server/data/maceng.db`, upload ke `server/uploads/`.
+
+```bash
+npm run server   # API di :3001
+npm run dev      # Vite di :5173 (proxy /api & /uploads ke :3001)
+npm start        # build dist/ lalu sajikan semuanya dari :3001
+```
+
+Admin default: `maceng@local.dev` / `maceng123` (ubah di tabel `users`).
+
+> Bagian Supabase di bawah adalah dokumentasi lama; aplikasi tidak lagi memakainya.
 
 ## 🛠️ Tech Stack
 
@@ -42,8 +56,8 @@ This project is built using modern web technologies:
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/EkiZR/Portofolio_V5.git
-cd Portofolio_V5
+git clone https://discord.com/users/879164703878807612/maceng.git
+cd maceng
 npm install
 ```
 
@@ -262,8 +276,8 @@ INSERT INTO public.portfolio_comments (
   created_at
 )
 SELECT
-  'developed by ekizr. This project is open-source and free to use.',
-  'ekizr',
+  'developed by maceng. This project is open-source and free to use.',
+  'maceng',
   'https://egwzigagwyrmwjsrebzx.supabase.co/storage/v1/object/public/profile-images/profile-images/1771939421615_xx2q8hgya6e.jpeg',
   true,
   now()
@@ -328,8 +342,8 @@ Upload the contents of the `dist/` folder to your hosting provider.
 
 ## Credits & Contact
 
-**Eki Zulfar Rachman**  
-Website: [eki.my.id](https://ekizr.com) · GitHub: [EkiZR](https://github.com/EkiZR)
+**Maceng**  
+Website: [maceng.my.id](https://maceng.my.id) · GitHub: [Maceng](https://discord.com/users/879164703878807612)
 
 Thanks to [LottieFiles](https://lottiefiles.com/free-animation/coding-NWhbxMOVgP) and Claude.
 

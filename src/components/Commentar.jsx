@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { MessageCircle, UserCircle2, Loader2, AlertCircle, Send, ImagePlus, X, Pin } from 'lucide-react';
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { supabase, isPlaceholderConfig } from '../supabase';
+import { api } from '../api';
 
 
 const Comment = memo(({ comment, formatDate, isPinned = false }) => (
@@ -68,6 +68,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
     const [userName, setUserName] = useState('');
     const [imagePreview, setImagePreview] = useState(null);
     const [imageFile, setImageFile] = useState(null);
+    const [honeypot, setHoneypot] = useState('');
     const textareaRef = useRef(null);
     const fileInputRef = useRef(null);
 
@@ -107,15 +108,18 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
     const handleSubmit = useCallback((e) => {
         e.preventDefault();
         if (!newComment.trim() || !userName.trim()) return;
-        
-        onSubmit({ newComment, userName, imageFile });
+
+        // Honeypot terisi = bot. diam-diam tolak.
+        if (honeypot) return;
+
+        onSubmit({ newComment, userName, imageFile, honeypot });
         setNewComment('');
         setUserName('');
         setImagePreview(null);
         setImageFile(null);
         if (fileInputRef.current) fileInputRef.current.value = '';
         if (textareaRef.current) textareaRef.current.style.height = 'auto';
-    }, [newComment, userName, imageFile, onSubmit]);
+    }, [newComment, userName, imageFile, honeypot, onSubmit]);
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -200,6 +204,18 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
                 </div>
             </div>
 
+            <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}>
+                <label htmlFor="hp-website">Website</label>
+                <input
+                    id="hp-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                />
+            </div>
+
             <button
                 type="submit"
                 disabled={isSubmitting}
@@ -244,20 +260,9 @@ const Komentar = () => {
     useEffect(() => {
         const fetchPinnedComment = async () => {
             try {
-                const { data, error } = await supabase
-                    .from('portfolio_comments')
-                    .select('*')
-                    .eq('is_pinned', true)
-                    .single();
-                
-                if (error && error.code !== 'PGRST116') {
-                    console.error('Error fetching pinned comment:', error);
-                    return;
-                }
-                
-                if (data) {
-                    setPinnedComment(data);
-                }
+                const data = await api.get('/api/comments');
+                const pinned = data.find((c) => c.is_pinned);
+                if (pinned) setPinnedComment(pinned);
             } catch (error) {
                 console.error('Error fetching pinned comment:', error);
             }
@@ -270,93 +275,52 @@ const Komentar = () => {
     // juga setelah insert komentar — Realtime tidak boleh menjadi satu-satunya
     // cara daftar komentar ikut ter-refresh.
     const fetchComments = useCallback(async () => {
-        const { data, error } = await supabase
-            .from('portfolio_comments')
-            .select('*')
-            .eq('is_pinned', false)
-            .order('created_at', { ascending: false });
-
-        if (error) {
+        try {
+            const data = await api.get('/api/comments');
+            setComments(data.filter((c) => !c.is_pinned));
+        } catch (error) {
             console.error('Error fetching comments:', error);
-            return;
         }
-
-        setComments(data || []);
     }, []);
 
-    // Fetch regular comments (excluding pinned) and set up real-time subscription
+    // Fetch regular comments (excluding pinned). Tanpa Supabase Realtime:
+    // daftar di-refresh setelah submit, dan polling ringan tiap 30 detik
+    // supaya komentar dari pengunjung lain tetap muncul.
     useEffect(() => {
         fetchComments();
-
-        // Realtime membuka websocket yang terus mencoba ulang saat kredensial
-        // masih placeholder — lewati saja agar console tidak dipenuhi error.
-        if (isPlaceholderConfig) return;
-
-        // Set up real-time subscription
-        const subscription = supabase
-            .channel('portfolio_comments')
-            .on('postgres_changes', 
-                { 
-                    event: '*', 
-                    schema: 'public', 
-                    table: 'portfolio_comments',
-                    filter: 'is_pinned=eq.false'
-                }, 
-                () => {
-                    fetchComments(); // Refresh comments when changes occur
-                }
-            )
-            .subscribe();
-
-        return () => {
-            subscription.unsubscribe();
-        };
+        const timer = setInterval(fetchComments, 30_000);
+        return () => clearInterval(timer);
     }, [fetchComments]);
 
     const uploadImage = useCallback(async (imageFile) => {
         if (!imageFile) return null;
-        
-        const fileExt = imageFile.name.split('.').pop();
-        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2)}.${fileExt}`;
-        const filePath = `profile-images/${fileName}`;
-
-        const { error: uploadError } = await supabase.storage
-            .from('profile-images')
-            .upload(filePath, imageFile);
-
-        if (uploadError) {
-            throw uploadError;
-        }
-
-        const { data } = supabase.storage
-            .from('profile-images')
-            .getPublicUrl(filePath);
-
-        return data.publicUrl;
+        const form = new FormData();
+        form.append('file', imageFile);
+        const { url } = await api.post('/api/upload', form);
+        return url;
     }, []);
 
-    const handleCommentSubmit = useCallback(async ({ newComment, userName, imageFile }) => {
+    const lastSubmitRef = useRef(0);
+
+    const handleCommentSubmit = useCallback(async ({ newComment, userName, imageFile, honeypot }) => {
+        if (honeypot) return; // bot
+        const now = Date.now();
+        if (now - lastSubmitRef.current < 60_000) {
+            setError('Please wait a minute before posting another comment.');
+            return;
+        }
+        lastSubmitRef.current = now;
         setError('');
         setIsSubmitting(true);
         
         try {
             const profileImageUrl = await uploadImage(imageFile);
             
-            const { error } = await supabase
-                .from('portfolio_comments')
-                .insert([
-                    {
-                        content: newComment,
-                        user_name: userName,
-                        profile_image: profileImageUrl,
-                        is_pinned: false,
-                        created_at: new Date().toISOString()
-                    }
-                ]);
-
-            if (error) {
-                throw error;
-            }
+            await api.post('/api/comments', {
+                content: newComment,
+                user_name: userName,
+                profile_image: profileImageUrl,
+            });
 
             // Refresh langsung setelah insert: komentar baru langsung tampil
             // walau Realtime belum diaktifkan untuk tabel ini.

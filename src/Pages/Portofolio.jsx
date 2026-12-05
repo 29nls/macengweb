@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 
-import { supabase } from "../supabase"; 
+import { api } from "../api"; 
 import { prepareProjects } from "../utils/projects";
 
 import PropTypes from "prop-types";
@@ -152,27 +152,18 @@ export default function FullWidthTabs() {
         : prev
     );
     try {
-      // Mengambil data dari Supabase secara paralel
-      const [projectsResponse, certificatesResponse] = await Promise.all([
-        // Hanya proyek yang dipublikasikan, diurutkan sesuai order_index.
-        supabase
-          .from("projects")
-          .select("*")
-          .or("is_published.eq.true,is_published.is.null")
-          .order("order_index", { ascending: true })
-          .order("id", { ascending: false }),
-        supabase.from("certificates").select("*").order('id', { ascending: false }), 
-      ]);
-
-      // Error handling untuk setiap request
-      if (projectsResponse.error) throw projectsResponse.error;
-      if (certificatesResponse.error) throw certificatesResponse.error;
-
-      // Supabase mengembalikan data dalam properti 'data'
+      // Mengambil data dari API lokal secara paralel.
       // Filter & urutan diterapkan lagi di sisi klien sebagai jaring pengaman,
       // supaya proyek yang belum dipublikasikan tidak pernah ikut tersimpan di cache.
-      const projectData = prepareProjects(projectsResponse.data);
-      const certificateData = certificatesResponse.data || [];
+      const [projectsData, certificatesData] = await Promise.all([
+        api.get("/api/projects"),
+        api.get("/api/certificates"),
+      ]);
+      const projectData = prepareProjects(
+        projectsData.filter((p) => p.is_published !== false)
+          .sort((a, b) => (a.order_index - b.order_index) || (b.id - a.id))
+      );
+      const certificateData = certificatesData || [];
 
       setProjects(projectData);
       setCertificates(certificateData);
@@ -185,7 +176,7 @@ export default function FullWidthTabs() {
       // Dispatch custom event to notify other components (like About)
       window.dispatchEvent(new Event("portfolioDataUpdated"));
     } catch (error) {
-      console.error("Error fetching data from Supabase:", error.message);
+      console.error("Error fetching data from API:", error.message);
       setStatus("error");
     }
   }, [projects.length, certificates.length]);

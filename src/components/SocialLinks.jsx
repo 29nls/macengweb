@@ -11,11 +11,11 @@ import "aos/dist/aos.css";
 
 const socialLinks = [
   {
-    name: "LinkedIn",
+    name: "Discord",
     displayName: "Let's Connect",
-    subText: "on LinkedIn",
+    subText: "on Discord",
     icon: Linkedin,
-    url: "https://www.linkedin.com/in/ekizr/",
+    url: "https://discord.com/users/879164703878807612",
     color: "#0A66C2",
     gradient: "from-[#0A66C2] to-[#0077B5]",
     isPrimary: true,
@@ -23,27 +23,27 @@ const socialLinks = [
   {
     name: "Instagram",
     displayName: "Instagram",
-    subText: "@ekizr_",
+    subText: "@maceng",
     icon: Instagram,
-    url: "https://www.instagram.com/ekizr_/?hl=id",
+    url: "https://discord.com/users/879164703878807612",
     color: "#E4405F",
     gradient: "from-[#833AB4] via-[#E4405F] to-[#FCAF45]",
   },
   {
     name: "YouTube",
     displayName: "Youtube",
-    subText: "@eki zulfar",
+    subText: "@maceng",
     icon: Youtube,
-    url: "https://www.youtube.com/@eki_zulfar",
+    url: "https://discord.com/users/879164703878807612",
     color: "#FF0000",
     gradient: "from-[#FF0000] to-[#CC0000]",
   },
   {
     name: "GitHub",
     displayName: "Github",
-    subText: "@EkiZR",
+    subText: "@Maceng",
     icon: Github,
-    url: "https://github.com/EkiZR",
+    url: "https://discord.com/users/879164703878807612",
     color: "#ffffff",
     gradient: "from-[#333] to-[#24292e]",
   },
@@ -88,7 +88,7 @@ const socialLinks = [
         </g>
       </svg>
     ),
-    url: "https://tiktok.com/@eki_zulfar",
+    url: "https://discord.com/users/879164703878807612",
     color: "black",
     gradient: "from-[#000000] via-[#25F4EE] to-[#FE2C55]",
   },

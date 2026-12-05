@@ -20,7 +20,7 @@ import {
 import Swal from "sweetalert2";
 import { toSlug } from "../utils/slug";
 import { prepareProjects, isProjectPublished } from "../utils/projects";
-import { supabase } from "../supabase";
+import { api } from "../api";
 
 const CACHE_KEY = "projects";
 
@@ -58,7 +58,7 @@ const enhanceProject = (project) => ({
   ...project,
   Features: project.Features || [],
   TechStack: project.TechStack || [],
-  Github: project.Github || "https://github.com/EkiZR",
+  Github: project.Github || "https://discord.com/users/879164703878807612",
 });
 
 const TechBadge = ({ tech }) => {
@@ -282,7 +282,7 @@ const ProjectNotFound = ({ slug }) => {
   return (
     <>
       <Helmet>
-        <title>Project Tidak Ditemukan — Eki Zulfar Rachman</title>
+        <title>Project Tidak Ditemukan — Maceng</title>
         <meta name="robots" content="noindex, follow" />
       </Helmet>
       <StatusScreen
@@ -318,7 +318,7 @@ const ProjectNotFound = ({ slug }) => {
 const ProjectLoadError = ({ onRetry }) => (
   <>
     <Helmet>
-      <title>Gagal Memuat Project — Eki Zulfar Rachman</title>
+      <title>Gagal Memuat Project — Maceng</title>
       <meta name="robots" content="noindex, follow" />
     </Helmet>
     <StatusScreen
@@ -361,19 +361,15 @@ const ProjectDetails = () => {
 
     const loadProject = async () => {
       try {
-        const { data, error } = await supabase
-          .from("projects")
-          .select("*")
-          .or("is_published.eq.true,is_published.is.null")
-          .order("order_index", { ascending: true })
-          .order("id", { ascending: false });
-
-        if (error) throw error;
+        const data = await api.get("/api/projects");
         if (cancelled) return;
 
         // Hasil server disaring & diurutkan ulang di sisi klien juga, supaya
         // proyek yang belum dipublikasikan tidak pernah masuk ke cache bersama.
-        const projects = prepareProjects(data);
+        const projects = prepareProjects(
+          data.filter((p) => p.is_published !== false)
+            .sort((a, b) => (a.order_index - b.order_index) || (b.id - a.id))
+        );
         localStorage.setItem(CACHE_KEY, JSON.stringify(projects));
         window.dispatchEvent(new Event("portfolioDataUpdated"));
 
@@ -386,7 +382,7 @@ const ProjectDetails = () => {
           setStatus("notfound");
         }
       } catch (error) {
-        console.error("Gagal memuat project dari Supabase:", error.message);
+        console.error("Gagal memuat project dari API:", error.message);
         if (cancelled) return;
         // Kalau cache ada, halaman tetap bisa dibaca; kalau tidak, tawarkan coba lagi.
         if (!cachedProject) setStatus("error");
@@ -422,25 +418,25 @@ const ProjectDetails = () => {
     );
   }
 
-  const projectUrl = `https://ekizr.com/project/${toSlug(project.Title)}`;
+  const projectUrl = `https://maceng.my.id/project/${toSlug(project.Title)}`;
 
   return (
     <>
       <Helmet>
-        <title>{project.Title} — Eki Zulfar Rachman</title>
+        <title>{project.Title} — Maceng</title>
         <meta
           name="description"
           content={
             project.Description
               ? project.Description.slice(0, 155)
-              : `Project ${project.Title} oleh Eki Zulfar Rachman — Frontend Web Developer.`
+              : `Project ${project.Title} oleh Maceng — Frontend Web Developer.`
           }
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={projectUrl} />
         <meta
           property="og:title"
-          content={`${project.Title} — Eki Zulfar Rachman`}
+          content={`${project.Title} — Maceng`}
         />
         <meta
           property="og:description"
@@ -458,8 +454,8 @@ const ProjectDetails = () => {
             "url": "${projectUrl}",
             "author": {
               "@type": "Person",
-              "name": "Eki Zulfar Rachman",
-              "url": "https://ekizr.com"
+              "name": "Maceng",
+              "url": "https://maceng.my.id"
             }
           }
         `}</script>

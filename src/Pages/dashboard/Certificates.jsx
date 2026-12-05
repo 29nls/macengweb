@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase } from "../../supabase";
+import { api } from "../../api";
 import { Award, Upload, Trash2, ImageIcon, Plus } from 'lucide-react'
 
 const Card = ({ children, className = '' }) => (
@@ -62,13 +62,13 @@ export default function Certificates() {
 
   const fetchCerts = async () => {
     setLoading(true)
-    const { data, error } = await supabase.from('certificates').select('*').order('created_at', { ascending: false })
-    if (error) {
+    try {
+      const data = await api.get('/api/certificates')
+      setCerts(data || [])
+    } catch (error) {
       // Jangan menimpa daftar yang sudah ada kalau permintaan gagal —
       // sebelumnya data null membuat halaman menampilkan "No certificates".
       console.error('Failed to load certificates:', error.message)
-    } else {
-      setCerts(data || [])
     }
     setLoading(false)
   }
@@ -85,13 +85,10 @@ export default function Certificates() {
     if (!file) return
     setUploading(true)
     try {
-      const fileName = `cert-${Date.now()}-${file.name}`
-      const { error: uploadError } = await supabase.storage.from('certificate-images').upload(fileName, file)
-      if (uploadError) throw uploadError
-
-      const { data } = supabase.storage.from('certificate-images').getPublicUrl(fileName)
-      const { error: insertError } = await supabase.from('certificates').insert({ Img: data.publicUrl })
-      if (insertError) throw insertError
+      const form = new FormData()
+      form.append('file', file)
+      const { url } = await api.post('/api/upload', form)
+      await api.post('/api/certificates', { Img: url })
 
       // Hanya dibersihkan kalau semuanya berhasil, jadi file tetap
       // terpilih dan bisa langsung diunggah ulang setelah gagal.
@@ -107,8 +104,9 @@ export default function Certificates() {
 
   const deleteCert = async (id) => {
     if (!confirm('Delete this certificate?')) return
-    const { error } = await supabase.from('certificates').delete().eq('id', id)
-    if (error) {
+    try {
+      await api.del(`/api/certificates/${id}`)
+    } catch (error) {
       console.error('Failed to delete certificate:', error)
       alert(`Failed to delete certificate: ${error.message}`)
     }

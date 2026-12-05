@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { supabase } from "../supabase";
+import { api } from "../api";
 import { useNavigate } from 'react-router-dom'
 import { Mail, Lock, LogIn, Sparkles, Eye, EyeOff } from 'lucide-react'
 
@@ -13,19 +13,20 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault()
     setLoading(true)
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) { alert(error.message); setLoading(false); return }
-
-    const { data: profile } = await supabase
-      .from('profiles').select('role').eq('id', data.user.id).single()
-
-    if (profile?.role !== 'admin') {
-      alert('Access denied')
-      await supabase.auth.signOut()
+    try {
+      const { token, user } = await api.post('/api/login', { email, password })
+      if (user?.role !== 'admin') {
+        alert('Access denied')
+        setLoading(false)
+        return
+      }
+      localStorage.setItem('maceng_token', token)
+      navigate('/dashboard')
+    } catch (err) {
+      alert(err.message)
+    } finally {
       setLoading(false)
-      return
     }
-    navigate('/dashboard')
   }
 
   return (

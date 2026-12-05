@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { supabase } from "../../supabase";
+import { api } from "../../api";
 import { isProjectPublished } from "../../utils/projects";
 import {
   Plus,
@@ -412,19 +412,15 @@ export default function Projects() {
 
   const fetchProjects = async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from("projects")
-      .select("*")
+    try {
       // Disamakan dengan urutan di beranda: order_index naik, lalu id turun,
       // supaya urutan di dashboard = urutan yang dilihat pengunjung.
-      .order("order_index", { ascending: true })
-      .order("id", { ascending: false });
-    if (error) {
+      const data = await api.get("/api/projects");
+      setProjects(data || []);
+    } catch (error) {
       // Jangan menimpa daftar yang sudah ada kalau permintaan gagal —
       // sebelumnya data null membuat halaman menampilkan "No projects yet".
       console.error("Failed to load projects:", error.message);
-    } else {
-      setProjects(data || []);
     }
     setLoading(false);
   };
@@ -434,17 +430,12 @@ export default function Projects() {
   }, []);
 
   const uploadImage = async (f) => {
-    const fileName = `${Date.now()}-${f.name}`;
     // Upload yang gagal harus menghentikan penyimpanan, bukan menyimpan
     // URL gambar yang tidak pernah ada ke database.
-    const { error } = await supabase.storage
-      .from("project-images")
-      .upload(fileName, f);
-    if (error) throw error;
-    const { data } = supabase.storage
-      .from("project-images")
-      .getPublicUrl(fileName);
-    return data.publicUrl;
+    const form = new FormData();
+    form.append("file", f);
+    const { url } = await api.post("/api/upload", form);
+    return url;
   };
 
   const handleCreate = async (form, file) => {
@@ -452,7 +443,7 @@ export default function Projects() {
     try {
       let imgUrl = "";
       if (file) imgUrl = await uploadImage(file);
-      const { error } = await supabase.from("projects").insert({
+      await api.post("/api/projects", {
         Title: form.Title,
         Description: form.Description,
         Img: imgUrl,
@@ -467,7 +458,6 @@ export default function Projects() {
         is_published: form.is_published,
         order_index: Number(form.order_index) || 0,
       });
-      if (error) throw error;
       setShowCreate(false);
     } catch (error) {
       // Modal tetap terbuka supaya isian admin tidak hilang.
@@ -484,9 +474,7 @@ export default function Projects() {
     try {
       let imgUrl = editProject.Img || "";
       if (file) imgUrl = await uploadImage(file);
-      const { error } = await supabase
-        .from("projects")
-        .update({
+      await api.put(`/api/projects/${editProject.id}`, {
           Title: form.Title,
           Description: form.Description,
           Img: imgUrl,
@@ -500,9 +488,7 @@ export default function Projects() {
           Github: form.Github,
           is_published: form.is_published,
           order_index: Number(form.order_index) || 0,
-        })
-        .eq("id", editProject.id);
-      if (error) throw error;
+        });
       setEditProject(null);
     } catch (error) {
       // Modal edit tidak ditutup saat gagal, admin masih bisa memperbaiki.
@@ -516,8 +502,9 @@ export default function Projects() {
 
   const deleteProject = async (id) => {
     if (!confirm("Delete this project?")) return;
-    const { error } = await supabase.from("projects").delete().eq("id", id);
-    if (error) {
+    try {
+      await api.del(`/api/projects/${id}`);
+    } catch (error) {
       console.error("Failed to delete project:", error);
       alert(`Failed to delete project: ${error.message}`);
     }
@@ -530,11 +517,9 @@ export default function Projects() {
     setProjects((prev) =>
       prev.map((p) => (p.id === project.id ? { ...p, is_published } : p)),
     );
-    const { error } = await supabase
-      .from("projects")
-      .update({ is_published })
-      .eq("id", project.id);
-    if (error) {
+    try {
+      await api.patch(`/api/projects/${project.id}/publish`, { is_published });
+    } catch (error) {
       console.error("Failed to update publish status:", error);
       alert(`Failed to update publish status: ${error.message}`);
       fetchProjects(); // Ambil ulang supaya tampilan kembali sesuai server.

@@ -1,5 +1,5 @@
 {
-  "name": "portofolio-v5",
+  "name": "maceng",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,18 +7,23 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "start": "npm run build && node server/index.js"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
+    "@hono/node-server": "^2.1.11",
     "@mui/icons-material": "^6.1.6",
     "@mui/material": "^6.1.6",
     "@mui/styled-engine-sc": "^6.1.6",
-    "@supabase/supabase-js": "^2.49.9",
     "aos": "^2.3.4",
     "axios": "^1.10.0",
+    "better-sqlite3": "^13.2.0",
     "framer-motion": "^11.15.0",
+    "hono": "^4.13.23",
+    "jsonwebtoken": "^9.0.3",
     "lucide-react": "^0.454.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

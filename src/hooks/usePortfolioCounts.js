@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
-import { supabase } from "../supabase";
+import { api } from "../api";
 
 /**
- * Menghitung jumlah proyek (yang dipublikasikan) dan sertifikat langsung
- * dari Supabase pakai count query (head: true) — hanya angka yang diambil,
- * bukan seluruh baris. Cache localStorage dipakai sebagai nilai awal agar
- * angka tidak "berkedip" dari 0 saat halaman dibuka, dan sebagai fallback
- * ketika jaringan gagal.
+ * Menghitung jumlah proyek (yang dipublikasikan) dan sertifikat dari API lokal.
+ * Cache localStorage dipakai sebagai nilai awal agar angka tidak "berkedip"
+ * dari 0 saat halaman dibuka, dan sebagai fallback ketika jaringan gagal.
  */
 export default function usePortfolioCounts() {
   const readCachedNumber = (key) => {
@@ -29,26 +27,13 @@ export default function usePortfolioCounts() {
 
     const fetchCounts = async () => {
       try {
-        const [projectsRes, certificatesRes] = await Promise.all([
-          supabase
-            .from("projects")
-            .select("id", { count: "exact", head: true })
-            .or("is_published.eq.true,is_published.is.null"),
-          supabase
-            .from("certificates")
-            .select("id", { count: "exact", head: true }),
-        ]);
-
+        const counts = await api.get("/api/counts");
         if (cancelled) return;
-
-        if (projectsRes.error) throw projectsRes.error;
-        if (certificatesRes.error) throw certificatesRes.error;
-
-        setProjectCount(projectsRes.count ?? 0);
-        setCertificateCount(certificatesRes.count ?? 0);
+        setProjectCount(counts.projects ?? 0);
+        setCertificateCount(counts.certificates ?? 0);
         setIsLive(true);
       } catch {
-        // Fetch gagal (offline / kredensial placeholder): cache tetap dipakai.
+        // Fetch gagal (offline / server belum jalan): cache tetap dipakai.
         setIsLive(false);
       }
     };
