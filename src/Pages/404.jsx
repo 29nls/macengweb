@@ -1,65 +1,39 @@
+import { useNavigate, Link } from 'react-router-dom';
 import { Home, ArrowLeft } from 'lucide-react';
 
 export default function NotFoundPage() {
-  const handleGoBack = () => {
-    window.history.back();
-  };
-
-  const handleGoHome = () => {
-    // In a real app, you would use your router's navigation
-    window.location.href = '/';
-  };
+  const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4">
-      <div className="text-center">
-        {/* 404 Number */}
-        <div className="mb-8">
-          <h1 className="text-9xl font-bold text-gray-800 mb-4 animate-bounce">
-            404
-          </h1>
-          <div className="w-24 h-1 bg-indigo-500 mx-auto rounded-full"></div>
-        </div>
+    <section className="flex min-h-screen items-center justify-center bg-surface px-[5%]">
+      <div className="w-full max-w-xl border border-line bg-surface p-8 space-y-6 text-center">
+        <p className="text-xs uppercase tracking-[0.16em] text-quiet">Error 404</p>
+        <h1 className="text-3xl md:text-4xl font-semibold tracking-tightest text-ink">
+          Halaman tidak ditemukan
+        </h1>
+        <p className="text-sm text-muted leading-relaxed">
+          Halaman yang Anda cari mungkin telah dipindahkan, dihapus, atau tidak pernah ada.
+        </p>
 
-        {/* Message */}
-        <div className="mb-8">
-          <h2 className="text-3xl font-semibold text-gray-700 mb-4">
-            Oops! Halaman Tidak Ditemukan
-          </h2>
-          <p className="text-lg text-gray-600 max-w-md mx-auto leading-relaxed">
-            Halaman yang Anda cari mungkin telah dipindahkan, dihapus, atau tidak pernah ada.
-          </p>
-        </div>
-
-        {/* Illustration */}
-        <div className="mb-8">
-          <div className="w-32 h-32 mx-auto bg-indigo-100 rounded-full flex items-center justify-center mb-6">
-            <div className="text-6xl">🔍</div>
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <button
-            onClick={handleGoBack}
-            className="flex items-center gap-2 px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors duration-200 shadow-md hover:shadow-lg"
+            type="button"
+            onClick={() => navigate(-1)}
+            className="inline-flex h-11 items-center justify-center gap-2 border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
           >
-            <ArrowLeft size={20} />
-            Kembali
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Kembali</span>
           </button>
-          
-          <button
-            onClick={handleGoHome}
-            className="flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-200 shadow-md hover:shadow-lg"
+
+          <Link
+            to="/"
+            className="inline-flex h-11 items-center justify-center gap-2 border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
           >
-            <Home size={20} />
-            Beranda
-          </button>
+            <Home className="w-4 h-4" aria-hidden="true" />
+            <span>Beranda</span>
+          </Link>
         </div>
-
-       
-
       </div>
-    </div>
+    </section>
   );
 }

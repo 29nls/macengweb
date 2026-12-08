@@ -2,18 +2,15 @@ import { useEffect, useState } from 'react'
 import { api } from "../../api";
 import { prepareImageUpload, responsiveImageProps } from "../../utils/imageUpload";
 import { Award, Upload, Trash2, ImageIcon, Plus } from 'lucide-react'
-import SpotlightCard from '../../components/ui/SpotlightCard'
 
 const Card = ({ children, className = '' }) => (
-  <SpotlightCard className={`h-full ${className}`}>{children}</SpotlightCard>
+  <div className={`border border-line bg-surface ${className}`}>{children}</div>
 )
 
 const SkeletonCard = () => (
-  <div className="relative">
-    <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-2xl blur opacity-10" />
-    <div className="relative bg-white/5 border border-white/12 rounded-2xl overflow-hidden">
-      <div className="w-full aspect-[16/11.5] bg-white/5 animate-pulse" />
-    </div>
+  <div className="border border-line bg-surface p-4 space-y-3">
+    <div className="w-full aspect-[16/11.5] bg-line-soft animate-pulse" />
+    <div className="h-3 w-2/3 bg-line-soft animate-pulse" />
   </div>
 )
 
@@ -21,32 +18,27 @@ const CertCard = ({ cert, onDelete }) => {
   const [imgLoaded, setImgLoaded] = useState(false)
 
   return (
-    <div className="relative group">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-2xl blur opacity-10 group-hover:opacity-30 transition duration-500" />
-      <div className="relative bg-white/5 border border-white/12 rounded-2xl overflow-hidden">
-        {/* Skeleton shown until image loads */}
-        {!imgLoaded && (
-          <div className="w-full aspect-[16/11.5] bg-white/5 animate-pulse" />
-        )}
-        <img
-          {...responsiveImageProps(cert.Img)}
-          alt="Certificate"
-          loading="lazy"
-          decoding="async"
-          onLoad={() => setImgLoaded(true)}
-          className={`w-full aspect-[16/11.5] object-cover group-hover:scale-105 transition-transform duration-500 ${imgLoaded ? 'block' : 'hidden'}`}
-        />
-        {imgLoaded && (
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
-            <button
-              onClick={() => onDelete(cert.id)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/30 text-red-300 text-xs w-full justify-center hover:bg-red-500/30 transition-colors"
-            >
-              <Trash2 className="w-3 h-3" /> Delete
-            </button>
-          </div>
-        )}
-      </div>
+    <div className="group relative border border-line bg-surface transition-colors duration-200 ease-craft hover:border-ink/40">
+      {!imgLoaded && <div className="w-full aspect-[16/11.5] bg-line-soft animate-pulse" />}
+      <img
+        {...responsiveImageProps(cert.Img)}
+        alt="Certificate"
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setImgLoaded(true)}
+        className={`w-full aspect-[16/11.5] object-cover ${imgLoaded ? 'block' : 'hidden'}`}
+      />
+      {imgLoaded && (
+        <div className="absolute inset-0 flex items-end bg-surface-deep/85 p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          <button
+            type="button"
+            onClick={() => onDelete(cert.id)}
+            className="flex w-full items-center justify-center gap-1.5 border border-accent py-1.5 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm"
+          >
+            <Trash2 className="w-3 h-3" aria-hidden="true" /> Delete
+          </button>
+        </div>
+      )}
     </div>
   )
 }
@@ -65,8 +57,6 @@ export default function Certificates() {
       const data = await api.get('/api/certificates')
       setCerts(data || [])
     } catch (error) {
-      // Jangan menimpa daftar yang sudah ada kalau permintaan gagal —
-      // sebelumnya data null membuat halaman menampilkan "No certificates".
       console.error('Failed to load certificates:', error.message)
     }
     setLoading(false)
@@ -91,8 +81,6 @@ export default function Certificates() {
       const { url } = await api.post('/api/upload', form)
       await api.post('/api/certificates', { Img: url })
 
-      // Hanya dibersihkan kalau semuanya berhasil, jadi file tetap
-      // terpilih dan bisa langsung diunggah ulang setelah gagal.
       setFile(null); setPreview(null)
     } catch (error) {
       console.error('Failed to upload certificate:', error)
@@ -116,65 +104,62 @@ export default function Certificates() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <div className="relative">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-xl blur opacity-50" />
-          <div className="relative w-9 h-9 bg-[#030014] rounded-xl border border-white/15 flex items-center justify-center">
-            <Award className="w-4 h-4 text-indigo-400" />
-          </div>
-        </div>
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white">Certificates</h1>
-          <p className="text-gray-500 text-xs">
-            {loading ? 'Loading...' : `${certs.length} certificates total`}
-          </p>
-        </div>
+      <div className="border-b border-line pb-5">
+        <h1 className="text-xl font-semibold tracking-tight2 text-ink">Certificates</h1>
+        <p className="mt-1 text-xs text-quiet tabular-nums">
+          {loading ? 'Loading' : `${certs.length} certificates total`}
+        </p>
       </div>
 
-      {/* Upload Card */}
       <Card>
         <div className="p-5 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-            <Plus className="w-4 h-4 text-indigo-400" /> Upload Certificate
+          <h2 className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-quiet">
+            <Plus className="w-3.5 h-3.5" aria-hidden="true" /> Upload certificate
           </h2>
 
           <label
             onDragOver={e => { e.preventDefault(); setDragOver(true) }}
             onDragLeave={() => setDragOver(false)}
             onDrop={e => { e.preventDefault(); setDragOver(false); handleFile(e.dataTransfer.files[0]) }}
-            className={`flex flex-col items-center justify-center w-full min-h-[160px] rounded-xl border-2 border-dashed cursor-pointer transition-all duration-300 ${
-              dragOver ? 'border-indigo-400/60 bg-indigo-500/10' : 'border-white/12 bg-white/4 hover:border-indigo-500/35 hover:bg-white/7'
+            className={`flex min-h-[160px] w-full cursor-pointer flex-col items-center justify-center border border-dashed transition-colors duration-200 ${
+              dragOver ? 'border-accent bg-surface-deep' : 'border-line bg-surface-deep hover:border-ink/40'
             }`}
           >
             {preview ? (
-              <img src={preview} alt="preview" className="max-h-40 object-contain rounded-lg p-2" />
+              <img src={preview} alt="Certificate preview" className="max-h-40 object-contain p-2" />
             ) : (
-              <div className="text-center space-y-2 p-6">
-                <div className="w-11 h-11 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto">
-                  <ImageIcon className="w-5 h-5 text-indigo-400" />
-                </div>
-                <p className="text-sm text-gray-300">Drag & drop or click to upload</p>
-                <p className="text-xs text-gray-600">PNG, JPG, WEBP supported</p>
+              <div className="space-y-2 p-6 text-center">
+                <ImageIcon className="mx-auto h-5 w-5 text-quiet" aria-hidden="true" />
+                <p className="text-sm text-muted">Drag and drop, or click to choose a file</p>
+                <p className="text-xs text-quiet">PNG, JPG, WEBP supported</p>
               </div>
             )}
             <input type="file" accept="image/*" onChange={e => handleFile(e.target.files[0])} className="hidden" />
           </label>
 
           {file && (
-            <div className="flex items-center justify-between gap-3 flex-wrap">
-              <p className="text-xs text-gray-400 truncate flex-1">{file.name}</p>
-              <div className="flex gap-2 shrink-0">
-                <button onClick={() => { setFile(null); setPreview(null) }}
-                  className="px-3 py-1.5 rounded-xl border border-white/10 text-gray-500 hover:text-white text-xs transition-colors">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="flex-1 truncate text-xs text-quiet">{file.name}</p>
+              <div className="flex shrink-0 gap-2">
+                <button
+                  type="button"
+                  onClick={() => { setFile(null); setPreview(null) }}
+                  className="inline-flex h-9 items-center border border-line px-3 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+                >
                   Clear
                 </button>
-                <button onClick={uploadImage} disabled={uploading} className="relative group/u">
-                  <div className="absolute -inset-0.5 bg-gradient-to-r from-[#4f52c9] to-[#8644c5] rounded-xl opacity-60 blur group-hover/u:opacity-100 transition duration-300" />
-                  <div className="relative flex items-center gap-2 px-4 py-1.5 bg-[#030014] rounded-xl border border-white/10">
-                    {uploading ? <div className="w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Upload className="w-3.5 h-3.5 text-indigo-400" />}
-                    <span className="text-xs text-gray-200">{uploading ? 'Uploading...' : 'Upload'}</span>
-                  </div>
+                <button
+                  type="button"
+                  onClick={uploadImage}
+                  disabled={uploading}
+                  className="inline-flex h-9 items-center gap-2 border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {uploading ? (
+                    <span className="h-3.5 w-3.5 animate-spin rounded-full border border-line border-t-accent" />
+                  ) : (
+                    <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                  <span>{uploading ? 'Uploading' : 'Upload'}</span>
                 </button>
               </div>
             </div>
@@ -182,22 +167,21 @@ export default function Certificates() {
         </div>
       </Card>
 
-      {/* Grid */}
       {loading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <SkeletonCard key={i} />
           ))}
         </div>
       ) : certs.length === 0 ? (
         <Card>
-          <div className="p-16 text-center">
-            <Award className="w-10 h-10 text-gray-700 mx-auto mb-3" />
-            <p className="text-gray-500 text-sm">No certificates yet.</p>
+          <div className="p-14 text-center">
+            <Award className="mx-auto mb-3 h-8 w-8 text-quiet" aria-hidden="true" />
+            <p className="text-xs text-quiet">No certificates yet.</p>
           </div>
         </Card>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {certs.map(cert => (
             <CertCard key={cert.id} cert={cert} onDelete={deleteCert} />
           ))}

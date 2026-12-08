@@ -654,9 +654,9 @@ app.get('/project/:slug', async (c) => {
   }
 
   const canonical = `https://maceng.my.id/project/${slug}`
-  const title = `${project.Title} — Maceng`
+  const title = `${project.Title} | Maceng`
   const description = (
-    project.Description || `Project ${project.Title} oleh Maceng — Front-End Web Developer.`
+    project.Description || `Project ${project.Title} oleh Maceng , Front-End Web Developer.`
   ).slice(0, 155)
   const image = project.Img
     ? project.Img.startsWith('http')

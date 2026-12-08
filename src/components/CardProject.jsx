@@ -2,86 +2,75 @@ import { Link } from "react-router-dom";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { toSlug } from "../utils/slug";
 import { responsiveImageProps } from "../utils/imageUpload";
-import SpotlightCard from "./ui/SpotlightCard";
+
 const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
-  // Slug bisa kosong untuk judul yang tidak menghasilkan karakter valid;
-  // jangan tautkan ke /project/ (route itu butuh segmen slug).
   const slug = toSlug(Title);
 
   const handleLiveDemo = (e) => {
     if (!ProjectLink) {
-      console.log("ProjectLink kosong");
       e.preventDefault();
-      alert("Live demo link is not available");
     }
   };
 
   const handleDetails = (e) => {
     if (!id || !slug) {
-      console.log("ID kosong atau slug tidak valid");
       e.preventDefault();
-      alert("Project details are not available");
     }
   };
 
   return (
-    <SpotlightCard className="group w-full rounded-xl bg-gradient-to-br from-slate-900/90 to-slate-800/90 shadow-2xl transition-shadow duration-300 hover:shadow-purple-500/20">
-      <div className="relative p-5 z-10">
-        <div className="relative overflow-hidden rounded-lg">
-            <img
-              {...responsiveImageProps(Img)}
-              alt={Title}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover aspect-[16/8] transform group-hover:scale-105 transition-transform duration-500"
-            />
-          </div>
+    <article className="group w-full border border-line bg-surface transition-colors duration-200 ease-craft hover:border-ink/40">
+      {Img && (
+        <div className="overflow-hidden border-b border-line">
+          <img
+            {...responsiveImageProps(Img)}
+            alt={Title}
+            loading="lazy"
+            decoding="async"
+            width={1280}
+            height={640}
+            className="w-full aspect-[16/8] object-cover"
+          />
+        </div>
+      )}
 
-          <div className="mt-4 space-y-3">
-            <h3 className="text-xl font-semibold bg-gradient-to-r from-blue-200 via-purple-200 to-pink-200 bg-clip-text text-transparent">
-              {Title}
-            </h3>
+      <div className="p-5 space-y-4">
+        <h3 className="text-lg font-semibold tracking-tight2 text-ink">{Title}</h3>
 
-            <p className="text-gray-300/80 text-sm leading-relaxed line-clamp-2">
-              {Description}
-            </p>
+        <p className="text-sm text-muted leading-relaxed line-clamp-2">{Description}</p>
 
-            <div className="pt-4 flex items-center justify-between">
-              {ProjectLink ? (
-                <a
-                  href={ProjectLink || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleLiveDemo}
-                  className="inline-flex items-center space-x-2 text-blue-400 hover:text-blue-300 transition-colors duration-200"
-                >
-                  <span className="text-sm font-medium">Live Demo</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              ) : (
-                <span className="text-gray-500 text-sm">
-                  Demo Not Available
-                </span>
-              )}
+        <div className="flex items-center justify-between gap-3 border-t border-line-soft pt-4">
+          {ProjectLink ? (
+            <a
+              href={ProjectLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleLiveDemo}
+              className="inline-flex items-center gap-2 text-sm text-accent transition-colors duration-200 ease-craft hover:text-accent-warm"
+            >
+              <span>Live Demo</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="text-sm text-quiet">Demo Not Available</span>
+          )}
 
-              {id && slug ? (
-                <Link
-                  to={`/project/${slug}`}
-                  onClick={handleDetails}
-                  className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/90 transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
-                >
-                  <span className="text-sm font-medium">Details</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              ) : (
-                <span className="text-gray-500 text-sm">
-                  Details Not Available
-                </span>
-              )}
-            </div>
+          {id && slug ? (
+            <Link
+              to={`/project/${slug}`}
+              onClick={handleDetails}
+              className="inline-flex items-center gap-2 text-sm text-muted transition-colors duration-200 ease-craft hover:text-ink"
+            >
+              <span>Details</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          ) : (
+            <span className="text-sm text-quiet">Details Not Available</span>
+          )}
         </div>
       </div>
-    </SpotlightCard>
+    </article>
   );
 };
+
 export default CardProject;

@@ -1,95 +1,47 @@
-import { useState, useEffect } from "react";
-import { Share2, User, Mail, MessageSquare, Send } from "lucide-react";
+import { useState } from "react";
+import { User, Mail, MessageSquare, Send, Loader2 } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
 import Komentar from "../components/Commentar";
-import Swal from "sweetalert2";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import axios from "axios";
 
-const ContactPage = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+const fieldClass =
+  "w-full border border-line bg-surface-deep py-3 pl-11 pr-4 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent";
 
-  useEffect(() => {
-    AOS.init({
-      once: false,
-    });
-  }, []);
+const ContactPage = () => {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    Swal.fire({
-      title: 'Mengirim Pesan...',
-      html: 'Harap tunggu selagi kami mengirim pesan Anda',
-      allowOutsideClick: false,
-      didOpen: () => {
-        Swal.showLoading();
-      }
-    });
+    setFeedback(null);
 
     try {
-      // Ganti dengan email Anda di FormSubmit.
-      // Endpoint /ajax/ mendukung CORS, jadi kode status respons benar-benar
-      // terbaca — tanpa ini, respons yang diblokir CORS selalu terlihat
-      // seperti error status 0.
-      const formSubmitUrl = 'https://formsubmit.co/ajax/ekizulfarrachman@gmail.com';
-      
-      // Siapkan data form untuk FormSubmit
       const submitData = new FormData();
-      submitData.append('name', formData.name);
-      submitData.append('email', formData.email);
-      submitData.append('message', formData.message);
-      submitData.append('_subject', 'Pesan Baru dari Website Portfolio');
-      submitData.append('_captcha', 'false'); // Nonaktifkan captcha
-      submitData.append('_template', 'table'); // Format email sebagai tabel
+      submitData.append("name", formData.name);
+      submitData.append("email", formData.email);
+      submitData.append("message", formData.message);
+      submitData.append("_subject", "Pesan Baru dari Website Portfolio");
+      submitData.append("_captcha", "false");
+      submitData.append("_template", "table");
 
-      await axios.post(formSubmitUrl, submitData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
+      await axios.post("https://formsubmit.co/ajax/ekizulfarrachman@gmail.com", submitData, {
+        headers: { "Content-Type": "multipart/form-data" },
       });
 
-     
-      Swal.fire({
-        title: 'Berhasil!',
-        text: 'Pesan Anda telah berhasil terkirim!',
-        icon: 'success',
-        confirmButtonColor: '#6366f1',
-        timer: 2000,
-        timerProgressBar: true
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        message: "",
-      });
-
+      setFeedback({ type: "success", text: "Pesan Anda telah terkirim." });
+      setFormData({ name: "", email: "", message: "" });
     } catch (error) {
-      // Semua kegagalan (offline, CORS, server error) harus tampil sebagai
-      // gagal — sebelumnya status 0 (request tak pernah sampai) justru
-      // dilaporkan "Berhasil" dan isian form dibuang.
       console.error("Gagal mengirim pesan:", error);
-      Swal.fire({
-        title: 'Gagal!',
-        text: 'Pesan tidak dapat dikirim. Periksa koneksi internetmu, lalu coba lagi.',
-        icon: 'error',
-        confirmButtonColor: '#6366f1'
+      setFeedback({
+        type: "error",
+        text: "Pesan tidak dapat dikirim. Periksa koneksi internetmu, lalu coba lagi.",
       });
     } finally {
       setIsSubmitting(false);
@@ -97,133 +49,136 @@ const ContactPage = () => {
   };
 
   return (
-    <div className="px-[5%] sm:px-[5%] lg:px-[10%] " >
-      <div className="text-center lg:mt-[5%] mt-10 mb-2 sm:px-0 px-[5%]">
-        <h2
-          data-aos="fade-down"
-          data-aos-duration="1000"
-          className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]"
-        >
-          <span
-            style={{
-              color: "#6366f1",
-              backgroundImage:
-                "linear-gradient(45deg, #6366f1 10%, #a855f7 93%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
+    <section className="bg-surface px-[5%] lg:px-[10%] py-20 border-t border-line">
+      <div className="mx-auto max-w-6xl space-y-10">
+        <div className="space-y-4">
+          <p className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-quiet">
+            <span className="h-px w-6 bg-line" aria-hidden="true" />
+            Contact
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tightest">
             Hubungi Saya
-          </span>
-        </h2>
-        <p
-          data-aos="fade-up"
-          data-aos-duration="1100"
-          className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2"
-        >
-          Punya pertanyaan? Kirimi saya pesan, dan saya akan segera membalasnya.
-        </p>
-      </div>
+          </h2>
+          <p className="max-w-2xl text-sm sm:text-base text-muted leading-relaxed">
+            Punya pertanyaan? Kirimi saya pesan, dan saya akan segera membalasnya.
+          </p>
+        </div>
 
-      <div
-        className="h-auto py-10 flex items-center justify-center 2xl:pr-[3.1%] lg:pr-[3.8%]  md:px-0"
-        id="Contact"
-      >
-        <div className="container px-[1%] grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-[45%_55%] 2xl:grid-cols-[35%_65%] gap-12" >
-          <div
-        
-            className="bg-white/5 backdrop-blur-xl rounded-3xl shadow-2xl p-5 py-10 sm:p-10 transform transition-all duration-500 hover:shadow-[#6366f1]/10"
-          >
-            <div className="flex justify-between items-start mb-8">
-              <div>
-                <h2 className="text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
-                  Hubungi
-                </h2>
-                <p className="text-gray-400">
-                  Ada yang ingin didiskusikan? Kirim saya pesan dan mari kita bicara.
+        <div id="Contact" className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div className="border border-line bg-surface p-6 sm:p-8 space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="space-y-2">
+                <label htmlFor="contact-name" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+                  Nama
+                </label>
+                <div className="relative">
+                  <User
+                    className="pointer-events-none absolute left-4 top-1/2 w-4 h-4 -translate-y-1/2 text-quiet"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    placeholder="Nama Anda"
+                    value={formData.name}
+                    onChange={handleChange}
+                    disabled={isSubmitting}
+                    className={fieldClass}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="contact-email" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+                  Email
+                </label>
+                <div className="relative">
+                  <Mail
+                    className="pointer-events-none absolute left-4 top-1/2 w-4 h-4 -translate-y-1/2 text-quiet"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    placeholder="Email Anda"
+                    value={formData.email}
+                    onChange={handleChange}
+                    disabled={isSubmitting}
+                    className={fieldClass}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="contact-message" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+                  Pesan
+                </label>
+                <div className="relative">
+                  <MessageSquare
+                    className="pointer-events-none absolute left-4 top-4 w-4 h-4 text-quiet"
+                    aria-hidden="true"
+                  />
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    placeholder="Pesan Anda"
+                    value={formData.message}
+                    onChange={handleChange}
+                    disabled={isSubmitting}
+                    rows={5}
+                    className={`${fieldClass} resize-none`}
+                    required
+                  />
+                </div>
+              </div>
+
+              {feedback && (
+                <p
+                  role={feedback.type === "error" ? "alert" : "status"}
+                  className={`border p-3 text-xs leading-relaxed ${
+                    feedback.type === "error"
+                      ? "border-accent text-accent"
+                      : "border-line text-ink"
+                  }`}
+                >
+                  {feedback.text}
                 </p>
-              </div>
-              <Share2 className="w-10 h-10 text-[#6366f1] opacity-50" />
-            </div>
+              )}
 
-            <form 
-              onSubmit={handleSubmit}
-              className="space-y-6"
-            >
-              <div
-                data-aos="fade-up"
-                data-aos-delay="100"
-                className="relative group"
-              >
-                <User className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Nama Anda"
-                  value={formData.name}
-                  onChange={handleChange}
-                  disabled={isSubmitting}
-                  className="w-full p-4 pl-12 bg-white/10 rounded-xl border border-white/20 placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30 transition-all duration-300 hover:border-[#6366f1]/30 disabled:opacity-50"
-                  required
-                />
-              </div>
-              <div
-                data-aos="fade-up"
-                data-aos-delay="200"
-                className="relative group"
-              >
-                <Mail className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email Anda"
-                  value={formData.email}
-                  onChange={handleChange}
-                  disabled={isSubmitting}
-                  className="w-full p-4 pl-12 bg-white/10 rounded-xl border border-white/20 placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30 transition-all duration-300 hover:border-[#6366f1]/30 disabled:opacity-50"
-                  required
-                />
-              </div>
-              <div
-                data-aos="fade-up"
-                data-aos-delay="300"
-                className="relative group"
-              >
-                <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
-                <textarea
-                  name="message"
-                  placeholder="Pesan Anda"
-                  value={formData.message}
-                  onChange={handleChange}
-                  disabled={isSubmitting}
-                  className="w-full resize-none p-4 pl-12 bg-white/10 rounded-xl border border-white/20 placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30 transition-all duration-300 hover:border-[#6366f1]/30 h-[9.9rem] disabled:opacity-50"
-                  required
-                />
-              </div>
               <button
-                data-aos="fade-up"
-                data-aos-delay="400"
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#6366f1]/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <Send className="w-5 h-5" />
-                {isSubmitting ? 'Mengirim...' : 'Kirim Pesan'}
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    <span>Mengirim</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" aria-hidden="true" />
+                    <span>Kirim Pesan</span>
+                  </>
+                )}
               </button>
             </form>
 
-            <div className="mt-10 pt-6 border-t border-white/10 flex justify-center space-x-6">
+            <div className="border-t border-line pt-6">
               <SocialLinks />
             </div>
           </div>
 
-          <div className="  bg-white/5 backdrop-blur-xl rounded-3xl p-3 py-3 md:p-10 md:py-8 shadow-2xl transform transition-all duration-500 hover:shadow-[#6366f1]/10">
+          <div className="border border-line bg-surface p-6 sm:p-8">
             <Komentar />
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

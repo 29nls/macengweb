@@ -387,9 +387,9 @@ describe('Worker Integration Suite', () => {
     })
     assert.equal(detailRes.status, 200)
     const html = await detailRes.text()
-    assert.match(html, /<title>Published Showcase — Maceng<\/title>/)
+    assert.match(html, /<title>Published Showcase \| Maceng<\/title>/)
     assert.match(html, /rel="canonical" href="https:\/\/maceng\.my\.id\/project\/published-showcase"/)
-    assert.match(html, /property="og:title" content="Published Showcase — Maceng"/)
+    assert.match(html, /property="og:title" content="Published Showcase \| Maceng"/)
     assert.match(html, /"@type":"CreativeWork"/)
 
     const draftDetailRes = await req('/project/hidden-draft-for-seo-test', {

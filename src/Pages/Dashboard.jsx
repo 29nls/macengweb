@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Projects from './dashboard/Projects'
 import Certificates from './dashboard/Certificates'
 import Comments from './dashboard/Comments'
-import { FolderGit2, Award, MessageSquare, LogOut, LayoutDashboard, Menu } from 'lucide-react'
+import { FolderGit2, Award, MessageSquare, LogOut, LayoutDashboard, Menu, X } from 'lucide-react'
 
 const NAV_ITEMS = [
   { to: 'projects', label: 'Projects', icon: FolderGit2 },
@@ -23,30 +22,19 @@ export default function Dashboard() {
   }
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full p-5 gap-6">
-      {/* Logo */}
-      <div className="flex items-center gap-3 px-1 shrink-0">
-        <div className="relative">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-xl blur opacity-50" />
-          <div className="relative w-9 h-9 bg-[#030014] rounded-xl border border-white/15 flex items-center justify-center">
-            <LayoutDashboard className="w-4 h-4 text-indigo-400" />
-          </div>
-        </div>
+    <div className="flex h-full flex-col p-5 gap-6">
+      <div className="flex items-center gap-3 shrink-0">
+        <span className="inline-flex h-9 w-9 items-center justify-center border border-line text-quiet">
+          <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
+        </span>
         <div>
-          <p className="text-sm font-semibold text-white">Dashboard</p>
-          <p className="text-xs text-gray-500">Admin Panel</p>
+          <p className="text-sm font-medium text-ink">Dashboard</p>
+          <p className="text-xs text-quiet">Admin panel</p>
         </div>
       </div>
 
-      {/* Badge */}
-      <div className="shrink-0 px-3 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-        <span className="text-indigo-300 text-xs font-medium">Portfolio Manager</span>
-      </div>
-
-      {/* Nav */}
-      <nav className="flex flex-col gap-1 flex-1 min-h-0">
-        <p className="text-[10px] text-gray-600 uppercase tracking-widest px-3 mb-2 shrink-0">Menu</p>
+      <nav className="flex flex-1 min-h-0 flex-col gap-1">
+        <p className="mb-2 px-1 text-[10px] uppercase tracking-[0.16em] text-quiet">Menu</p>
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
           const active = location.pathname.includes(to)
           return (
@@ -54,80 +42,69 @@ export default function Dashboard() {
               key={to}
               to={to}
               onClick={() => setSidebarOpen(false)}
-              className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors duration-200 text-sm font-medium shrink-0 ${
+              aria-current={active ? 'page' : undefined}
+              className={`flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm transition-colors duration-200 ease-craft ${
                 active
-                  ? 'text-white'
-                  : 'text-gray-400 hover:text-gray-200 hover:bg-white/5 border border-transparent'
+                  ? 'border-accent text-ink'
+                  : 'border-transparent text-muted hover:text-ink'
               }`}
             >
-              {active && (
-                <motion.span
-                  layoutId="dashboard-active-nav"
-                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-500/20 to-purple-500/15 border border-indigo-500/30"
-                />
-              )}
-              <Icon className={`relative z-10 w-4 h-4 shrink-0 ${active ? 'text-indigo-400' : ''}`} />
-              <span className="relative z-10">{label}</span>
-              {active && <span className="relative z-10 ml-auto w-1.5 h-1.5 rounded-full bg-indigo-400" />}
+              <Icon className="w-4 h-4 shrink-0 text-quiet" aria-hidden="true" />
+              <span>{label}</span>
             </Link>
           )
         })}
       </nav>
 
-      {/* Logout */}
       <button
+        type="button"
         onClick={handleLogout}
-        className="shrink-0 flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:text-red-400 hover:bg-red-500/5 border border-transparent hover:border-red-500/15 transition-all duration-200 text-sm"
+        className="flex shrink-0 items-center gap-3 border border-line px-3 py-2.5 text-sm text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
       >
-        <LogOut className="w-4 h-4 shrink-0" />
-        Sign Out
+        <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
+        Sign out
       </button>
     </div>
   )
 
   return (
-    // Kunci: TIDAK pakai overflow-hidden di sini supaya scrollbar main bisa diklik
-    <div className="flex text-white" style={{ height: '100dvh' }}>
-      {/* Mobile overlay */}
+    <div className="flex bg-surface text-ink" style={{ height: '100dvh' }}>
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-20 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-20 bg-surface-deep/80 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Sidebar - desktop: sticky, tinggi 100dvh */}
       <aside
-        className="hidden lg:flex w-60 shrink-0 flex-col border-r border-white/8 bg-white/3 backdrop-blur-xl"
+        className="hidden w-60 shrink-0 flex-col border-r border-line lg:flex"
         style={{ height: '100dvh', position: 'sticky', top: 0 }}
       >
         <SidebarContent />
       </aside>
 
-      {/* Sidebar - mobile drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 w-60 flex flex-col border-r border-white/8 bg-[#0a0a1a] backdrop-blur-xl transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-60 flex-col border-r border-line bg-surface transition-transform duration-200 ease-craft lg:hidden ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <SidebarContent />
       </aside>
 
-      {/* Main area */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-0">
-        {/* Mobile topbar */}
-        <div className="lg:hidden flex items-center gap-3 px-4 py-3 border-b border-white/8 bg-white/3 backdrop-blur-xl shrink-0">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-3 lg:hidden">
           <button
-            onClick={() => setSidebarOpen(true)}
-            className="p-2 rounded-lg border border-white/10 text-gray-400 hover:text-white transition-colors"
+            type="button"
+            onClick={() => setSidebarOpen((v) => !v)}
+            aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={sidebarOpen}
+            className="inline-flex h-9 w-9 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
           >
-            <Menu className="w-4 h-4" />
+            {sidebarOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
           </button>
-          <span className="text-sm font-medium text-white">Dashboard</span>
+          <span className="text-sm font-medium text-ink">Dashboard</span>
         </div>
 
-        {/* Hanya main yang overflow-y-auto — scrollbar bisa diklik normal */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           <Routes>
             <Route index element={<Navigate to="projects" replace />} />

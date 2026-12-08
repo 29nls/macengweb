@@ -39,3 +39,5 @@ server/uploads/
 *.sln
 *.sw?
 *.env
+# Local agent plugin state
+.omp/

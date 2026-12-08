@@ -1,3 +1,15 @@
+:root {
+	--surface: #181818;
+	--surface-deep: #121211;
+	--text: #eee8e8;
+	--text-muted: #c0c0c0;
+	--text-quiet: #999999;
+	--line: rgba(238, 232, 232, 0.16);
+	--line-soft: rgba(238, 232, 232, 0.08);
+	--accent: #f65893;
+	--accent-warm: #fffde0;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,254 +18,107 @@
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
-	  font-family: "Poppins", system-ui, sans-serif;
-	scroll-behavior: smooth;
+	font-family: "Poppins", system-ui, sans-serif;
 	scrollbar-width: thin;
-	scrollbar-color: rgba(99, 102, 241, 0.3) rgba(12, 5, 53, 0.356);
+	scrollbar-color: rgba(238, 232, 232, 0.24) transparent;
 }
 
 html,
 body {
 	overflow-x: hidden;
-	background: #030014;
-	scroll-behavior: smooth !important;
+	background: var(--surface);
+	color: var(--text);
+	font-weight: 300;
+	line-height: 1.2;
 }
 
-
-@keyframes blob {
-	0%,
-	100% {
-		transform: translateY(0);
-	}
-	50% {
-		transform: translateY(-20px);
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
 	}
 }
 
-.animate-blob {
-	animation: blob 8s infinite;
-}
-
-.animation-delay-2000 {
-	animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-	animation-delay: 4s;
-}
-
-/* Enhanced Custom Scrollbar Styles */
+/* Scrollbar: hairline, no glow (design.md) */
 ::-webkit-scrollbar {
 	width: 8px;
 	height: 8px;
 	background-color: transparent;
-  }
-  
-  ::-webkit-scrollbar-track {
-	background: rgba(3, 0, 20, 0.4);
-	backdrop-filter: blur(8px);
-	-webkit-backdrop-filter: blur(8px);
-	border: 1px solid rgba(99, 102, 241, 0.1);
-  }
-  
-  ::-webkit-scrollbar-thumb {
-	background: rgba(99, 102, 241, 0.3);
-	backdrop-filter: blur(4px);
-	-webkit-backdrop-filter: blur(4px);
-	border-radius: 20px;
-	border: 1px solid rgba(255, 255, 255, 0.1);
-	box-shadow: 
-	  inset 0 0 20px rgba(168, 85, 247, 0.2),
-	  0 0 10px rgba(99, 102, 241, 0.2);
-	transition: all 0.3s ease;
-  }
-  
-  ::-webkit-scrollbar-thumb:hover {
-	background: rgba(99, 102, 241, 0.5);
-	border: 1px solid rgba(168, 85, 247, 0.3);
-	box-shadow: 
-	  inset 0 0 30px rgba(168, 85, 247, 0.3),
-	  0 0 15px rgba(99, 102, 241, 0.3);
-  }
-  
-  /* When scrollbar is in active/clicked state */
-  ::-webkit-scrollbar-thumb:active {
-	background: rgba(99, 102, 241, 0.6);
-	border: 1px solid rgba(168, 85, 247, 0.4);
-	box-shadow: 
-	  inset 0 0 40px rgba(168, 85, 247, 0.4),
-	  0 0 20px rgba(99, 102, 241, 0.4);
-  }
-  
-  ::-webkit-scrollbar-corner {
+}
+
+::-webkit-scrollbar-track {
 	background: transparent;
-  }
-
-  [data-aos] {
-	will-change: transform, opacity !important;
-  }
-
-
-
- @keyframes shine {
-  from {
-	     left: -100%;
-  }
-	  to {
-	    left: 200%;
-	   }
-	 }
-	 .animate-shine {
-   animation: shine 1.5s ease-in-out infinite;
- }
-
-@keyframes shiny-sweep {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+	border-left: 1px solid var(--line-soft);
 }
 
-.animate-shiny-sweep {
-  animation: shiny-sweep 4.5s linear infinite;
+::-webkit-scrollbar-thumb {
+	background: rgba(238, 232, 232, 0.24);
+	border-radius: 0;
 }
 
-@keyframes border-spin {
-  to {
-    transform: rotate(360deg);
-  }
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(238, 232, 232, 0.4);
 }
 
-.animate-border-spin {
-  animation: border-spin 4s linear infinite;
+::-webkit-scrollbar-corner {
+	background: transparent;
 }
 
-  
-/*   @media (prefers-color-scheme: dark) {
-	::-webkit-scrollbar-track {
-	  background: rgba(3, 0, 20, 0.6);
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
-  } */
+}
 
 /* Aksesibilitas: focus terlihat jelas untuk navigasi keyboard */
 :focus-visible {
-  outline: 2px solid #818cf8;
-  outline-offset: 2px;
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
 }
 
 @media print {
-  @page {
-    size: A4;
-    margin: 12mm;
-  }
-  html,
-  body {
-    background: #ffffff !important;
-    color: #111827 !important;
-  }
-  .pointer-events-none,
-  nav,
-  footer {
-    display: none !important;
-  }
-  #cv-sheet {
-    background: #ffffff !important;
-    color: #111827 !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    max-width: 100% !important;
-  }
-  #cv-sheet h1,
-  #cv-sheet h2,
-  #cv-sheet h3,
-  #cv-sheet p,
-  #cv-sheet li,
-  #cv-sheet span,
-  #cv-sheet a {
-    color: #111827 !important;
-  }
-  #cv-sheet .cv-card {
-    background: #f9fafb !important;
-    border-color: #d1d5db !important;
-  }
-  #cv-sheet .cv-chip {
-    background: #f3f4f6 !important;
-    border-color: #d1d5db !important;
-    color: #1f2937 !important;
-  }
+	@page {
+		size: A4;
+		margin: 12mm;
+	}
+	html,
+	body {
+		background: #ffffff !important;
+		color: #111827 !important;
+	}
+	.pointer-events-none,
+	nav,
+	footer {
+		display: none !important;
+	}
+	#cv-sheet {
+		background: #ffffff !important;
+		color: #111827 !important;
+		border: 1px solid #d1d5db !important;
+		box-shadow: none !important;
+		padding: 0 !important;
+		max-width: 100% !important;
+	}
+	#cv-sheet h1,
+	#cv-sheet h2,
+	#cv-sheet h3,
+	#cv-sheet p,
+	#cv-sheet li,
+	#cv-sheet span,
+	#cv-sheet a {
+		color: #111827 !important;
+	}
+	#cv-sheet .cv-card {
+		background: #ffffff !important;
+		border-color: #d1d5db !important;
+	}
+	#cv-sheet .cv-chip {
+		background: #f3f4f6 !important;
+		border-color: #d1d5db !important;
+		color: #1f2937 !important;
+	}
 }
-
-
-/* 
-  .container {
-	width: 100%;
-	height: 100%;
-  }
-  
-  .main > div {
-	position: absolute;
-	will-change: transform;
-	border-radius: 50%;
-	background: lightcoral;
-	box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
-	opacity: 0.6;
-  }
-  
-  .main > div:nth-child(1) {
-	width: 60px;
-	height: 60px;
-  }
-  
-  .main > div:nth-child(2) {
-	width: 125px;
-	height: 125px;
-  }
-  
-  .main > div:nth-child(3) {
-	width: 75px;
-	height: 75px;
-  }
-  
-  .main > div::after {
-	content: '';
-	position: absolute;
-	top: 20px;
-	left: 20px;
-	width: 20px;
-	height: 20px;
-	border-radius: 50%;
-	background: rgba(255, 0, 0, 0.8);
-  }
-  
-  .main > div:nth-child(2)::after {
-	top: 35px;
-	left: 35px;
-	width: 35px;
-	height: 35px;
-  }
-  
-  .main > div:nth-child(3)::after {
-	top: 25px;
-	left: 25px;
-	width: 25px;
-	height: 25px;
-  }
-  
-  .main {
-	position: absolute;
-	width: 100%;
-	height: 100%;
-	filter: url('#blob');
-	overflow: hidden;
-	background: transparent;
-	-webkit-touch-callout: none;
-	-webkit-user-select: none;
-	-khtml-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-	cursor: default;
-  } */

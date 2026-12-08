@@ -1,15 +1,19 @@
 import { useState } from 'react'
 import { api } from "../api";
 import { useNavigate } from 'react-router-dom'
-import { Mail, Lock, LogIn, Sparkles, Eye, EyeOff } from 'lucide-react'
+import { Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react'
 import TurnstileWidget from '../components/TurnstileWidget'
 
 const HAS_TURNSTILE = Boolean(import.meta.env.VITE_TURNSTILE_SITE_KEY)
+
+const fieldClass =
+  'w-full border border-line bg-surface-deep py-3 pl-11 pr-4 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent'
 
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState('')
   const [resetKey, setResetKey] = useState(0)
@@ -19,6 +23,7 @@ export default function Login() {
     e.preventDefault()
     if (HAS_TURNSTILE && !turnstileToken) return
     setLoading(true)
+    setError('')
     try {
       const { token, user } = await api.post('/api/login', {
         email,
@@ -26,14 +31,13 @@ export default function Login() {
         turnstileToken,
       })
       if (user?.role !== 'admin') {
-        alert('Access denied')
-        setLoading(false)
+        setError('Access denied')
         return
       }
       localStorage.setItem('maceng_token', token)
       navigate('/dashboard')
     } catch (err) {
-      alert(err.message)
+      setError(err.message)
       setResetKey((k) => k + 1)
     } finally {
       setLoading(false)
@@ -41,88 +45,88 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <div className="relative group">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-700" />
-          <div className="relative bg-white/5 backdrop-blur-xl border border-white/15 rounded-2xl p-8 space-y-7">
-
-            {/* Header */}
-            <div className="text-center space-y-3">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/25">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-                <span className="text-indigo-300 text-xs font-medium">Admin Portal</span>
-              </div>
-              <h1 className="text-3xl font-bold text-white">Welcome Back</h1>
-              <p className="text-gray-400 text-sm">Sign in to manage your portfolio</p>
-            </div>
-
-            {/* Form */}
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-xs text-gray-400 uppercase tracking-wider">Email</label>
-                <div className="flex items-center bg-white/8 border border-white/15 rounded-xl overflow-hidden focus-within:border-indigo-500/60 transition-colors">
-                  <Mail className="w-4 h-4 text-gray-500 ml-4 shrink-0" />
-                  <input
-                    type="email"
-                    placeholder="admin@example.com"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    required
-                    className="w-full bg-transparent px-3 py-3 text-gray-100 placeholder-gray-500 text-sm outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs text-gray-400 uppercase tracking-wider">Password</label>
-                <div className="flex items-center bg-white/8 border border-white/15 rounded-xl overflow-hidden focus-within:border-indigo-500/60 transition-colors">
-                  <Lock className="w-4 h-4 text-gray-500 ml-4 shrink-0" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    required
-                    className="w-full bg-transparent px-3 py-3 text-gray-100 placeholder-gray-500 text-sm outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(prev => !prev)}
-                    className="mr-4 shrink-0 text-gray-500 hover:text-gray-300 transition-colors"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="w-4 h-4" />
-                    ) : (
-                      <Eye className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              <TurnstileWidget onVerify={setTurnstileToken} resetKey={resetKey} />
-
-              <button
-                type="submit"
-                disabled={loading || (HAS_TURNSTILE && !turnstileToken)}
-                className="relative group/btn w-full mt-1 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-[#4f52c9] to-[#8644c5] rounded-xl opacity-70 blur group-hover/btn:opacity-100 transition duration-300" />
-                <div className="relative h-11 bg-[#030014] rounded-xl border border-white/10 flex items-center justify-center gap-2 overflow-hidden">
-                  <div className="absolute inset-0 scale-x-0 group-hover/btn:scale-x-100 origin-left transition-transform duration-500 bg-gradient-to-r from-[#4f52c9]/20 to-[#8644c5]/20" />
-                  {loading ? (
-                    <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <span className="relative text-sm font-medium text-white">Sign In</span>
-                      <LogIn className="relative w-4 h-4 text-white group-hover/btn:translate-x-1 transition-transform duration-300" />
-                    </>
-                  )}
-                </div>
-              </button>
-            </form>
-          </div>
+    <div className="flex min-h-screen items-center justify-center bg-surface px-[5%]">
+      <div className="w-full max-w-sm border border-line bg-surface p-8 space-y-6">
+        <div className="space-y-2">
+          <p className="text-xs uppercase tracking-[0.16em] text-quiet">Admin</p>
+          <h1 className="text-2xl font-semibold tracking-tightest text-ink">Sign in</h1>
+          <p className="text-sm text-muted">Manage the portfolio content.</p>
         </div>
+
+        <form onSubmit={handleLogin} className="space-y-4">
+          <div className="space-y-2">
+            <label htmlFor="login-email" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+              Email
+            </label>
+            <div className="relative">
+              <Mail
+                className="pointer-events-none absolute left-4 top-1/2 w-4 h-4 -translate-y-1/2 text-quiet"
+                aria-hidden="true"
+              />
+              <input
+                id="login-email"
+                type="email"
+                placeholder="admin@example.com"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                required
+                className={fieldClass}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="login-password" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+              Password
+            </label>
+            <div className="relative">
+              <Lock
+                className="pointer-events-none absolute left-4 top-1/2 w-4 h-4 -translate-y-1/2 text-quiet"
+                aria-hidden="true"
+              />
+              <input
+                id="login-password"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                required
+                className={`${fieldClass} pr-12`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(prev => !prev)}
+                aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-quiet transition-colors duration-200 hover:text-ink"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          <TurnstileWidget onVerify={setTurnstileToken} resetKey={resetKey} />
+
+          {error && (
+            <p role="alert" className="border border-accent p-3 text-xs text-accent">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading || (HAS_TURNSTILE && !turnstileToken)}
+            className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {loading ? (
+              <span className="h-4 w-4 animate-spin rounded-full border border-line border-t-accent" />
+            ) : (
+              <>
+                <span>Sign In</span>
+                <LogIn className="w-4 h-4" aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </form>
       </div>
     </div>
   )
