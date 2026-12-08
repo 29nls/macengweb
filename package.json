@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "sync:techstack": "node scripts/sync-techstack.mjs",
+    "build": "node scripts/sync-techstack.mjs && vite build",
     "lint": "eslint .",
     "test": "node --test test/worker.integration.test.mjs",
     "preview": "vite preview",

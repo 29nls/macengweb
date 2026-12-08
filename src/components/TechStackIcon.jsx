@@ -1,18 +1,37 @@
-const TechStackIcon = ({ TechStackIcon: IconSrc, Language }) => {
+const TechStackIcon = ({ TechStackIcon: IconSrc, Language, count }) => {
+  const label = (
+    <span className="text-xs uppercase tracking-[0.12em] text-muted group-hover:text-ink transition-colors duration-200">
+      {Language}
+    </span>
+  );
+
+  // Bahasa tanpa aset ikon tampil sebagai chip teks, bukan kotak kosong.
+  if (!IconSrc) {
+    return (
+      <div className="group flex flex-col items-center justify-center gap-2 border border-line bg-surface px-4 py-6 transition-colors duration-200 ease-craft hover:border-ink/40">
+        {label}
+        {typeof count === "number" && (
+          <span className="text-[11px] tabular-nums text-quiet">{count} repos</span>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="group flex flex-col items-center justify-center gap-3 border border-line bg-surface p-6 transition-colors duration-200 ease-craft hover:border-ink/40">
       <img
         src={IconSrc}
-        alt={`${Language} icon`}
+        alt=""
         loading="lazy"
         decoding="async"
         width={64}
         height={64}
-        className="h-14 w-14 md:h-16 md:w-16 object-contain"
+        className="h-14 w-14 object-contain md:h-16 md:w-16"
       />
-      <span className="text-xs uppercase tracking-[0.12em] text-muted group-hover:text-ink transition-colors duration-200">
-        {Language}
-      </span>
+      {label}
+      {typeof count === "number" && (
+        <span className="text-[11px] tabular-nums text-quiet">{count} repos</span>
+      )}
     </div>
   );
 };

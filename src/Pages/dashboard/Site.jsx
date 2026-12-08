@@ -25,6 +25,11 @@ const normalizeDraft = (settings) => {
           : { name, label: name, handle: "", url: "" };
       }),
     },
+    techstack: {
+      user: settings.techstack?.user || "29nls",
+      generatedAt: settings.techstack?.generatedAt || "",
+      items: Array.isArray(settings.techstack?.items) ? settings.techstack.items : [],
+    },
     cv: {
       ...settings.cv,
       skills: [0, 1, 2].map((index) => {
@@ -268,6 +273,8 @@ export default function Site() {
   const connect = draft.connect;
   const showcase = draft.showcase;
   const brand = draft.brand;
+  const techstack = draft.techstack || {};
+  const techStackItems = Array.isArray(techstack.items) ? techstack.items : [];
   const experience = cv.experience || {};
   const education = cv.education || {};
   const skills = Array.isArray(cv.skills) ? cv.skills : [];
@@ -542,6 +549,38 @@ export default function Site() {
           rows={2}
         />
         <ClearRow onClear={() => patch("showcase", "subheading", "")} />
+      </Panel>
+
+      <Panel
+        title="Tech Stack"
+        description="Synced from github.com at build time. Reset restores the last synced list."
+        onSave={() => save("techstack")}
+        onReset={() => reset("techstack")}
+        saving={savingGroup === "techstack"}
+      >
+        {groupFeedback("techstack")}
+        <p className="text-xs text-quiet">
+          Source: github.com/{techstack.user || "29nls"}
+          {techstack.generatedAt
+            ? `, synced ${new Date(techstack.generatedAt).toLocaleString("en-GB")}`
+            : ""}
+        </p>
+        {techStackItems.length === 0 ? (
+          <p className="border border-line bg-surface-deep p-3 text-xs text-quiet">
+            No entries yet. Run npm run sync:techstack, then rebuild.
+          </p>
+        ) : (
+          <ul className="divide-y divide-line border border-line">
+            {techStackItems.map((item, index) => (
+              <li key={item.language || index} className="flex items-center justify-between gap-3 px-3 py-2">
+                <span className="text-sm text-ink">{item.label || item.language}</span>
+                <span className="text-xs tabular-nums text-quiet">
+                  {typeof item.repos === "number" ? `${item.repos} repos` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </Panel>
 
       <Panel

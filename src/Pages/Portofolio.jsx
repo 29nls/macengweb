@@ -43,23 +43,11 @@ const TABS = [
   { label: "Tech Stack", icon: Boxes },
 ];
 
-const techStacks = [
-  { icon: "html.svg", language: "HTML" },
-  { icon: "css.svg", language: "CSS" },
-  { icon: "javascript.svg", language: "JavaScript" },
-  { icon: "tailwind.svg", language: "Tailwind CSS" },
-  { icon: "reactjs.svg", language: "ReactJS" },
-  { icon: "vite.svg", language: "Vite" },
-  { icon: "nodejs.svg", language: "Node JS" },
-  { icon: "bootstrap.svg", language: "Bootstrap" },
-  { icon: "firebase.svg", language: "Firebase" },
-  { icon: "MUI.svg", language: "Material UI" },
-  { icon: "vercel.svg", language: "Vercel" },
-  { icon: "SweetAlert.svg", language: "SweetAlert2" },
-];
-
 export default function FullWidthTabs() {
-  const showcase = useSiteSettings().showcase;
+  const settings = useSiteSettings();
+  const showcase = settings.showcase;
+  // Daftar ini berasal dari skrip build yang membaca bahasa repo GitHub 29nls.
+  const techStackItems = Array.isArray(settings.techstack?.items) ? settings.techstack.items : [];
   const [value, setValue] = useState(0);
   const [projects, setProjects] = useState([]);
   const [certificates, setCertificates] = useState([]);
@@ -248,15 +236,27 @@ export default function FullWidthTabs() {
             </TabPanel>
 
             <TabPanel value={value} index={2}>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-                {techStacks.map((stack) => (
-                  <TechStackIcon
-                    key={stack.language}
-                    TechStackIcon={stack.icon}
-                    Language={stack.language}
-                  />
-                ))}
-              </div>
+              {techStackItems.length === 0 ? (
+                <p className="border border-line bg-surface p-6 text-xs text-quiet">
+                  Tech stack belum tersedia. Jalankan sync GitHub saat build.
+                </p>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+                    {techStackItems.map((stack) => (
+                      <TechStackIcon
+                        key={stack.language || stack.label}
+                        TechStackIcon={stack.icon}
+                        Language={stack.label || stack.language}
+                        count={stack.repos}
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-4 text-[11px] uppercase tracking-[0.12em] text-quiet">
+                    Source: github.com/{settings.techstack?.user || "29nls"}
+                  </p>
+                </>
+              )}
             </TabPanel>
           </SwipeablePanels>
         </div>

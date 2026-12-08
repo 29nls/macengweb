@@ -1,6 +1,8 @@
 // Sumber tunggal untuk nama grup dan nilai bawaan konten halaman.
 // Dipakai Worker, server Node, dan komponen React, jadi ubah di sini saja.
-export const SITE_GROUPS = ['hero', 'about', 'cv', 'connect', 'showcase', 'brand']
+import techStackData from './techStack.js'
+
+export const SITE_GROUPS = ['hero', 'about', 'cv', 'connect', 'showcase', 'brand', 'techstack']
 
 export const DEFAULT_SETTINGS = {
   hero: {
@@ -90,6 +92,12 @@ export const DEFAULT_SETTINGS = {
   brand: {
     siteName: 'Maceng',
     faviconUrl: '/Photo-opt-320w.webp',
+  },
+  // Diisi skrip build dari GitHub 29nls; admin bisa menimpanya lewat dashboard.
+  techstack: {
+    user: techStackData.user || '29nls',
+    items: Array.isArray(techStackData.items) ? techStackData.items : [],
+    generatedAt: techStackData.generatedAt || '',
   },
 }
 
