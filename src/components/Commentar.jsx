@@ -79,8 +79,8 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
   const [honeypot, setHoneypot] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [resetKey, setResetKey] = useState(0);
-  const [widgetDown, setWidgetDown] = useState(false);
-  const NEEDS_TOKEN = hasTurnstileKey() && !widgetDown;
+  const [widgetState, setWidgetState] = useState('loading');
+  const NEEDS_TOKEN = hasTurnstileKey();
 
   const handleSubmit = useCallback(
     async (e) => {
@@ -141,9 +141,14 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
 
       <TurnstileWidget
         onVerify={setTurnstileToken}
-        onUnavailable={setWidgetDown}
+        onStatus={setWidgetState}
         resetKey={resetKey}
       />
+      {NEEDS_TOKEN && widgetState === 'loading' && !turnstileToken && (
+        <p className="text-xs text-quiet" role="status">
+          Menyiapkan verifikasi.
+        </p>
+      )}
 
       <div aria-hidden="true" className="absolute -left-[9999px]">
         <label htmlFor="hp-website">Website</label>

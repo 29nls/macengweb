@@ -26,7 +26,7 @@ const loadTurnstileScript = () => {
     document.head.appendChild(script)
   })
 
-  // Jangan simpan promise yang gagal: percobaan berikutnya harus bisa memuat ulang.
+  // Promise yang gagal tidak disimpan, supaya Retry benar-benar memuat ulang.
   scriptPromise.catch(() => {
     scriptPromise = null
   })
@@ -34,24 +34,35 @@ const loadTurnstileScript = () => {
   return scriptPromise
 }
 
-// Kalau challenge tidak pernah selesai (jaringan memblokir challenges.cloudflare.com),
-// form tidak boleh terkunci selamanya. Server tetap memverifikasi token.
+// Challenge yang tidak pernah selesai (jaringan memblokir challenges.cloudflare.com)
+// harus terlihat sebagai status, bukan tombol kirim yang mengirim permintaan gagal.
 const VERIFY_TIMEOUT_MS = 12_000
 
-export default function TurnstileWidget({ onVerify, onUnavailable, resetKey = 0 }) {
+export default function TurnstileWidget({ onVerify, onStatus, resetKey = 0 }) {
   const containerRef = useRef(null)
   const widgetIdRef = useRef(null)
   const onVerifyRef = useRef(onVerify)
-  const onUnavailableRef = useRef(onUnavailable)
-  const [failed, setFailed] = useState(false)
-  const verifiedRef = useRef(false)
+  const onStatusRef = useRef(onStatus)
+  const [state, setState] = useState('loading')
+  const [attempt, setAttempt] = useState(0)
   onVerifyRef.current = onVerify
-  onUnavailableRef.current = onUnavailable
+  onStatusRef.current = onStatus
+
+  const report = (next) => {
+    setState(next)
+    onStatusRef.current?.(next)
+  }
 
   useEffect(() => {
-    if (!SITE_KEY) return undefined
+    if (!SITE_KEY) {
+      onStatusRef.current?.('disabled')
+      return undefined
+    }
 
     let cancelled = false
+    let solved = false
+    report('loading')
+
     loadTurnstileScript()
       .then((turnstile) => {
         if (cancelled || !turnstile || !containerRef.current) return
@@ -59,30 +70,32 @@ export default function TurnstileWidget({ onVerify, onUnavailable, resetKey = 0 
           sitekey: SITE_KEY,
           theme: 'dark',
           callback: (token) => {
-            verifiedRef.current = true;
-            onVerifyRef.current?.(token);
+            solved = true
+            report('ready')
+            onVerifyRef.current?.(token)
           },
-          'expired-callback': () => onVerifyRef.current?.(''),
+          'expired-callback': () => {
+            solved = false
+            report('expired')
+            onVerifyRef.current?.('')
+          },
           'error-callback': () => {
-            setFailed(true)
-            onUnavailableRef.current?.(true)
+            solved = false
+            report('failed')
+            onVerifyRef.current?.('')
           },
         })
       })
       .catch(() => {
         if (cancelled) return
-        // Skrip Turnstile tidak bisa dimuat (offline atau diblokir). Tombol kirim
-        // tidak boleh terkunci selamanya; server tetap memverifikasi token.
-        setFailed(true)
+        report('failed')
         onVerifyRef.current?.('')
-        onUnavailableRef.current?.(true)
       })
 
     const timeout = setTimeout(() => {
-      if (cancelled || verifiedRef.current) return
-      setFailed(true)
+      if (cancelled || solved) return
+      report('failed')
       onVerifyRef.current?.('')
-      onUnavailableRef.current?.(true)
     }, VERIFY_TIMEOUT_MS)
 
     return () => {
@@ -97,23 +110,33 @@ export default function TurnstileWidget({ onVerify, onUnavailable, resetKey = 0 
         widgetIdRef.current = null
       }
     }
-  }, [])
+  }, [attempt])
 
   useEffect(() => {
     if (!SITE_KEY) return
     if (resetKey > 0 && widgetIdRef.current !== null && window.turnstile) {
       window.turnstile.reset(widgetIdRef.current)
+      report('loading')
       onVerifyRef.current?.('')
     }
   }, [resetKey])
 
   if (!SITE_KEY) return null
 
-  if (failed) {
+  if (state === 'failed') {
     return (
-      <p className="text-xs text-quiet" role="status">
-        Verification widget could not load. Sending without it.
-      </p>
+      <div className="space-y-2 border border-accent p-3">
+        <p role="alert" className="text-xs leading-relaxed text-accent">
+          Verifikasi tidak bisa dimuat. Periksa koneksi, matikan pemblokir iklan, lalu coba lagi.
+        </p>
+        <button
+          type="button"
+          onClick={() => setAttempt((n) => n + 1)}
+          className="inline-flex h-8 items-center border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm"
+        >
+          Retry verification
+        </button>
+      </div>
     )
   }
 

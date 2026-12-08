@@ -2,6 +2,8 @@
 // dan server Node yang sama menyajikan dist/ di produksi.
 const getToken = () => localStorage.getItem('maceng_token')
 
+const SESSION_KEY = 'maceng_session_message'
+
 const request = async (path, options = {}) => {
   const token = getToken()
   const res = await fetch(path, {
@@ -13,8 +15,21 @@ const request = async (path, options = {}) => {
     },
   })
   const data = await res.json().catch(() => ({}))
+
+  // Token kedaluwarsa atau tidak valid: bersihkan dan beri tahu halaman login.
+  if (res.status === 401 && token) {
+    localStorage.removeItem('maceng_token')
+    sessionStorage.setItem(SESSION_KEY, 'Sesi berakhir. Silakan masuk lagi.')
+  }
+
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
   return data
+}
+
+export const takeSessionMessage = () => {
+  const message = sessionStorage.getItem(SESSION_KEY)
+  if (message) sessionStorage.removeItem(SESSION_KEY)
+  return message
 }
 
 export const api = {

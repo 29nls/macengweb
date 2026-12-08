@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { api } from "../api";
+import { useEffect, useState } from 'react'
+import { api, takeSessionMessage } from "../api";
 import { useNavigate } from 'react-router-dom'
 import { Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react'
 import TurnstileWidget from '../components/TurnstileWidget'
@@ -17,9 +17,15 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState('')
   const [resetKey, setResetKey] = useState(0)
-  const [widgetDown, setWidgetDown] = useState(false)
-  const needsToken = hasTurnstileKey() && !widgetDown
+  const [widgetState, setWidgetState] = useState('loading')
+  const needsToken = hasTurnstileKey()
+  const canSubmit = !loading && (!needsToken || Boolean(turnstileToken))
   const navigate = useNavigate()
+
+  useEffect(() => {
+    const message = takeSessionMessage()
+    if (message) setError(message)
+  }, [])
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -108,9 +114,14 @@ export default function Login() {
 
           <TurnstileWidget
             onVerify={setTurnstileToken}
-            onUnavailable={setWidgetDown}
+            onStatus={setWidgetState}
             resetKey={resetKey}
           />
+          {needsToken && widgetState === 'loading' && !turnstileToken && (
+            <p className="text-xs text-quiet" role="status">
+              Menyiapkan verifikasi.
+            </p>
+          )}
 
           {error && (
             <p role="alert" className="border border-accent p-3 text-xs text-accent">
@@ -120,7 +131,7 @@ export default function Login() {
 
           <button
             type="submit"
-            disabled={loading || (needsToken && !turnstileToken)}
+            disabled={!canSubmit}
             className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading ? (
