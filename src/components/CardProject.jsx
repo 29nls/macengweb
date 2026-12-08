@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { toSlug } from "../utils/slug";
@@ -5,6 +6,7 @@ import { responsiveImageProps } from "../utils/imageUpload";
 
 const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
   const slug = toSlug(Title);
+  const [imgOk, setImgOk] = useState(true);
 
   const handleLiveDemo = (e) => {
     if (!ProjectLink) {
@@ -20,7 +22,7 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
 
   return (
     <article className="group w-full border border-line bg-surface transition-colors duration-200 ease-craft hover:border-ink/40">
-      {Img && (
+      {Img && imgOk && (
         <div className="overflow-hidden border-b border-line">
           <img
             {...responsiveImageProps(Img)}
@@ -29,6 +31,7 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
             decoding="async"
             width={1280}
             height={640}
+            onError={() => setImgOk(false)}
             className="w-full aspect-[16/8] object-cover"
           />
         </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "../../api";
 import { isProjectPublished } from "../../utils/projects";
 import { responsiveImageProps } from "../../utils/imageUpload";
@@ -21,12 +21,13 @@ const SkeletonCard = () => (
 
 const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgOk, setImgOk] = useState(true);
   const published = isProjectPublished(project);
 
   return (
     <Card className="flex flex-col">
       <div className="p-4 flex flex-col h-full gap-3">
-        {project.Img && (
+        {project.Img && imgOk && (
           <div className="w-full aspect-[16/8] border border-line-soft overflow-hidden bg-surface-deep">
             {!imgLoaded && <div className="w-full h-full animate-pulse bg-line-soft" />}
             <img
@@ -35,6 +36,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
               loading="lazy"
               decoding="async"
               onLoad={() => setImgLoaded(true)}
+              onError={() => setImgOk(false)}
               className={`w-full h-full object-cover ${imgLoaded ? "opacity-100" : "opacity-0 absolute"}`}
             />
           </div>
@@ -168,6 +170,17 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
   });
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(initial?.Img || null);
+  const previewUrlRef = useRef(null);
+
+  const replacePreview = (nextUrl) => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    previewUrlRef.current = nextUrl;
+    setPreview(nextUrl);
+  };
+
+  useEffect(() => () => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+  }, []);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -185,7 +198,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
     const f = e.target.files[0];
     if (!f) return;
     setFile(f);
-    setPreview(URL.createObjectURL(f));
+    replacePreview(URL.createObjectURL(f));
   };
 
   return (
@@ -258,7 +271,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
         <InputField label="Order (order_index)" type="number" value={form.order_index} onChange={set("order_index")} placeholder="0" />
 
         <div className="sm:col-span-2 space-y-2">
-          <label className={labelClass}>Project Image</label>
+          <label className={labelClass} htmlFor="project-image">Project Image</label>
           <label className="flex w-full cursor-pointer items-center gap-4 border border-line bg-surface-deep px-4 py-4 transition-colors duration-200 hover:border-ink/40">
             {preview ? (
               <img src={preview} alt="Project image preview" className="h-16 w-24 border border-line object-cover" />
@@ -271,7 +284,13 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
               <span className="block text-sm text-muted">{preview ? "Change image" : "Click to upload image"}</span>
               <span className="mt-0.5 block text-xs text-quiet">PNG, JPG, WEBP supported</span>
             </span>
-            <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
+            <input
+              id="project-image"
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
+              className="sr-only"
+            />
           </label>
         </div>
       </div>
@@ -303,6 +322,7 @@ export default function Projects() {
   const [showCreate, setShowCreate] = useState(false);
   const [editProject, setEditProject] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
 
   const fetchProjects = async () => {
     setLoading(true);
@@ -311,6 +331,7 @@ export default function Projects() {
       setProjects(data || []);
     } catch (error) {
       console.error("Failed to load projects:", error.message);
+      setError(`Failed to load projects: ${error.message}`);
     }
     setLoading(false);
   };
@@ -321,6 +342,7 @@ export default function Projects() {
 
   const handleCreate = async (form, file) => {
     setUploading(true);
+    setError("");
     try {
       let imgUrl = "";
       if (file) imgUrl = await uploadImage(file);
@@ -341,7 +363,7 @@ export default function Projects() {
       setShowCreate(false);
     } catch (error) {
       console.error("Failed to save project:", error);
-      alert(`Failed to save project: ${error.message}`);
+      setError(`Failed to save project: ${error.message}`);
     } finally {
       setUploading(false);
       fetchProjects();
@@ -350,6 +372,7 @@ export default function Projects() {
 
   const handleEdit = async (form, file) => {
     setUploading(true);
+    setError("");
     try {
       let imgUrl = editProject.Img || "";
       if (file) imgUrl = await uploadImage(file);
@@ -370,7 +393,7 @@ export default function Projects() {
       setEditProject(null);
     } catch (error) {
       console.error("Failed to update project:", error);
-      alert(`Failed to update project: ${error.message}`);
+      setError(`Failed to update project: ${error.message}`);
     } finally {
       setUploading(false);
       fetchProjects();
@@ -379,23 +402,25 @@ export default function Projects() {
 
   const deleteProject = async (id) => {
     if (!confirm("Delete this project?")) return;
+    setError("");
     try {
       await api.del(`/api/projects/${id}`);
     } catch (error) {
       console.error("Failed to delete project:", error);
-      alert(`Failed to delete project: ${error.message}`);
+      setError(`Failed to delete project: ${error.message}`);
     }
     fetchProjects();
   };
 
   const handleTogglePublish = async (project) => {
     const is_published = !isProjectPublished(project);
+    setError("");
     setProjects((prev) => prev.map((p) => (p.id === project.id ? { ...p, is_published } : p)));
     try {
       await api.patch(`/api/projects/${project.id}/publish`, { is_published });
     } catch (error) {
       console.error("Failed to update publish status:", error);
-      alert(`Failed to update publish status: ${error.message}`);
+      setError(`Failed to update publish status: ${error.message}`);
       fetchProjects();
     }
   };
@@ -419,6 +444,12 @@ export default function Projects() {
           New Project
         </button>
       </div>
+
+      {error && (
+        <p role="alert" className="border border-accent p-3 text-xs text-accent">
+          {error}
+        </p>
+      )}
 
       {showCreate && (
         <Modal title="Add New Project" onClose={() => setShowCreate(false)}>

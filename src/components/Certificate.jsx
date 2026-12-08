@@ -4,6 +4,7 @@ import { responsiveImageProps } from "../utils/imageUpload";
 
 const Certificate = ({ ImgSertif }) => {
   const [open, setOpen] = useState(false);
+  const [imgOk, setImgOk] = useState(true);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -15,6 +16,15 @@ const Certificate = ({ ImgSertif }) => {
   }, [open]);
 
   const imgProps = responsiveImageProps(ImgSertif);
+
+  if (!imgOk) {
+    return (
+      <div className="flex aspect-[16/11.5] flex-col items-center justify-center gap-2 border border-dashed border-line text-quiet">
+        <Maximize2 className="w-4 h-4" aria-hidden="true" />
+        <p className="text-[11px] uppercase tracking-[0.1em]">Image missing</p>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full">
@@ -31,6 +41,7 @@ const Certificate = ({ ImgSertif }) => {
           decoding="async"
           width={1280}
           height={920}
+          onError={() => setImgOk(false)}
           className="w-full aspect-[16/11.5] object-cover"
         />
 

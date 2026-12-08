@@ -2,11 +2,41 @@ import { useEffect, useRef, useState } from "react";
 import { Plus, RotateCcw, Save, Trash2, Upload } from "lucide-react";
 import { api } from "../../api";
 import { mergeSettings } from "../../site/settings";
+import { applySiteSettings, replaceSiteSettings } from "../../site/settingsStore";
 import { uploadImage } from "../../utils/uploadImage";
 import { InputField, TextAreaField } from "../../components/ui/Field";
 
-const CACHE_KEY = "site_settings";
 const CONNECT_NAMES = ["Discord", "Instagram", "YouTube", "GitHub"];
+
+// Baris yang hilang dilengkapi di sini, bukan saat render: hasil simpan tidak boleh
+// berisi objek kosong yang tidak bisa diedit lagi.
+const normalizeDraft = (settings) => {
+  const links = Array.isArray(settings.connect.links) ? settings.connect.links : [];
+  const skills = Array.isArray(settings.cv.skills) ? settings.cv.skills : [];
+
+  return {
+    ...settings,
+    connect: {
+      ...settings.connect,
+      links: CONNECT_NAMES.map((name, index) => {
+        const saved = links[index];
+        return saved
+          ? { name, label: saved.label ?? name, handle: saved.handle ?? "", url: saved.url ?? "" }
+          : { name, label: name, handle: "", url: "" };
+      }),
+    },
+    cv: {
+      ...settings.cv,
+      skills: [0, 1, 2].map((index) => {
+        const saved = skills[index];
+        return {
+          group: saved?.group ?? "",
+          items: Array.isArray(saved?.items) ? saved.items : [],
+        };
+      }),
+    },
+  };
+};
 
 const splitList = (value) =>
   String(value || "")
@@ -15,11 +45,6 @@ const splitList = (value) =>
     .filter(Boolean);
 
 const joinList = (value) => (Array.isArray(value) ? value.join("\n") : "");
-
-const notifyUpdated = (merged) => {
-  localStorage.setItem(CACHE_KEY, JSON.stringify(merged));
-  window.dispatchEvent(new Event("siteSettingsUpdated"));
-};
 
 const buttonBase =
   "inline-flex h-10 items-center gap-2 border px-4 text-xs uppercase tracking-[0.12em] transition-colors duration-200 ease-craft disabled:cursor-not-allowed disabled:opacity-40";
@@ -129,7 +154,7 @@ function ImageField({ label, value, onChange, onUploading }) {
 }
 
 export default function Site() {
-  const [draft, setDraft] = useState(() => mergeSettings({}));
+  const [draft, setDraft] = useState(() => normalizeDraft(mergeSettings({})));
   const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
   const [savingGroup, setSavingGroup] = useState("");
@@ -141,9 +166,9 @@ export default function Site() {
     setError("");
     try {
       const data = await api.get("/api/settings");
-      const merged = mergeSettings(data);
+      const merged = normalizeDraft(mergeSettings(data));
       setDraft(merged);
-      notifyUpdated(merged);
+      replaceSiteSettings(merged);
       setStatus("ready");
     } catch (err) {
       setError(err.message);
@@ -159,13 +184,14 @@ export default function Site() {
     setDraft((prev) => ({ ...prev, [group]: { ...prev[group], [field]: value } }));
 
   const patchNested = (group, field, index, value) =>
-    setDraft((prev) => ({
-      ...prev,
-      [group]: {
-        ...prev[group],
-        [field]: prev[group][field].map((item, i) => (i === index ? value : item)),
-      },
-    }));
+    setDraft((prev) => {
+      const current = Array.isArray(prev[group][field]) ? [...prev[group][field]] : [];
+      // Array tersimpan bisa lebih pendek dari jumlah baris yang dirender; isi dulu
+      // supaya baris kosong tetap bisa diedit.
+      while (current.length <= index) current.push({});
+      current[index] = value;
+      return { ...prev, [group]: { ...prev[group], [field]: current } };
+    });
 
   const patchObjectField = (group, objectField, field, value) =>
     setDraft((prev) => ({
@@ -176,12 +202,10 @@ export default function Site() {
       },
     }));
 
+  // Efek samping harus di luar updater: updater bisa dipanggil dua kali oleh StrictMode.
   const applyServerGroup = (group, groupValue) => {
-    setDraft((prev) => {
-      const merged = { ...prev, [group]: groupValue };
-      notifyUpdated(merged);
-      return merged;
-    });
+    setDraft((prev) => ({ ...prev, [group]: groupValue }));
+    applySiteSettings(group, groupValue);
   };
 
   const save = async (group) => {
@@ -247,7 +271,7 @@ export default function Site() {
   const experience = cv.experience || {};
   const education = cv.education || {};
   const skills = Array.isArray(cv.skills) ? cv.skills : [];
-  const links = Array.isArray(connect.links) ? connect.links : [];
+  const links = connect.links;
 
   const groupFeedback = (group) =>
     feedback?.group === group ? (
@@ -470,7 +494,7 @@ export default function Site() {
         <ClearRow onClear={() => patch("connect", "contactEmail", "")} />
 
         {CONNECT_NAMES.map((name, index) => {
-          const link = links[index] || { name, label: name, handle: "", url: "" };
+          const link = links[index];
           return (
             <div key={name} className="space-y-2 border border-line-soft p-3">
               <p className="text-xs uppercase tracking-[0.12em] text-quiet">{name}</p>

@@ -11,7 +11,7 @@ import {
   PortfolioError,
 } from "../components/PortfolioState";
 import { Code, Award, Boxes } from "lucide-react";
-import useSiteSettings from "../hooks/useSiteSettings";
+import useSiteSettings from "../site/settingsStore";
 
 const ToggleButton = ({ onClick, isShowingMore }) => (
   <button

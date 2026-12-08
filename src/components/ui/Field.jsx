@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export const labelClass = "block text-xs uppercase tracking-[0.12em] text-quiet"
 
 export const fieldClass =
@@ -13,10 +15,12 @@ export function FieldGroup({ label, children, className = "" }) {
 }
 
 export function InputField({ label, value, onChange, placeholder, type = "text", required = false }) {
+  const id = useId();
   return (
     <div className="space-y-2">
-      <label className={labelClass}>{label}</label>
+      <label className={labelClass} htmlFor={id}>{label}</label>
       <input
+        id={id}
         type={type}
         value={value}
         onChange={onChange}
@@ -29,10 +33,12 @@ export function InputField({ label, value, onChange, placeholder, type = "text",
 }
 
 export function TextAreaField({ label, value, onChange, placeholder, rows = 2 }) {
+  const id = useId();
   return (
     <div className="space-y-2">
-      <label className={labelClass}>{label}</label>
+      <label className={labelClass} htmlFor={id}>{label}</label>
       <textarea
+        id={id}
         value={value}
         onChange={onChange}
         placeholder={placeholder}

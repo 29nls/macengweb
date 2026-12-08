@@ -60,7 +60,7 @@ const highlightMatch = (text, query) => {
 
 export default function Comments() {
   const [comments, setComments] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
@@ -191,13 +191,12 @@ export default function Comments() {
           </p>
         </div>
 
-        <div role="tablist" aria-label="Comment filters" className="flex flex-wrap gap-1">
+        <div role="group" aria-label="Comment filters" className="flex flex-wrap gap-1">
           {TABS.map((tab) => (
             <button
               key={tab.value}
               type="button"
-              role="tab"
-              aria-selected={filter === tab.value}
+              aria-pressed={filter === tab.value}
               onClick={() => setFilter(tab.value)}
               className={`inline-flex h-9 items-center gap-1.5 border px-3 text-xs transition-colors duration-200 ease-craft ${
                 filter === tab.value

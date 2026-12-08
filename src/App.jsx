@@ -6,7 +6,7 @@ import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Footer from "./components/Footer";
-import useSiteSettings from "./hooks/useSiteSettings";
+import useSiteSettings from "./site/settingsStore";
 
 const Login = lazy(() => import("./Pages/Login"));
 const Dashboard = lazy(() => import("./Pages/Dashboard"));

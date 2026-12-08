@@ -23,7 +23,7 @@ export default function Dashboard() {
     navigate('/login')
   }
 
-  const SidebarContent = () => (
+  const sidebar = (
     <div className="flex h-full flex-col p-5 gap-6">
       <div className="flex items-center gap-3 shrink-0">
         <span className="inline-flex h-9 w-9 items-center justify-center border border-line text-quiet">
@@ -82,7 +82,7 @@ export default function Dashboard() {
         className="hidden w-60 shrink-0 flex-col border-r border-line lg:flex"
         style={{ height: '100dvh', position: 'sticky', top: 0 }}
       >
-        <SidebarContent />
+        {sidebar}
       </aside>
 
       <aside
@@ -90,7 +90,7 @@ export default function Dashboard() {
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <SidebarContent />
+        {sidebar}
       </aside>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">

@@ -5,7 +5,7 @@ import { ArrowLeft, Printer, ExternalLink, Globe, Code2, Award, Briefcase, Gradu
 import { api } from "../api";
 import { prepareProjects } from "../utils/projects";
 import { toSlug } from "../utils/slug";
-import useSiteSettings from "../hooks/useSiteSettings";
+import useSiteSettings from "../site/settingsStore";
 
 const SectionLabel = ({ children }) => (
   <h2 className="flex items-center gap-3 text-xs uppercase tracking-[0.12em] text-quiet">

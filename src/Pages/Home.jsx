@@ -1,17 +1,10 @@
 import { useState, useEffect, useCallback, useMemo, memo } from "react"
 import { Helmet } from "react-helmet-async"
-import { Github, Instagram, Youtube, Linkedin, Globe, Mail, ExternalLink } from "lucide-react"
+import { Mail, ExternalLink } from "lucide-react"
 import { useReducedMotion } from "framer-motion"
 import { BlurText } from "../components/ui/ShinyText"
-import useSiteSettings from "../hooks/useSiteSettings"
+import useSiteSettings from "../site/settingsStore"
 import { socialIcon } from "../site/socialIcons"
-
-const SOCIAL_FALLBACK = {
-  Discord: Linkedin,
-  Instagram,
-  YouTube: Youtube,
-  GitHub: Github,
-}
 
 const MainTitle = memo(({ top, bottom }) => (
   <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tightest text-ink">
@@ -186,7 +179,7 @@ const Home = () => {
                 {socialLinks.map((link) => (
                   <SocialLink
                     key={link.name}
-                    icon={socialIcon(link.name) || SOCIAL_FALLBACK[link.name] || Globe}
+                    icon={socialIcon(link.name)}
                     link={link.url}
                     label={link.label || link.name}
                   />

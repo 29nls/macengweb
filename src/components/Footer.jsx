@@ -1,5 +1,5 @@
 import { ExternalLink } from "lucide-react";
-import useSiteSettings from "../hooks/useSiteSettings";
+import useSiteSettings from "../site/settingsStore";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();

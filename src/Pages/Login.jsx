@@ -3,8 +3,8 @@ import { api } from "../api";
 import { useNavigate } from 'react-router-dom'
 import { Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react'
 import TurnstileWidget from '../components/TurnstileWidget'
+import { hasTurnstileKey } from '../site/turnstileKey'
 
-const HAS_TURNSTILE = Boolean(import.meta.env.VITE_TURNSTILE_SITE_KEY)
 
 const fieldClass =
   'w-full border border-line bg-surface-deep py-3 pl-11 pr-4 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent'
@@ -17,11 +17,13 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState('')
   const [resetKey, setResetKey] = useState(0)
+  const [widgetDown, setWidgetDown] = useState(false)
+  const needsToken = hasTurnstileKey() && !widgetDown
   const navigate = useNavigate()
 
   const handleLogin = async (e) => {
     e.preventDefault()
-    if (HAS_TURNSTILE && !turnstileToken) return
+    if (needsToken && !turnstileToken) return
     setLoading(true)
     setError('')
     try {
@@ -104,7 +106,11 @@ export default function Login() {
             </div>
           </div>
 
-          <TurnstileWidget onVerify={setTurnstileToken} resetKey={resetKey} />
+          <TurnstileWidget
+            onVerify={setTurnstileToken}
+            onUnavailable={setWidgetDown}
+            resetKey={resetKey}
+          />
 
           {error && (
             <p role="alert" className="border border-accent p-3 text-xs text-accent">
@@ -114,7 +120,7 @@ export default function Login() {
 
           <button
             type="submit"
-            disabled={loading || (HAS_TURNSTILE && !turnstileToken)}
+            disabled={loading || (needsToken && !turnstileToken)}
             className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading ? (

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { User, Mail, MessageSquare, Send, Loader2 } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
 import Komentar from "../components/Commentar";
-import useSiteSettings from "../hooks/useSiteSettings";
+import useSiteSettings from "../site/settingsStore";
 import axios from "axios";
 
 const fieldClass =

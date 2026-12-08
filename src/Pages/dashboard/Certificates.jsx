@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from "../../api";
 import { responsiveImageProps } from "../../utils/imageUpload";
 import { uploadImage } from "../../utils/uploadImage";
@@ -17,6 +17,23 @@ const SkeletonCard = () => (
 
 const CertCard = ({ cert, onDelete }) => {
   const [imgLoaded, setImgLoaded] = useState(false)
+  const [imgOk, setImgOk] = useState(true)
+
+  if (!imgOk) {
+    return (
+      <div className="flex aspect-[16/11.5] flex-col items-center justify-center gap-2 border border-dashed border-line text-quiet">
+        <ImageIcon className="h-5 w-5" aria-hidden="true" />
+        <p className="text-[11px] uppercase tracking-[0.1em]">Image missing</p>
+        <button
+          type="button"
+          onClick={() => onDelete(cert.id)}
+          className="inline-flex h-8 items-center gap-1.5 border border-accent px-2.5 text-[11px] text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm"
+        >
+          <Trash2 className="h-3 w-3" aria-hidden="true" /> Delete
+        </button>
+      </div>
+    )
+  }
 
   return (
     <div className="group relative border border-line bg-surface transition-colors duration-200 ease-craft hover:border-ink/40">
@@ -27,6 +44,7 @@ const CertCard = ({ cert, onDelete }) => {
         loading="lazy"
         decoding="async"
         onLoad={() => setImgLoaded(true)}
+        onError={() => setImgOk(false)}
         className={`w-full aspect-[16/11.5] object-cover ${imgLoaded ? 'block' : 'hidden'}`}
       />
       {imgLoaded && (
@@ -48,9 +66,21 @@ export default function Certificates() {
   const [certs, setCerts] = useState([])
   const [file, setFile] = useState(null)
   const [preview, setPreview] = useState(null)
+  const previewUrlRef = useRef(null)
+
+  const replacePreview = (nextUrl) => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+    previewUrlRef.current = nextUrl
+    setPreview(nextUrl)
+  }
+
+  useEffect(() => () => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+  }, [])
   const [uploading, setUploading] = useState(false)
   const [dragOver, setDragOver] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   const fetchCerts = async () => {
     setLoading(true)
@@ -59,6 +89,7 @@ export default function Certificates() {
       setCerts(data || [])
     } catch (error) {
       console.error('Failed to load certificates:', error.message)
+      setError(`Failed to load certificates: ${error.message}`)
     }
     setLoading(false)
   }
@@ -68,20 +99,21 @@ export default function Certificates() {
   const handleFile = (f) => {
     if (!f) return
     setFile(f)
-    setPreview(URL.createObjectURL(f))
+    replacePreview(URL.createObjectURL(f))
   }
 
   const handleUpload = async () => {
     if (!file) return
     setUploading(true)
+    setError('')
     try {
       const url = await uploadImage(file)
       await api.post('/api/certificates', { Img: url })
 
-      setFile(null); setPreview(null)
+      setFile(null); replacePreview(null)
     } catch (error) {
       console.error('Failed to upload certificate:', error)
-      alert(`Failed to upload certificate: ${error.message}`)
+      setError(`Failed to upload certificate: ${error.message}`)
     } finally {
       setUploading(false)
       fetchCerts()
@@ -90,11 +122,12 @@ export default function Certificates() {
 
   const deleteCert = async (id) => {
     if (!confirm('Delete this certificate?')) return
+    setError('')
     try {
       await api.del(`/api/certificates/${id}`)
     } catch (error) {
       console.error('Failed to delete certificate:', error)
-      alert(`Failed to delete certificate: ${error.message}`)
+      setError(`Failed to delete certificate: ${error.message}`)
     }
     fetchCerts()
   }
@@ -107,6 +140,12 @@ export default function Certificates() {
           {loading ? 'Loading' : `${certs.length} certificates total`}
         </p>
       </div>
+
+      {error && (
+        <p role="alert" className="border border-accent p-3 text-xs text-accent">
+          {error}
+        </p>
+      )}
 
       <Card>
         <div className="p-5 sm:p-6 space-y-4">
@@ -140,7 +179,7 @@ export default function Certificates() {
               <div className="flex shrink-0 gap-2">
                 <button
                   type="button"
-                  onClick={() => { setFile(null); setPreview(null) }}
+                  onClick={() => { setFile(null); replacePreview(null) }}
                   className="inline-flex h-9 items-center border border-line px-3 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
                 >
                   Clear

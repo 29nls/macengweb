@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { TURNSTILE_SITE_KEY as SITE_KEY } from '../site/turnstileKey'
 
-const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 
 let scriptPromise = null
@@ -26,20 +26,30 @@ const loadTurnstileScript = () => {
     document.head.appendChild(script)
   })
 
+  // Jangan simpan promise yang gagal: percobaan berikutnya harus bisa memuat ulang.
+  scriptPromise.catch(() => {
+    scriptPromise = null
+  })
+
   return scriptPromise
 }
 
-export default function TurnstileWidget({ onVerify, resetKey = 0 }) {
+// Kalau challenge tidak pernah selesai (jaringan memblokir challenges.cloudflare.com),
+// form tidak boleh terkunci selamanya. Server tetap memverifikasi token.
+const VERIFY_TIMEOUT_MS = 12_000
+
+export default function TurnstileWidget({ onVerify, onUnavailable, resetKey = 0 }) {
   const containerRef = useRef(null)
   const widgetIdRef = useRef(null)
   const onVerifyRef = useRef(onVerify)
+  const onUnavailableRef = useRef(onUnavailable)
+  const [failed, setFailed] = useState(false)
+  const verifiedRef = useRef(false)
   onVerifyRef.current = onVerify
+  onUnavailableRef.current = onUnavailable
 
   useEffect(() => {
-    if (!SITE_KEY) {
-      onVerifyRef.current?.('')
-      return
-    }
+    if (!SITE_KEY) return undefined
 
     let cancelled = false
     loadTurnstileScript()
@@ -48,22 +58,41 @@ export default function TurnstileWidget({ onVerify, resetKey = 0 }) {
         widgetIdRef.current = turnstile.render(containerRef.current, {
           sitekey: SITE_KEY,
           theme: 'dark',
-          callback: (token) => onVerifyRef.current?.(token),
+          callback: (token) => {
+            verifiedRef.current = true;
+            onVerifyRef.current?.(token);
+          },
           'expired-callback': () => onVerifyRef.current?.(''),
-          'error-callback': () => onVerifyRef.current?.(''),
+          'error-callback': () => {
+            setFailed(true)
+            onUnavailableRef.current?.(true)
+          },
         })
       })
       .catch(() => {
+        if (cancelled) return
+        // Skrip Turnstile tidak bisa dimuat (offline atau diblokir). Tombol kirim
+        // tidak boleh terkunci selamanya; server tetap memverifikasi token.
+        setFailed(true)
         onVerifyRef.current?.('')
+        onUnavailableRef.current?.(true)
       })
+
+    const timeout = setTimeout(() => {
+      if (cancelled || verifiedRef.current) return
+      setFailed(true)
+      onVerifyRef.current?.('')
+      onUnavailableRef.current?.(true)
+    }, VERIFY_TIMEOUT_MS)
 
     return () => {
       cancelled = true
+      clearTimeout(timeout)
       if (widgetIdRef.current !== null && window.turnstile) {
         try {
           window.turnstile.remove(widgetIdRef.current)
         } catch {
-          // ignore cleanup errors if already removed
+          // sudah dilepas oleh Turnstile sendiri
         }
         widgetIdRef.current = null
       }
@@ -71,10 +100,7 @@ export default function TurnstileWidget({ onVerify, resetKey = 0 }) {
   }, [])
 
   useEffect(() => {
-    if (!SITE_KEY) {
-      onVerifyRef.current?.('')
-      return
-    }
+    if (!SITE_KEY) return
     if (resetKey > 0 && widgetIdRef.current !== null && window.turnstile) {
       window.turnstile.reset(widgetIdRef.current)
       onVerifyRef.current?.('')
@@ -82,6 +108,14 @@ export default function TurnstileWidget({ onVerify, resetKey = 0 }) {
   }, [resetKey])
 
   if (!SITE_KEY) return null
+
+  if (failed) {
+    return (
+      <p className="text-xs text-quiet" role="status">
+        Verification widget could not load. Sending without it.
+      </p>
+    )
+  }
 
   return <div ref={containerRef} className="min-h-[65px] flex justify-center" />
 }

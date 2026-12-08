@@ -1,8 +1,8 @@
-import { memo, useMemo } from "react"
+import { memo, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { FileText, Code, Award, Globe } from "lucide-react"
 import usePortfolioCounts from "../hooks/usePortfolioCounts"
-import useSiteSettings from "../hooks/useSiteSettings"
+import useSiteSettings from "../site/settingsStore"
 import SpotlightCard from "../components/ui/SpotlightCard"
 
 const SectionLabel = memo(({ children }) => (
@@ -13,7 +13,18 @@ const SectionLabel = memo(({ children }) => (
 ));
 SectionLabel.displayName = "SectionLabel";
 
-const ProfileImage = memo(({ src, thumb, alt }) => (
+const ProfileImage = memo(({ src, thumb, alt }) => {
+  const [imgOk, setImgOk] = useState(true);
+
+  if (!imgOk) {
+    return (
+      <div className="flex h-72 w-72 items-center justify-center border border-dashed border-line text-xs uppercase tracking-[0.12em] text-quiet sm:h-80 sm:w-80">
+        Photo missing
+      </div>
+    );
+  }
+
+  return (
   <div className="flex items-center justify-end">
     <div className="relative h-72 w-72 overflow-hidden rounded-panel border border-line sm:h-80 sm:w-80">
       <picture>
@@ -24,11 +35,13 @@ const ProfileImage = memo(({ src, thumb, alt }) => (
           className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"
+          onError={() => setImgOk(false)}
         />
       </picture>
     </div>
   </div>
-));
+  );
+});
 ProfileImage.displayName = "ProfileImage";
 
 const StatCard = memo(({ icon: Icon, value, label, description }) => (

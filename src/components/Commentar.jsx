@@ -11,10 +11,13 @@ import {
 } from 'lucide-react';
 import { api } from '../api';
 import TurnstileWidget from './TurnstileWidget';
+import { hasTurnstileKey } from '../site/turnstileKey';
 
-const HAS_TURNSTILE = Boolean(import.meta.env.VITE_TURNSTILE_SITE_KEY);
 
-const Comment = memo(({ comment, formatDate, isPinned = false }) => (
+const Comment = memo(({ comment, formatDate, isPinned = false }) => {
+  const [avatarBroken, setAvatarBroken] = useState(false);
+
+  return (
   <article
     className={`border ${
       isPinned ? 'border-accent/40 bg-surface-deep' : 'border-line bg-surface'
@@ -27,7 +30,7 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => (
       </div>
     )}
     <div className="flex items-start gap-3">
-      {comment.profile_image ? (
+      {comment.profile_image && !avatarBroken ? (
         <img
           src={comment.profile_image}
           alt={`${comment.user_name} profile`}
@@ -36,6 +39,7 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => (
           className="h-10 w-10 shrink-0 rounded-full border border-line object-cover"
           loading="lazy"
           decoding="async"
+          onError={() => setAvatarBroken(true)}
         />
       ) : (
         <span
@@ -65,7 +69,8 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => (
       </div>
     </div>
   </article>
-));
+  );
+});
 Comment.displayName = 'Comment';
 
 const CommentForm = memo(({ onSubmit, isSubmitting }) => {
@@ -74,13 +79,15 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
   const [honeypot, setHoneypot] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [resetKey, setResetKey] = useState(0);
+  const [widgetDown, setWidgetDown] = useState(false);
+  const NEEDS_TOKEN = hasTurnstileKey() && !widgetDown;
 
   const handleSubmit = useCallback(
     async (e) => {
       e.preventDefault();
       if (!newComment.trim() || !userName.trim()) return;
       if (honeypot) return;
-      if (HAS_TURNSTILE && !turnstileToken) return;
+      if (NEEDS_TOKEN && !turnstileToken) return;
 
       const ok = await onSubmit({ newComment, userName, honeypot, turnstileToken });
 
@@ -90,10 +97,10 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
         setUserName('');
       }
     },
-    [newComment, userName, honeypot, turnstileToken, onSubmit],
+    [newComment, userName, honeypot, turnstileToken, onSubmit, NEEDS_TOKEN],
   );
 
-  const submitDisabled = isSubmitting || (HAS_TURNSTILE && !turnstileToken);
+  const submitDisabled = isSubmitting || (NEEDS_TOKEN && !turnstileToken);
 
   const fieldClass =
     'w-full border border-line bg-surface-deep px-4 py-3 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent';
@@ -132,7 +139,11 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
         />
       </div>
 
-      <TurnstileWidget onVerify={setTurnstileToken} resetKey={resetKey} />
+      <TurnstileWidget
+        onVerify={setTurnstileToken}
+        onUnavailable={setWidgetDown}
+        resetKey={resetKey}
+      />
 
       <div aria-hidden="true" className="absolute -left-[9999px]">
         <label htmlFor="hp-website">Website</label>
@@ -187,9 +198,20 @@ const Komentar = () => {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+
     fetchComments();
-    const timer = setInterval(fetchComments, 30_000);
-    return () => clearInterval(timer);
+
+    // Polling hanya saat tab terlihat: tab latar tidak perlu memanggil server tiap 30 detik.
+    const timer = setInterval(() => {
+      if (cancelled || document.visibilityState !== 'visible') return;
+      fetchComments();
+    }, 30_000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
   }, [fetchComments]);
 
   const lastSubmitRef = useRef(0);

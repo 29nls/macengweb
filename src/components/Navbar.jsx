@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import useSiteSettings from "../hooks/useSiteSettings";
+import useSiteSettings from "../site/settingsStore";
 
 const NAV_ITEMS = [
     { href: "#Home", label: "Home" },
