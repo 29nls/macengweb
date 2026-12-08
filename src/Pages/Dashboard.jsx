@@ -7,10 +7,10 @@ import Site from './dashboard/Site'
 import { FolderGit2, Award, MessageSquare, Settings, LogOut, LayoutDashboard, Menu, X } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { to: 'projects', label: 'Projects', icon: FolderGit2 },
-  { to: 'certificates', label: 'Certificates', icon: Award },
-  { to: 'comments', label: 'Comments', icon: MessageSquare },
-  { to: 'site', label: 'Site', icon: Settings },
+  { to: '/dashboard/projects', label: 'Projects', icon: FolderGit2 },
+  { to: '/dashboard/certificates', label: 'Certificates', icon: Award },
+  { to: '/dashboard/comments', label: 'Comments', icon: MessageSquare },
+  { to: '/dashboard/site', label: 'Site', icon: Settings },
 ]
 
 export default function Dashboard() {
@@ -38,7 +38,7 @@ export default function Dashboard() {
       <nav className="flex flex-1 min-h-0 flex-col gap-1">
         <p className="mb-2 px-1 text-[10px] uppercase tracking-[0.16em] text-quiet">Menu</p>
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
-          const active = location.pathname.includes(to)
+          const active = location.pathname === to || location.pathname.startsWith(`${to}/`)
           return (
             <Link
               key={to}
@@ -114,6 +114,7 @@ export default function Dashboard() {
             <Route path="certificates" element={<Certificates />} />
             <Route path="comments" element={<Comments />} />
             <Route path="site" element={<Site />} />
+            <Route path="*" element={<Navigate to="/dashboard/projects" replace />} />
           </Routes>
         </main>
       </div>
