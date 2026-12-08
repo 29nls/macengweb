@@ -107,6 +107,29 @@ body {
    animation: shine 1.5s ease-in-out infinite;
  }
 
+@keyframes shiny-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-shiny-sweep {
+  animation: shiny-sweep 4.5s linear infinite;
+}
+
+@keyframes border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-spin {
+  animation: border-spin 4s linear infinite;
+}
+
   
 /*   @media (prefers-color-scheme: dark) {
 	::-webkit-scrollbar-track {

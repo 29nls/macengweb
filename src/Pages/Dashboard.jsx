@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Projects from './dashboard/Projects'
 import Certificates from './dashboard/Certificates'
@@ -53,15 +54,22 @@ export default function Dashboard() {
               key={to}
               to={to}
               onClick={() => setSidebarOpen(false)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 text-sm font-medium shrink-0 ${
+              className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors duration-200 text-sm font-medium shrink-0 ${
                 active
-                  ? 'bg-gradient-to-r from-indigo-500/20 to-purple-500/15 border border-indigo-500/30 text-white'
+                  ? 'text-white'
                   : 'text-gray-400 hover:text-gray-200 hover:bg-white/5 border border-transparent'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-indigo-400' : ''}`} />
-              {label}
-              {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-indigo-400" />}
+              {active && (
+                <motion.span
+                  layoutId="dashboard-active-nav"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-500/20 to-purple-500/15 border border-indigo-500/30"
+                />
+              )}
+              <Icon className={`relative z-10 w-4 h-4 shrink-0 ${active ? 'text-indigo-400' : ''}`} />
+              <span className="relative z-10">{label}</span>
+              {active && <span className="relative z-10 ml-auto w-1.5 h-1.5 rounded-full bg-indigo-400" />}
             </Link>
           )
         })}

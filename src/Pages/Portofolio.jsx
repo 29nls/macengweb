@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { motion } from "framer-motion";
 import { api } from "../api";
 import { prepareProjects } from "../utils/projects";
 import SwipeablePanels from "../components/SwipeablePanels";
@@ -203,20 +204,27 @@ export default function FullWidthTabs() {
                   aria-selected={selected}
                   aria-controls={`full-width-tabpanel-${index}`}
                   onClick={() => setValue(index)}
-                  className={`group flex flex-col items-center justify-center py-4 px-2 rounded-xl text-sm md:text-base font-semibold transition-all duration-300 ${
+                  className={`relative group flex flex-col items-center justify-center py-4 px-2 rounded-xl text-sm md:text-base font-semibold transition-colors duration-300 ${
                     selected
-                      ? "text-white bg-gradient-to-br from-violet-500/20 to-blue-500/20 shadow-[0_4px_15px_-3px_rgba(139,92,246,0.2)]"
-                      : "text-slate-400 hover:text-white hover:bg-violet-500/10 hover:-translate-y-0.5"
+                      ? "text-white"
+                      : "text-slate-400 hover:text-white hover:bg-violet-500/10"
                   }`}
                 >
+                  {selected && (
+                    <motion.span
+                      layoutId="portfolio-active-tab"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-br from-violet-500/25 to-blue-500/20 border border-indigo-400/25 shadow-[0_4px_15px_-3px_rgba(139,92,246,0.25)]"
+                    />
+                  )}
                   <Icon
-                    className={`mb-2 w-5 h-5 transition-all duration-300 ${
+                    className={`relative z-10 mb-2 w-5 h-5 transition-all duration-300 ${
                       selected
                         ? "text-[#a78bfa]"
                         : "group-hover:scale-110 group-hover:rotate-6"
                     }`}
                   />
-                  <span>{tab.label}</span>
+                  <span className="relative z-10">{tab.label}</span>
                 </button>
               );
             })}

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { toSlug } from "../utils/slug";
 import { responsiveImageProps } from "../utils/imageUpload";
-
+import SpotlightCard from "./ui/SpotlightCard";
 const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
   // Slug bisa kosong untuk judul yang tidak menghasilkan karakter valid;
   // jangan tautkan ke /project/ (route itu butuh segmen slug).
@@ -25,12 +25,9 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
   };
 
   return (
-    <div className="group relative w-full">
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-900/90 to-slate-800/90 backdrop-blur-lg border border-white/10 shadow-2xl transition-all duration-300 hover:shadow-purple-500/20">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 opacity-50 group-hover:opacity-70 transition-opacity duration-300"></div>
-
-        <div className="relative p-5 z-10">
-          <div className="relative overflow-hidden rounded-lg">
+    <SpotlightCard className="group w-full rounded-xl bg-gradient-to-br from-slate-900/90 to-slate-800/90 shadow-2xl transition-shadow duration-300 hover:shadow-purple-500/20">
+      <div className="relative p-5 z-10">
+        <div className="relative overflow-hidden rounded-lg">
             <img
               {...responsiveImageProps(Img)}
               alt={Title}
@@ -82,12 +79,9 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
                 </span>
               )}
             </div>
-          </div>
-
-          <div className="absolute inset-0 border border-white/0 group-hover:border-purple-500/50 rounded-xl transition-colors duration-300 -z-50"></div>
         </div>
       </div>
-    </div>
+    </SpotlightCard>
   );
 };
 export default CardProject;

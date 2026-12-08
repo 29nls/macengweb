@@ -16,15 +16,12 @@ import {
   CornerDownRight,
 } from "lucide-react";
 
+import SpotlightCard from "../../components/ui/SpotlightCard";
+
 const PAGE_SIZE = 10;
 
 const Card = ({ children, className = "" }) => (
-  <div className={`relative group ${className}`}>
-    <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-2xl blur opacity-10 group-hover:opacity-20 transition duration-500 pointer-events-none" />
-    <div className="relative bg-white/5 backdrop-blur-xl border border-white/12 rounded-2xl h-full">
-      {children}
-    </div>
-  </div>
+  <SpotlightCard className={`h-full ${className}`}>{children}</SpotlightCard>
 );
 
 const STATUS_BADGE = {

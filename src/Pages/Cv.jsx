@@ -15,6 +15,8 @@ import {
 import { api } from "../api";
 import { prepareProjects } from "../utils/projects";
 import { toSlug } from "../utils/slug";
+import SpotlightCard from "../components/ui/SpotlightCard";
+import MovingBorder from "../components/ui/MovingBorder";
 
 const SKILLS = [
   {
@@ -101,14 +103,15 @@ export default function CvPage() {
               <ExternalLink className="w-4 h-4" />
               <span>Certificate Archive</span>
             </a>
-            <button
+            <MovingBorder
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white text-sm font-medium shadow-lg hover:opacity-95 transition-opacity"
+              className="shadow-lg"
+              innerClassName="px-4 py-2 text-sm"
             >
-              <Printer className="w-4 h-4" />
+              <Printer className="w-4 h-4 text-indigo-300" />
               <span>Print / Save PDF</span>
-            </button>
+            </MovingBorder>
           </div>
         </div>
 
@@ -168,9 +171,9 @@ export default function CvPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {SKILLS.map((group) => (
-                <div
+                <SpotlightCard
                   key={group.group}
-                  className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2 cv-card"
+                  className="p-4 rounded-xl bg-white/[0.03] space-y-2 cv-card"
                 >
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
                     {group.group}
@@ -185,7 +188,7 @@ export default function CvPage() {
                       </span>
                     ))}
                   </div>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
           </section>
@@ -197,7 +200,7 @@ export default function CvPage() {
                 <Briefcase className="w-4 h-4" />
                 Experience
               </h2>
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5 cv-card">
+              <SpotlightCard className="p-4 rounded-xl bg-white/[0.03] space-y-1.5 cv-card">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-semibold text-white text-sm">
                     Front-End & Edge Web Developer
@@ -210,7 +213,7 @@ export default function CvPage() {
                   <li>Developed REST APIs and CMS dashboards on Cloudflare Workers, D1, and R2.</li>
                   <li>Implemented SEO metadata injection, automated tests, and CI/CD pipelines.</li>
                 </ul>
-              </div>
+              </SpotlightCard>
             </div>
 
             <div className="space-y-2.5">
@@ -218,7 +221,7 @@ export default function CvPage() {
                 <GraduationCap className="w-4 h-4" />
                 Education & Certifications
               </h2>
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2 cv-card">
+              <SpotlightCard className="p-4 rounded-xl bg-white/[0.03] space-y-2 cv-card">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-semibold text-white text-sm">
@@ -236,7 +239,7 @@ export default function CvPage() {
                     {certCount} verified course & technical certificates published on portfolio.
                   </span>
                 </div>
-              </div>
+              </SpotlightCard>
             </div>
           </section>
 
@@ -254,9 +257,9 @@ export default function CvPage() {
                 {featuredProjects.map((project) => {
                   const slug = toSlug(project.Title);
                   return (
-                    <div
+                    <SpotlightCard
                       key={project.id}
-                      className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2 cv-card"
+                      className="p-4 rounded-xl bg-white/[0.03] space-y-2 cv-card"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <h3 className="font-semibold text-white text-sm">
@@ -293,7 +296,7 @@ export default function CvPage() {
                           ))}
                         </div>
                       )}
-                    </div>
+                    </SpotlightCard>
                   );
                 })}
               </div>
