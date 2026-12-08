@@ -1,0 +1,44 @@
+export const labelClass = "block text-xs uppercase tracking-[0.12em] text-quiet"
+
+export const fieldClass =
+  "w-full border border-line bg-surface-deep px-4 py-2.5 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent"
+
+export function FieldGroup({ label, children, className = "" }) {
+  return (
+    <div className={`space-y-2 ${className}`}>
+      <p className={labelClass}>{label}</p>
+      {children}
+    </div>
+  )
+}
+
+export function InputField({ label, value, onChange, placeholder, type = "text", required = false }) {
+  return (
+    <div className="space-y-2">
+      <label className={labelClass}>{label}</label>
+      <input
+        type={type}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        required={required}
+        className={fieldClass}
+      />
+    </div>
+  )
+}
+
+export function TextAreaField({ label, value, onChange, placeholder, rows = 2 }) {
+  return (
+    <div className="space-y-2">
+      <label className={labelClass}>{label}</label>
+      <textarea
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        rows={rows}
+        className={`${fieldClass} resize-none`}
+      />
+    </div>
+  )
+}

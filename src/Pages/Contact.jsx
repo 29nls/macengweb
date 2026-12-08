@@ -2,12 +2,15 @@ import { useState } from "react";
 import { User, Mail, MessageSquare, Send, Loader2 } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
 import Komentar from "../components/Commentar";
+import useSiteSettings from "../hooks/useSiteSettings";
 import axios from "axios";
 
 const fieldClass =
   "w-full border border-line bg-surface-deep py-3 pl-11 pr-4 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent";
 
 const ContactPage = () => {
+  const settings = useSiteSettings();
+  const contactEmail = settings.connect.contactEmail;
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
@@ -19,8 +22,14 @@ const ContactPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setFeedback(null);
+
+    if (!contactEmail) {
+      setFeedback({ type: "error", text: "Email tujuan belum diatur." });
+      return;
+    }
+
+    setIsSubmitting(true);
 
     try {
       const submitData = new FormData();
@@ -31,7 +40,7 @@ const ContactPage = () => {
       submitData.append("_captcha", "false");
       submitData.append("_template", "table");
 
-      await axios.post("https://formsubmit.co/ajax/ekizulfarrachman@gmail.com", submitData, {
+      await axios.post(`https://formsubmit.co/ajax/${contactEmail}`, submitData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
@@ -49,23 +58,23 @@ const ContactPage = () => {
   };
 
   return (
-    <section className="bg-surface px-[5%] lg:px-[10%] py-20 border-t border-line">
+    <section className="border-t border-line bg-surface px-[5%] py-20 lg:px-[10%]">
       <div className="mx-auto max-w-6xl space-y-10">
         <div className="space-y-4">
           <p className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
             Contact
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tightest">
+          <h2 className="text-3xl font-semibold tracking-tightest sm:text-4xl lg:text-5xl">
             Hubungi Saya
           </h2>
-          <p className="max-w-2xl text-sm sm:text-base text-muted leading-relaxed">
+          <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
             Punya pertanyaan? Kirimi saya pesan, dan saya akan segera membalasnya.
           </p>
         </div>
 
         <div id="Contact" className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div className="border border-line bg-surface p-6 sm:p-8 space-y-6">
+          <div className="space-y-6 border border-line bg-surface p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
                 <label htmlFor="contact-name" className="block text-xs uppercase tracking-[0.12em] text-quiet">
@@ -73,7 +82,7 @@ const ContactPage = () => {
                 </label>
                 <div className="relative">
                   <User
-                    className="pointer-events-none absolute left-4 top-1/2 w-4 h-4 -translate-y-1/2 text-quiet"
+                    className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-quiet"
                     aria-hidden="true"
                   />
                   <input
@@ -96,7 +105,7 @@ const ContactPage = () => {
                 </label>
                 <div className="relative">
                   <Mail
-                    className="pointer-events-none absolute left-4 top-1/2 w-4 h-4 -translate-y-1/2 text-quiet"
+                    className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-quiet"
                     aria-hidden="true"
                   />
                   <input
@@ -119,7 +128,7 @@ const ContactPage = () => {
                 </label>
                 <div className="relative">
                   <MessageSquare
-                    className="pointer-events-none absolute left-4 top-4 w-4 h-4 text-quiet"
+                    className="pointer-events-none absolute left-4 top-4 h-4 w-4 text-quiet"
                     aria-hidden="true"
                   />
                   <textarea
@@ -140,9 +149,7 @@ const ContactPage = () => {
                 <p
                   role={feedback.type === "error" ? "alert" : "status"}
                   className={`border p-3 text-xs leading-relaxed ${
-                    feedback.type === "error"
-                      ? "border-accent text-accent"
-                      : "border-line text-ink"
+                    feedback.type === "error" ? "border-accent text-accent" : "border-line text-ink"
                   }`}
                 >
                   {feedback.text}
@@ -151,17 +158,17 @@ const ContactPage = () => {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !contactEmail}
                 className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                     <span>Mengirim</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-4 h-4" aria-hidden="true" />
+                    <Send className="h-4 w-4" aria-hidden="true" />
                     <span>Kirim Pesan</span>
                   </>
                 )}
@@ -169,7 +176,7 @@ const ContactPage = () => {
             </form>
 
             <div className="border-t border-line pt-6">
-              <SocialLinks />
+              <SocialLinks links={settings.connect.links} />
             </div>
           </div>
 

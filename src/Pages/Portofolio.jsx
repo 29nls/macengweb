@@ -11,6 +11,7 @@ import {
   PortfolioError,
 } from "../components/PortfolioState";
 import { Code, Award, Boxes } from "lucide-react";
+import useSiteSettings from "../hooks/useSiteSettings";
 
 const ToggleButton = ({ onClick, isShowingMore }) => (
   <button
@@ -58,6 +59,7 @@ const techStacks = [
 ];
 
 export default function FullWidthTabs() {
+  const showcase = useSiteSettings().showcase;
   const [value, setValue] = useState(0);
   const [projects, setProjects] = useState([]);
   const [certificates, setCertificates] = useState([]);
@@ -136,12 +138,16 @@ export default function FullWidthTabs() {
             <span className="h-px w-6 bg-line" aria-hidden="true" />
             Work
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tightest">
-            Portfolio Showcase
-          </h2>
-          <p className="max-w-2xl text-sm sm:text-base text-muted leading-relaxed">
-            Projects, certificates, and the stack I use to build them.
-          </p>
+          {showcase.heading && (
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tightest">
+              {showcase.heading}
+            </h2>
+          )}
+          {showcase.subheading && (
+            <p className="max-w-2xl text-sm sm:text-base text-muted leading-relaxed">
+              {showcase.subheading}
+            </p>
+          )}
         </div>
 
         <div>

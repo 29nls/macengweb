@@ -46,3 +46,7 @@ INSERT INTO projects (
   0,
   3
 );
+
+-- Contoh satu baris site_settings (opsional, tidak perlu dijalankan).
+-- Nilai berupa JSON satu objek per grup; grup yang tidak ada memakai bawaan dari src/site/settings.js.
+-- INSERT INTO site_settings (key, value) VALUES ('showcase', '{"heading":"Portfolio Showcase","subheading":"Projects, certificates, and the stack I use to build them."}');

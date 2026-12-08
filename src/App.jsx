@@ -1,11 +1,12 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
 import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Footer from "./components/Footer";
+import useSiteSettings from "./hooks/useSiteSettings";
 
 const Login = lazy(() => import("./Pages/Login"));
 const Dashboard = lazy(() => import("./Pages/Dashboard"));
@@ -42,9 +43,30 @@ const ProjectPageLayout = () => (
   </>
 );
 
+// Favicon statis di index.html tetap dipakai crawler; ini hanya menimpanya
+// setelah hidrasi kalau dashboard menyimpan favicon baru.
+function FaviconSync() {
+  const faviconUrl = useSiteSettings().brand.faviconUrl;
+
+  useEffect(() => {
+    const existing = document.querySelector('link[rel="icon"]');
+    if (!faviconUrl) {
+      if (existing) existing.remove();
+      return;
+    }
+    const link = existing || document.createElement("link");
+    link.rel = "icon";
+    link.href = faviconUrl;
+    if (!existing) document.head.appendChild(link);
+  }, [faviconUrl]);
+
+  return null;
+}
+
 function App() {
   return (
     <HelmetProvider>
+      <FaviconSync />
       <BrowserRouter
         future={{
           v7_startTransition: true,

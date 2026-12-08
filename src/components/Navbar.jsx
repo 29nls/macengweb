@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import useSiteSettings from "../hooks/useSiteSettings";
 
 const NAV_ITEMS = [
     { href: "#Home", label: "Home" },
@@ -9,6 +10,7 @@ const NAV_ITEMS = [
 ];
 
 const Navbar = () => {
+    const siteName = useSiteSettings().brand.siteName;
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
@@ -37,13 +39,17 @@ const Navbar = () => {
             }`}
         >
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-[5%] lg:px-[10%]">
-                <a
-                    href="#Home"
-                    onClick={(e) => scrollToSection(e, "#Home")}
-                    className="text-base font-semibold tracking-tight2 text-ink"
-                >
-                    Maceng
-                </a>
+                {siteName ? (
+                    <a
+                        href="#Home"
+                        onClick={(e) => scrollToSection(e, "#Home")}
+                        className="text-base font-semibold tracking-tight2 text-ink"
+                    >
+                        {siteName}
+                    </a>
+                ) : (
+                    <span aria-hidden="true" />
+                )}
 
                 <div className="hidden items-center gap-6 md:flex">
                     {NAV_ITEMS.map((item) => (

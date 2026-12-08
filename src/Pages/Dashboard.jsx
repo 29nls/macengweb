@@ -3,12 +3,14 @@ import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-r
 import Projects from './dashboard/Projects'
 import Certificates from './dashboard/Certificates'
 import Comments from './dashboard/Comments'
-import { FolderGit2, Award, MessageSquare, LogOut, LayoutDashboard, Menu, X } from 'lucide-react'
+import Site from './dashboard/Site'
+import { FolderGit2, Award, MessageSquare, Settings, LogOut, LayoutDashboard, Menu, X } from 'lucide-react'
 
 const NAV_ITEMS = [
   { to: 'projects', label: 'Projects', icon: FolderGit2 },
   { to: 'certificates', label: 'Certificates', icon: Award },
   { to: 'comments', label: 'Comments', icon: MessageSquare },
+  { to: 'site', label: 'Site', icon: Settings },
 ]
 
 export default function Dashboard() {
@@ -111,6 +113,7 @@ export default function Dashboard() {
             <Route path="projects" element={<Projects />} />
             <Route path="certificates" element={<Certificates />} />
             <Route path="comments" element={<Comments />} />
+            <Route path="site" element={<Site />} />
           </Routes>
         </main>
       </div>

@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { toSlug } from '../src/utils/slug.js'
+import { DEFAULT_SETTINGS, SITE_GROUPS, mergeSettings } from '../src/site/settings.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const dataDir = path.join(__dirname, 'data')
@@ -49,6 +50,11 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   key TEXT PRIMARY KEY,
   count INTEGER NOT NULL,
   reset_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS site_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT DEFAULT (datetime('now'))
 );
 `)
 
@@ -425,6 +431,52 @@ app.get('/api/counts', (c) => c.json({
   projects: db.prepare('SELECT COUNT(*) n FROM projects WHERE is_published = 1').get().n,
   certificates: db.prepare('SELECT COUNT(*) n FROM certificates').get().n,
 }))
+
+// ---------- site settings ----------
+const MAX_SETTINGS_BYTES = 20_000
+
+const readSettings = () => {
+  const rows = db.prepare('SELECT key, value FROM site_settings').all()
+  const stored = {}
+  for (const row of rows) {
+    try {
+      stored[row.key] = JSON.parse(row.value)
+    } catch {
+      // Baris rusak dilewati; nilai bawaan tetap dipakai untuk grup itu.
+    }
+  }
+  return mergeSettings(stored)
+}
+
+app.get('/api/settings', (c) => c.json(readSettings()))
+
+app.put('/api/admin/settings/:group', auth, async (c) => {
+  const group = c.req.param('group')
+  if (!SITE_GROUPS.includes(group)) return c.json({ error: 'Not found' }, 404)
+
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid settings' }, 400)
+  }
+
+  const value = JSON.stringify(body)
+  if (value.length > MAX_SETTINGS_BYTES) return c.json({ error: 'Settings too large' }, 413)
+
+  db.prepare(
+    `INSERT INTO site_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+  ).run(group, value)
+
+  return c.json({ [group]: mergeSettings({ [group]: body })[group] })
+})
+
+app.delete('/api/admin/settings/:group', auth, (c) => {
+  const group = c.req.param('group')
+  if (!SITE_GROUPS.includes(group)) return c.json({ error: 'Not found' }, 404)
+
+  db.prepare('DELETE FROM site_settings WHERE key = ?').run(group)
+  return c.json({ [group]: DEFAULT_SETTINGS[group] })
+})
 
 // ---------- upload ----------
 app.post('/api/upload', auth, async (c) => {

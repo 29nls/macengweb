@@ -2,6 +2,7 @@ import { memo, useMemo } from "react"
 import { Link } from "react-router-dom"
 import { FileText, Code, Award, Globe } from "lucide-react"
 import usePortfolioCounts from "../hooks/usePortfolioCounts"
+import useSiteSettings from "../hooks/useSiteSettings"
 import SpotlightCard from "../components/ui/SpotlightCard"
 
 const SectionLabel = memo(({ children }) => (
@@ -12,19 +13,15 @@ const SectionLabel = memo(({ children }) => (
 ));
 SectionLabel.displayName = "SectionLabel";
 
-const ProfileImage = memo(() => (
-  <div className="flex justify-end items-center">
-    <div className="relative w-72 h-72 sm:w-80 sm:h-80 border border-line rounded-panel overflow-hidden">
+const ProfileImage = memo(({ src, thumb, alt }) => (
+  <div className="flex items-center justify-end">
+    <div className="relative h-72 w-72 overflow-hidden rounded-panel border border-line sm:h-80 sm:w-80">
       <picture>
-        <source
-          type="image/webp"
-          srcSet="/Photo-opt-320w.webp 320w, /Photo-opt.webp 640w"
-          sizes="(max-width: 640px) 288px, 320px"
-        />
+        {thumb && <source type="image/webp" srcSet={`${thumb} 320w, ${src} 640w`} sizes="(max-width: 640px) 288px, 320px" />}
         <img
-          src="/Photo-opt.jpg"
-          alt="Profile Maceng"
-          className="w-full h-full object-cover"
+          src={src}
+          alt={alt}
+          className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"
         />
@@ -37,10 +34,10 @@ ProfileImage.displayName = "ProfileImage";
 const StatCard = memo(({ icon: Icon, value, label, description }) => (
   <div className="h-full">
     <SpotlightCard className="h-full">
-      <div className="p-6 h-full flex flex-col justify-between gap-6">
+      <div className="flex h-full flex-col justify-between gap-6 p-6">
         <div className="flex items-center justify-between">
-          <Icon className="w-5 h-5 text-quiet" aria-hidden="true" />
-          <span className="text-3xl font-semibold text-ink tabular-nums">{value}</span>
+          <Icon className="h-5 w-5 text-quiet" aria-hidden="true" />
+          <span className="text-3xl font-semibold tabular-nums text-ink">{value}</span>
         </div>
         <div className="space-y-1">
           <p className="text-xs uppercase tracking-[0.12em] text-muted">{label}</p>
@@ -54,6 +51,8 @@ StatCard.displayName = "StatCard";
 
 const AboutPage = () => {
   const { projectCount, certificateCount } = usePortfolioCounts();
+  const settings = useSiteSettings();
+  const about = settings.about;
 
   const YearExperience = useMemo(() => {
     const startDate = new Date("2021-11-06");
@@ -65,19 +64,16 @@ const AboutPage = () => {
     );
   }, []);
 
-  const totalProjects = projectCount;
-  const totalCertificates = certificateCount;
-
   const statsData = useMemo(() => [
     {
       icon: Code,
-      value: totalProjects,
+      value: projectCount,
       label: "Total Projects",
       description: "Published work in the portfolio",
     },
     {
       icon: Award,
-      value: totalCertificates,
+      value: certificateCount,
       label: "Certificates",
       description: "Course records from the archive",
     },
@@ -87,55 +83,63 @@ const AboutPage = () => {
       label: "Years of Experience",
       description: "Since November 2021",
     },
-  ], [totalProjects, totalCertificates, YearExperience]);
+  ], [projectCount, certificateCount, YearExperience]);
 
   return (
     <section
-      className="bg-surface text-ink px-[5%] lg:px-[10%] py-20 border-t border-line"
+      className="border-t border-line bg-surface px-[5%] py-20 text-ink lg:px-[10%]"
       id="About"
     >
-      <div className="max-w-6xl mx-auto space-y-12">
+      <div className="mx-auto max-w-6xl space-y-12">
         <div className="space-y-4">
           <SectionLabel>About</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tightest max-w-2xl">
-            Saya membangun antarmuka web yang cepat, jelas, dan enak dipakai.
-          </h2>
+          {about.heading && (
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-tightest sm:text-4xl lg:text-5xl">
+              {about.heading}
+            </h2>
+          )}
         </div>
 
         <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
           <div className="space-y-6">
-            <p className="text-base text-muted leading-relaxed max-w-xl">
-              Saya adalah mahasiswa Teknik Informatika yang berfokus pada pengembangan Front-End.
-              Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya
-              memberikan solusi terbaik dalam setiap proyek yang saya kerjakan.
-            </p>
+            {about.summary && (
+              <p className="max-w-xl text-base leading-relaxed text-muted">{about.summary}</p>
+            )}
 
-            <blockquote className="border-l border-accent pl-4 text-sm text-muted italic">
-              Leveraging AI as a professional tool, not a replacement.
-            </blockquote>
+            {about.quote && (
+              <blockquote className="border-l border-accent pl-4 text-sm italic text-muted">
+                {about.quote}
+              </blockquote>
+            )}
 
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/cv"
                 className="inline-flex h-11 items-center justify-center gap-2 border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
               >
-                <FileText className="w-4 h-4" aria-hidden="true" />
+                <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>View / Download CV</span>
               </Link>
               <a
                 href="#Portofolio"
                 className="inline-flex h-11 items-center justify-center gap-2 border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
               >
-                <Code className="w-4 h-4" aria-hidden="true" />
+                <Code className="h-4 w-4" aria-hidden="true" />
                 <span>View Projects</span>
               </a>
             </div>
           </div>
 
-          <ProfileImage />
+          {about.photoUrl && (
+            <ProfileImage
+              src={about.photoUrl}
+              thumb={about.photoThumbUrl}
+              alt={`Profile ${settings.brand.siteName}`}
+            />
+          )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {statsData.map((stat) => (
             <StatCard key={stat.label} {...stat} />
           ))}

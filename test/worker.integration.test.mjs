@@ -414,4 +414,66 @@ describe('Worker Integration Suite', () => {
     assert.equal(typeof health.projects, 'number')
     assert.equal(typeof health.certificates, 'number')
   })
+
+  it('7. serves and edits site settings only for authed admins', async () => {
+    const initialRes = await req('/api/settings')
+    assert.equal(initialRes.status, 200)
+    const initial = await initialRes.json()
+    assert.equal(
+      initial.hero.tagline,
+      'Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.',
+    )
+    assert.equal(initial.brand.siteName, 'Maceng')
+
+    const anonPut = await req('/api/admin/settings/hero', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tagline: 'Tagline baru' }),
+    })
+    assert.equal(anonPut.status, 401)
+
+    const token = await loginAsAdmin('10.0.6.1')
+    const putRes = await req('/api/admin/settings/hero', {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ tagline: 'Tagline baru' }),
+    })
+    assert.equal(putRes.status, 200)
+    const putBody = await putRes.json()
+    assert.equal(putBody.hero.tagline, 'Tagline baru')
+
+    const afterPut = await (await req('/api/settings')).json()
+    assert.equal(afterPut.hero.tagline, 'Tagline baru')
+    assert.equal(afterPut.brand.siteName, 'Maceng')
+
+    const delRes = await req('/api/admin/settings/hero', {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    assert.equal(delRes.status, 200)
+    const delBody = await delRes.json()
+    assert.equal(
+      delBody.hero.tagline,
+      'Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.',
+    )
+
+    const afterDelete = await (await req('/api/settings')).json()
+    assert.equal(
+      afterDelete.hero.tagline,
+      'Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.',
+    )
+
+    const unknownGroup = await req('/api/admin/settings/nope', {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ x: 1 }),
+    })
+    assert.equal(unknownGroup.status, 404)
+  })
 })

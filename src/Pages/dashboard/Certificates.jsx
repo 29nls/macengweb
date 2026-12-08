@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from "../../api";
-import { prepareImageUpload, responsiveImageProps } from "../../utils/imageUpload";
+import { responsiveImageProps } from "../../utils/imageUpload";
+import { uploadImage } from "../../utils/uploadImage";
 import { Award, Upload, Trash2, ImageIcon, Plus } from 'lucide-react'
 
 const Card = ({ children, className = '' }) => (
@@ -70,15 +71,11 @@ export default function Certificates() {
     setPreview(URL.createObjectURL(f))
   }
 
-  const uploadImage = async () => {
+  const handleUpload = async () => {
     if (!file) return
     setUploading(true)
     try {
-      const { file: optimizedFile, thumb } = await prepareImageUpload(file)
-      const form = new FormData()
-      form.append('file', optimizedFile)
-      if (thumb) form.append('thumb', thumb)
-      const { url } = await api.post('/api/upload', form)
+      const url = await uploadImage(file)
       await api.post('/api/certificates', { Img: url })
 
       setFile(null); setPreview(null)
@@ -150,7 +147,7 @@ export default function Certificates() {
                 </button>
                 <button
                   type="button"
-                  onClick={uploadImage}
+                  onClick={handleUpload}
                   disabled={uploading}
                   className="inline-flex h-9 items-center gap-2 border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
                 >

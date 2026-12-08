@@ -5,6 +5,7 @@
 import { Hono } from 'hono'
 import { sign, verify } from 'hono/jwt'
 import { toSlug } from '../src/utils/slug.js'
+import { DEFAULT_SETTINGS, SITE_GROUPS, mergeSettings } from '../src/site/settings.js'
 
 const app = new Hono()
 
@@ -217,6 +218,22 @@ const projectBody = (body) => ({
   is_published: body.is_published === false ? 0 : 1,
   order_index: Number(body.order_index) || 0,
 })
+
+// ---------- site settings ----------
+const readSettings = async (db) => {
+  const { results } = await db.prepare('SELECT key, value FROM site_settings').all()
+  const stored = {}
+  for (const row of results) {
+    try {
+      stored[row.key] = JSON.parse(row.value)
+    } catch {
+      // Baris rusak dilewati; nilai bawaan tetap dipakai untuk grup itu.
+    }
+  }
+  return mergeSettings(stored)
+}
+
+const MAX_SETTINGS_BYTES = 20_000
 
 const escapeXml = (value) =>
   String(value ?? '')
@@ -546,6 +563,39 @@ app.get('/api/counts', async (c) => {
     c.env.DB.prepare('SELECT COUNT(*) AS n FROM certificates').first(),
   ])
   return c.json({ projects: projects.n, certificates: certificates.n })
+})
+
+// ---------- site settings ----------
+app.get('/api/settings', async (c) => c.json(await readSettings(c.env.DB)))
+
+app.put('/api/admin/settings/:group', auth, async (c) => {
+  const group = c.req.param('group')
+  if (!SITE_GROUPS.includes(group)) return c.json({ error: 'Not found' }, 404)
+
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid settings' }, 400)
+  }
+
+  const value = JSON.stringify(body)
+  if (value.length > MAX_SETTINGS_BYTES) return c.json({ error: 'Settings too large' }, 413)
+
+  await c.env.DB.prepare(
+    `INSERT INTO site_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+  )
+    .bind(group, value)
+    .run()
+
+  return c.json({ [group]: mergeSettings({ [group]: body })[group] })
+})
+
+app.delete('/api/admin/settings/:group', auth, async (c) => {
+  const group = c.req.param('group')
+  if (!SITE_GROUPS.includes(group)) return c.json({ error: 'Not found' }, 404)
+
+  await c.env.DB.prepare('DELETE FROM site_settings WHERE key = ?').bind(group).run()
+  return c.json({ [group]: DEFAULT_SETTINGS[group] })
 })
 
 // ---------- upload (R2) ----------

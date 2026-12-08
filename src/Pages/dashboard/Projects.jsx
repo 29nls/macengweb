@@ -1,42 +1,13 @@
 import { useEffect, useState } from "react";
 import { api } from "../../api";
 import { isProjectPublished } from "../../utils/projects";
-import { prepareImageUpload, responsiveImageProps } from "../../utils/imageUpload";
+import { responsiveImageProps } from "../../utils/imageUpload";
+import { uploadImage } from "../../utils/uploadImage";
+import { InputField, TextAreaField, labelClass } from "../../components/ui/Field";
 import { Plus, Trash2, Upload, FolderGit2, X, ImageIcon, ExternalLink, Github, Pencil, Eye, EyeOff, Sparkles } from "lucide-react";
 
 const Card = ({ children, className = "" }) => (
   <div className={`border border-line bg-surface ${className}`}>{children}</div>
-);
-
-const labelClass = "block text-xs uppercase tracking-[0.12em] text-quiet";
-const fieldClass =
-  "w-full border border-line bg-surface-deep px-4 py-2.5 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent";
-
-const InputField = ({ label, value, onChange, placeholder, type = "text", required = false }) => (
-  <div className="space-y-2">
-    <label className={labelClass}>{label}</label>
-    <input
-      type={type}
-      value={value}
-      onChange={onChange}
-      placeholder={placeholder}
-      required={required}
-      className={fieldClass}
-    />
-  </div>
-);
-
-const TextAreaField = ({ label, value, onChange, placeholder, rows = 2 }) => (
-  <div className="space-y-2">
-    <label className={labelClass}>{label}</label>
-    <textarea
-      value={value}
-      onChange={onChange}
-      placeholder={placeholder}
-      rows={rows}
-      className={`${fieldClass} resize-none`}
-    />
-  </div>
 );
 
 const SkeletonCard = () => (
@@ -347,15 +318,6 @@ export default function Projects() {
   useEffect(() => {
     fetchProjects();
   }, []);
-
-  const uploadImage = async (f) => {
-    const { file, thumb } = await prepareImageUpload(f);
-    const form = new FormData();
-    form.append("file", file);
-    if (thumb) form.append("thumb", thumb);
-    const { url } = await api.post("/api/upload", form);
-    return url;
-  };
 
   const handleCreate = async (form, file) => {
     setUploading(true);
