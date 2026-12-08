@@ -2,19 +2,29 @@ import { useState } from 'react'
 import { api } from "../api";
 import { useNavigate } from 'react-router-dom'
 import { Mail, Lock, LogIn, Sparkles, Eye, EyeOff } from 'lucide-react'
+import TurnstileWidget from '../components/TurnstileWidget'
+
+const HAS_TURNSTILE = Boolean(import.meta.env.VITE_TURNSTILE_SITE_KEY)
 
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [resetKey, setResetKey] = useState(0)
   const navigate = useNavigate()
 
   const handleLogin = async (e) => {
     e.preventDefault()
+    if (HAS_TURNSTILE && !turnstileToken) return
     setLoading(true)
     try {
-      const { token, user } = await api.post('/api/login', { email, password })
+      const { token, user } = await api.post('/api/login', {
+        email,
+        password,
+        turnstileToken,
+      })
       if (user?.role !== 'admin') {
         alert('Access denied')
         setLoading(false)
@@ -24,6 +34,7 @@ export default function Login() {
       navigate('/dashboard')
     } catch (err) {
       alert(err.message)
+      setResetKey((k) => k + 1)
     } finally {
       setLoading(false)
     }
@@ -89,7 +100,13 @@ export default function Login() {
                 </div>
               </div>
 
-              <button type="submit" disabled={loading} className="relative group/btn w-full mt-1">
+              <TurnstileWidget onVerify={setTurnstileToken} resetKey={resetKey} />
+
+              <button
+                type="submit"
+                disabled={loading || (HAS_TURNSTILE && !turnstileToken)}
+                className="relative group/btn w-full mt-1 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-[#4f52c9] to-[#8644c5] rounded-xl opacity-70 blur group-hover/btn:opacity-100 transition duration-300" />
                 <div className="relative h-11 bg-[#030014] rounded-xl border border-white/10 flex items-center justify-center gap-2 overflow-hidden">
                   <div className="absolute inset-0 scale-x-0 group-hover/btn:scale-x-100 origin-left transition-transform duration-500 bg-gradient-to-r from-[#4f52c9]/20 to-[#8644c5]/20" />

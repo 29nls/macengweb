@@ -1,16 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
-
-import { api } from "../api"; 
+import { api } from "../api";
 import { prepareProjects } from "../utils/projects";
-
-import PropTypes from "prop-types";
 import SwipeablePanels from "../components/SwipeablePanels";
-import { useTheme } from "@mui/material/styles";
-import AppBar from "@mui/material/AppBar";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
 import CardProject from "../components/CardProject";
 import TechStackIcon from "../components/TechStackIcon";
 import AOS from "aos";
@@ -23,33 +14,10 @@ import {
 } from "../components/PortfolioState";
 import { Code, Award, Boxes } from "lucide-react";
 
-
 const ToggleButton = ({ onClick, isShowingMore }) => (
   <button
     onClick={onClick}
-    className="
-      px-3 py-1.5
-      text-slate-300 
-      hover:text-white 
-      text-sm 
-      font-medium 
-      transition-all 
-      duration-300 
-      ease-in-out
-      flex 
-      items-center 
-      gap-2
-      bg-white/5 
-      hover:bg-white/10
-      rounded-md
-      border 
-      border-white/10
-      hover:border-white/20
-      backdrop-blur-sm
-      group
-      relative
-      overflow-hidden
-    "
+    className="px-3 py-1.5 text-slate-300 hover:text-white text-sm font-medium transition-all duration-300 ease-in-out flex items-center gap-2 bg-white/5 hover:bg-white/10 rounded-md border border-white/10 hover:border-white/20 backdrop-blur-sm group relative overflow-hidden"
   >
     <span className="relative z-10 flex items-center gap-2">
       {isShowingMore ? "See Less" : "See More"}
@@ -63,11 +31,9 @@ const ToggleButton = ({ onClick, isShowingMore }) => (
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={`
-          transition-transform 
-          duration-300 
-          ${isShowingMore ? "group-hover:-translate-y-0.5" : "group-hover:translate-y-0.5"}
-        `}
+        className={`transition-transform duration-300 ${
+          isShowingMore ? "group-hover:-translate-y-0.5" : "group-hover:translate-y-0.5"
+        }`}
       >
         <polyline points={isShowingMore ? "18 15 12 9 6 15" : "6 9 12 15 18 9"}></polyline>
       </svg>
@@ -76,39 +42,25 @@ const ToggleButton = ({ onClick, isShowingMore }) => (
   </button>
 );
 
-
-function TabPanel({ children, value, index, ...other }) {
+function TabPanel({ children, value, index }) {
   return (
     <div
       role="tabpanel"
       hidden={value !== index}
       id={`full-width-tabpanel-${index}`}
       aria-labelledby={`full-width-tab-${index}`}
-      {...other}
     >
-      {value === index && (
-        <Box sx={{ p: { xs: 1, sm: 3 } }}>
-          <Typography component="div">{children}</Typography>
-        </Box>
-      )}
+      {value === index && <div className="p-2 sm:p-6">{children}</div>}
     </div>
   );
 }
 
-TabPanel.propTypes = {
-  children: PropTypes.node,
-  index: PropTypes.number.isRequired,
-  value: PropTypes.number.isRequired,
-};
+const TABS = [
+  { label: "Projects", icon: Code },
+  { label: "Certificates", icon: Award },
+  { label: "Tech Stack", icon: Boxes },
+];
 
-function a11yProps(index) {
-  return {
-    id: `full-width-tab-${index}`,
-    "aria-controls": `full-width-tabpanel-${index}`,
-  };
-}
-
-// techStacks tetap sama
 const techStacks = [
   { icon: "html.svg", language: "HTML" },
   { icon: "css.svg", language: "CSS" },
@@ -125,15 +77,13 @@ const techStacks = [
 ];
 
 export default function FullWidthTabs() {
-  const theme = useTheme();
   const [value, setValue] = useState(0);
   const [projects, setProjects] = useState([]);
   const [certificates, setCertificates] = useState([]);
-  // "idle" = masih memuat, "success" = fetch selesai, "error" = fetch gagal.
   const [status, setStatus] = useState("idle");
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllCertificates, setShowAllCertificates] = useState(false);
-  const isMobile = window.innerWidth < 768;
+  const isMobile = typeof window !== "undefined" ? window.innerWidth < 768 : false;
   const initialItems = isMobile ? 4 : 6;
 
   useEffect(() => {
@@ -142,26 +92,21 @@ export default function FullWidthTabs() {
     });
   }, []);
 
-
   const fetchData = useCallback(async () => {
-    // Jangan tampilkan skeleton saat data masih tersedia dari cache;
-    // skeleton hanya untuk kondisi tanpa data sama sekali.
     setStatus((prev) =>
       prev === "error" || (projects.length === 0 && certificates.length === 0)
         ? "idle"
-        : prev
+        : prev,
     );
     try {
-      // Mengambil data dari API lokal secara paralel.
-      // Filter & urutan diterapkan lagi di sisi klien sebagai jaring pengaman,
-      // supaya proyek yang belum dipublikasikan tidak pernah ikut tersimpan di cache.
       const [projectsData, certificatesData] = await Promise.all([
         api.get("/api/projects"),
         api.get("/api/certificates"),
       ]);
       const projectData = prepareProjects(
-        projectsData.filter((p) => p.is_published !== false)
-          .sort((a, b) => (a.order_index - b.order_index) || (b.id - a.id))
+        projectsData
+          .filter((p) => p.is_published !== false)
+          .sort((a, b) => a.order_index - b.order_index || b.id - a.id),
       );
       const certificateData = certificatesData || [];
 
@@ -169,11 +114,9 @@ export default function FullWidthTabs() {
       setCertificates(certificateData);
       setStatus("success");
 
-      // Store in localStorage (fungsionalitas ini tetap dipertahankan)
       localStorage.setItem("projects", JSON.stringify(projectData));
       localStorage.setItem("certificates", JSON.stringify(certificateData));
-      
-      // Dispatch custom event to notify other components (like About)
+
       window.dispatchEvent(new Event("portfolioDataUpdated"));
     } catch (error) {
       console.error("Error fetching data from API:", error.message);
@@ -181,160 +124,107 @@ export default function FullWidthTabs() {
     }
   }, [projects.length, certificates.length]);
 
-
-
   useEffect(() => {
-    // Coba ambil dari localStorage dulu untuk laod lebih cepat
-    const cachedProjects = localStorage.getItem('projects');
-    const cachedCertificates = localStorage.getItem('certificates');
+    const cachedProjects = localStorage.getItem("projects");
+    const cachedCertificates = localStorage.getItem("certificates");
 
     if (cachedProjects && cachedCertificates) {
-        try {
-            // Cache lama bisa masih berisi proyek yang kini sudah tidak dipublikasikan,
-            // jadi simpan ulang dalam keadaan sudah tersaring dan terurut.
-            setProjects(prepareProjects(JSON.parse(cachedProjects)));
-            setCertificates(JSON.parse(cachedCertificates));
-        } catch {
-            // Cache korup: buang supaya tidak terus-menerus gagal dibaca,
-            // fetchData() di bawah akan mengisi ulang dari server.
-            localStorage.removeItem('projects');
-            localStorage.removeItem('certificates');
-        }
+      try {
+        setProjects(prepareProjects(JSON.parse(cachedProjects)));
+        setCertificates(JSON.parse(cachedCertificates));
+      } catch {
+        localStorage.removeItem("projects");
+        localStorage.removeItem("certificates");
+      }
     }
-    
-    fetchData(); // Tetap panggil fetchData untuk sinkronisasi data terbaru
+
+    fetchData();
   }, [fetchData]);
 
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
-
   const toggleShowMore = useCallback((type) => {
-    if (type === 'projects') {
-      setShowAllProjects(prev => !prev);
+    if (type === "projects") {
+      setShowAllProjects((prev) => !prev);
     } else {
-      setShowAllCertificates(prev => !prev);
+      setShowAllCertificates((prev) => !prev);
     }
   }, []);
 
   const displayedProjects = showAllProjects ? projects : projects.slice(0, initialItems);
-  const displayedCertificates = showAllCertificates ? certificates : certificates.slice(0, initialItems);
+  const displayedCertificates = showAllCertificates
+    ? certificates
+    : certificates.slice(0, initialItems);
 
-  // Sisa dari komponen (return statement) tidak ada perubahan
   return (
-    <div className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] bg-[#030014] overflow-hidden" id="Portofolio">
-      {/* Header section - unchanged */}
+    <div
+      className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] bg-[#030014] overflow-hidden"
+      id="Portofolio"
+    >
       <div className="text-center pb-10" data-aos="fade-up" data-aos-duration="1000">
         <h2 className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
-          <span style={{
-            color: '#6366f1',
-            backgroundImage: 'linear-gradient(45deg, #6366f1 10%, #a855f7 93%)',
-            WebkitBackgroundClip: 'text',
-            backgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
-          }}>
+          <span
+            style={{
+              color: "#6366f1",
+              backgroundImage: "linear-gradient(45deg, #6366f1 10%, #a855f7 93%)",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}
+          >
             Portfolio Showcase
           </span>
         </h2>
         <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2">
-          Explore my journey through projects, certifications, and technical expertise. 
+          Explore my journey through projects, certifications, and technical expertise.
           Each section represents a milestone in my continuous learning path.
         </p>
       </div>
 
-      <Box sx={{ width: "100%" }}>
-        {/* AppBar and Tabs section - unchanged */}
-        <AppBar
-          position="static"
-          elevation={0}
-          sx={{
-            bgcolor: "transparent",
-            border: "1px solid rgba(255, 255, 255, 0.1)",
-            borderRadius: "20px",
-            position: "relative",
-            overflow: "hidden",
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: "linear-gradient(180deg, rgba(139, 92, 246, 0.03) 0%, rgba(59, 130, 246, 0.03) 100%)",
-              backdropFilter: "blur(10px)",
-              zIndex: 0,
-            },
-          }}
-          className="md:px-4"
-        >
-          {/* Tabs remain unchanged */}
-          <Tabs
-            value={value}
-            onChange={handleChange}
-            textColor="secondary"
-            indicatorColor="secondary"
-            variant="fullWidth"
-            sx={{
-              minHeight: "70px",
-              "& .MuiTab-root": {
-                fontSize: { xs: "0.9rem", md: "1rem" },
-                fontWeight: "600",
-                color: "#94a3b8",
-                textTransform: "none",
-                transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-                padding: "20px 0",
-                zIndex: 1,
-                margin: "8px",
-                borderRadius: "12px",
-                "&:hover": {
-                  color: "#ffffff",
-                  backgroundColor: "rgba(139, 92, 246, 0.1)",
-                  transform: "translateY(-2px)",
-                  "& .lucide": {
-                    transform: "scale(1.1) rotate(5deg)",
-                  },
-                },
-                "&.Mui-selected": {
-                  color: "#fff",
-                  background: "linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2))",
-                  boxShadow: "0 4px 15px -3px rgba(139, 92, 246, 0.2)",
-                  "& .lucide": {
-                    color: "#a78bfa",
-                  },
-                },
-              },
-              "& .MuiTabs-indicator": {
-                height: 0,
-              },
-              "& .MuiTabs-flexContainer": {
-                gap: "8px",
-              },
-            }}
+      <div className="w-full">
+        {/* Accessible Tablist */}
+        <div className="relative overflow-hidden rounded-[20px] border border-white/10 md:px-4">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-violet-500/[0.03] to-blue-500/[0.03] backdrop-blur-[10px] pointer-events-none"
+          />
+          <div
+            role="tablist"
+            aria-label="Portfolio sections"
+            className="relative z-10 grid grid-cols-3 gap-2 min-h-[70px] p-2"
           >
-            <Tab
-              icon={<Code className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Projects"
-              {...a11yProps(0)}
-            />
-            <Tab
-              icon={<Award className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Certificates"
-              {...a11yProps(1)}
-            />
-            <Tab
-              icon={<Boxes className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Tech Stack"
-              {...a11yProps(2)}
-            />
-          </Tabs>
-        </AppBar>
+            {TABS.map((tab, index) => {
+              const Icon = tab.icon;
+              const selected = value === index;
+              return (
+                <button
+                  key={tab.label}
+                  type="button"
+                  role="tab"
+                  id={`full-width-tab-${index}`}
+                  aria-selected={selected}
+                  aria-controls={`full-width-tabpanel-${index}`}
+                  onClick={() => setValue(index)}
+                  className={`group flex flex-col items-center justify-center py-4 px-2 rounded-xl text-sm md:text-base font-semibold transition-all duration-300 ${
+                    selected
+                      ? "text-white bg-gradient-to-br from-violet-500/20 to-blue-500/20 shadow-[0_4px_15px_-3px_rgba(139,92,246,0.2)]"
+                      : "text-slate-400 hover:text-white hover:bg-violet-500/10 hover:-translate-y-0.5"
+                  }`}
+                >
+                  <Icon
+                    className={`mb-2 w-5 h-5 transition-all duration-300 ${
+                      selected
+                        ? "text-[#a78bfa]"
+                        : "group-hover:scale-110 group-hover:rotate-6"
+                    }`}
+                  />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-        <SwipeablePanels
-          axis={theme.direction === "rtl" ? "x-reverse" : "x"}
-          index={value}
-          onChangeIndex={setValue}
-        >
-          <TabPanel value={value} index={0} dir={theme.direction}>
+        <SwipeablePanels axis="x" index={value} onChangeIndex={setValue}>
+          <TabPanel value={value} index={0}>
             {status === "idle" && projects.length === 0 && (
               <PortfolioSkeleton variant="projects" />
             )}
@@ -346,38 +236,44 @@ export default function FullWidthTabs() {
             )}
             {projects.length > 0 && (
               <>
-            <div className="container mx-auto flex justify-center items-center overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-5">
-                {displayedProjects.map((project, index) => (
-                  <div
-                    key={project.id || index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
-                  >
-                    <CardProject
-                      Img={project.Img}
-                      Title={project.Title}
-                      Description={project.Description}
-                      Link={project.Link}
-                      id={project.id}
+                <div className="container mx-auto flex justify-center items-center overflow-hidden">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-5">
+                    {displayedProjects.map((project, index) => (
+                      <div
+                        key={project.id || index}
+                        data-aos={
+                          index % 3 === 0
+                            ? "fade-up-right"
+                            : index % 3 === 1
+                              ? "fade-up"
+                              : "fade-up-left"
+                        }
+                        data-aos-duration={index % 3 === 1 ? "1200" : "1000"}
+                      >
+                        <CardProject
+                          Img={project.Img}
+                          Title={project.Title}
+                          Description={project.Description}
+                          Link={project.Link}
+                          id={project.id}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                {projects.length > initialItems && (
+                  <div className="mt-6 w-full flex justify-start">
+                    <ToggleButton
+                      onClick={() => toggleShowMore("projects")}
+                      isShowingMore={showAllProjects}
                     />
                   </div>
-                ))}
-              </div>
-            </div>
-            {projects.length > initialItems && (
-              <div className="mt-6 w-full flex justify-start">
-                <ToggleButton
-                  onClick={() => toggleShowMore('projects')}
-                  isShowingMore={showAllProjects}
-                />
-              </div>
-            )}
+                )}
               </>
             )}
           </TabPanel>
 
-          <TabPanel value={value} index={1} dir={theme.direction}>
+          <TabPanel value={value} index={1}>
             {status === "idle" && certificates.length === 0 && (
               <PortfolioSkeleton variant="certificates" />
             )}
@@ -389,39 +285,51 @@ export default function FullWidthTabs() {
             )}
             {certificates.length > 0 && (
               <>
-            <div className="container mx-auto flex justify-center items-center overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-3 md:gap-5 gap-4">
-                {displayedCertificates.map((certificate, index) => (
-                  <div
-                    key={certificate.id || index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
-                  >
-                    <Certificate ImgSertif={certificate.Img} />
+                <div className="container mx-auto flex justify-center items-center overflow-hidden">
+                  <div className="grid grid-cols-1 md:grid-cols-3 md:gap-5 gap-4">
+                    {displayedCertificates.map((certificate, index) => (
+                      <div
+                        key={certificate.id || index}
+                        data-aos={
+                          index % 3 === 0
+                            ? "fade-up-right"
+                            : index % 3 === 1
+                              ? "fade-up"
+                              : "fade-up-left"
+                        }
+                        data-aos-duration={index % 3 === 1 ? "1200" : "1000"}
+                      >
+                        <Certificate ImgSertif={certificate.Img} />
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
-            {certificates.length > initialItems && (
-              <div className="mt-6 w-full flex justify-start">
-                <ToggleButton
-                  onClick={() => toggleShowMore('certificates')}
-                  isShowingMore={showAllCertificates}
-                />
-              </div>
-            )}
+                </div>
+                {certificates.length > initialItems && (
+                  <div className="mt-6 w-full flex justify-start">
+                    <ToggleButton
+                      onClick={() => toggleShowMore("certificates")}
+                      isShowingMore={showAllCertificates}
+                    />
+                  </div>
+                )}
               </>
             )}
           </TabPanel>
 
-          <TabPanel value={value} index={2} dir={theme.direction}>
+          <TabPanel value={value} index={2}>
             <div className="container mx-auto flex justify-center items-center overflow-hidden pb-[5%]">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 gap-5">
                 {techStacks.map((stack, index) => (
                   <div
                     key={index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
+                    data-aos={
+                      index % 3 === 0
+                        ? "fade-up-right"
+                        : index % 3 === 1
+                          ? "fade-up"
+                          : "fade-up-left"
+                    }
+                    data-aos-duration={index % 3 === 1 ? "1200" : "1000"}
                   >
                     <TechStackIcon TechStackIcon={stack.icon} Language={stack.language} />
                   </div>
@@ -430,7 +338,7 @@ export default function FullWidthTabs() {
             </div>
           </TabPanel>
         </SwipeablePanels>
-      </Box>
+      </div>
     </div>
   );
 }

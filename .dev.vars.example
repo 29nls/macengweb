@@ -1,0 +1,10 @@
+# Salin ke .dev.vars lalu isi nilai asli. Untuk deploy, set lewat:
+#   npx wrangler secret put JWT_SECRET
+#   npx wrangler secret put TURNSTILE_SECRET_KEY
+#   npx wrangler secret put DISCORD_WEBHOOK_URL
+JWT_SECRET=ganti-dengan-string-acak-panjang
+PBKDF2_ITERATIONS=100000
+ENVIRONMENT=development
+TURNSTILE_SECRET_KEY=
+VITE_TURNSTILE_SITE_KEY=
+DISCORD_WEBHOOK_URL=

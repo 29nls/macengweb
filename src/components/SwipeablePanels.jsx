@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { animate, motion, useDragControls, useMotionValue } from "framer-motion";
-import PropTypes from "prop-types";
 
 /**
  * Pengganti ringan react-swipeable-views berbasis framer-motion.
@@ -147,10 +146,3 @@ export default function SwipeablePanels({
   );
 }
 
-SwipeablePanels.propTypes = {
-  index: PropTypes.number.isRequired,
-  onChangeIndex: PropTypes.func,
-  axis: PropTypes.oneOf(["x", "x-reverse"]),
-  containerStyle: PropTypes.object,
-  children: PropTypes.node,
-};

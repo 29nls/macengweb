@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "maceng",
+  "main": "worker/index.js",
+  // Tetap aktifkan workers.dev sebagai URL cadangan saat memakai custom domain.
+  "workers_dev": true,
+  // 2026-12-03 = versi runtime workerd yang dipasang wrangler ini.
+  "compatibility_date": "2026-12-03",
+  "routes": [
+    // Custom Domain: record DNS + sertifikat dibuat otomatis oleh Cloudflare.
+    { "pattern": "maceng.my.id", "custom_domain": true },
+    { "pattern": "www.maceng.my.id", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist/",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    // Worker dijalankan lebih dulu agar redirect www bisa bekerja;
+    // aset ber-hash tetap dilayani langsung tanpa melewati Worker.
+    "run_worker_first": ["/*", "!/assets/*"]
+  },
+  "d1_databases": [
+    {
+      // Harus sama dengan env.DB di worker/index.js
+      "binding": "DB",
+      "database_name": "maceng-db",
+      "database_id": "dafa304f-580d-495e-b9de-109b7681010d"
+    }
+  ],
+  "r2_buckets": [
+    {
+      // Harus sama dengan env.FILES di worker/index.js
+      "binding": "FILES",
+      "bucket_name": "maceng-uploads"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}

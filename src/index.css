@@ -120,6 +120,49 @@ body {
   outline-offset: 2px;
 }
 
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .pointer-events-none,
+  nav,
+  footer {
+    display: none !important;
+  }
+  #cv-sheet {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  #cv-sheet h1,
+  #cv-sheet h2,
+  #cv-sheet h3,
+  #cv-sheet p,
+  #cv-sheet li,
+  #cv-sheet span,
+  #cv-sheet a {
+    color: #111827 !important;
+  }
+  #cv-sheet .cv-card {
+    background: #f9fafb !important;
+    border-color: #d1d5db !important;
+  }
+  #cv-sheet .cv-chip {
+    background: #f3f4f6 !important;
+    border-color: #d1d5db !important;
+    color: #1f2937 !important;
+  }
+}
+
 
 /* 
   .container {

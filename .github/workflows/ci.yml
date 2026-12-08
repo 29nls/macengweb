@@ -10,8 +10,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint-and-build:
-    name: Lint & production build
+  lint-build-test:
+    name: Lint, build & Worker integration tests
     runs-on: ubuntu-latest
 
     steps:
@@ -31,4 +31,43 @@ jobs:
         run: npm run lint
 
       - name: Production build
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY }}
         run: npm run build
+
+      - name: Worker integration tests
+        run: npm test
+
+  preview-deploy:
+    name: PR Preview Deploy
+    needs: lint-build-test
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production build
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY }}
+        run: npm run build
+
+      - name: Upload Wrangler preview version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "CLOUDFLARE_API_TOKEN not configured; skipping preview deploy."
+            exit 0
+          fi
+          npx wrangler versions upload --preview-alias pr-${{ github.event.pull_request.number }}

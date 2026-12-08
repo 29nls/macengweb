@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from "../../api";
+import { prepareImageUpload, responsiveImageProps } from "../../utils/imageUpload";
 import { Award, Upload, Trash2, ImageIcon, Plus } from 'lucide-react'
-
 const Card = ({ children, className = '' }) => (
   <div className={`relative group ${className}`}>
     <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-2xl blur opacity-10 group-hover:opacity-25 transition duration-500" />
@@ -32,8 +32,10 @@ const CertCard = ({ cert, onDelete }) => {
           <div className="w-full aspect-[16/11.5] bg-white/5 animate-pulse" />
         )}
         <img
-          src={cert.Img}
+          {...responsiveImageProps(cert.Img)}
           alt="Certificate"
+          loading="lazy"
+          decoding="async"
           onLoad={() => setImgLoaded(true)}
           className={`w-full aspect-[16/11.5] object-cover group-hover:scale-105 transition-transform duration-500 ${imgLoaded ? 'block' : 'hidden'}`}
         />
@@ -85,8 +87,10 @@ export default function Certificates() {
     if (!file) return
     setUploading(true)
     try {
+      const { file: optimizedFile, thumb } = await prepareImageUpload(file)
       const form = new FormData()
-      form.append('file', file)
+      form.append('file', optimizedFile)
+      if (thumb) form.append('thumb', thumb)
       const { url } = await api.post('/api/upload', form)
       await api.post('/api/certificates', { Img: url })
 

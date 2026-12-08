@@ -16,10 +16,14 @@ import {
   Code,
   Home,
   RefreshCw,
+  Target,
+  UserCheck,
+  TrendingUp,
 } from "lucide-react";
 import Swal from "sweetalert2";
 import { toSlug } from "../utils/slug";
 import { prepareProjects, isProjectPublished } from "../utils/projects";
+import { responsiveImageProps } from "../utils/imageUpload";
 import { api } from "../api";
 
 const CACHE_KEY = "projects";
@@ -419,46 +423,47 @@ const ProjectDetails = () => {
   }
 
   const projectUrl = `https://maceng.my.id/project/${toSlug(project.Title)}`;
+  const metaDescription = project.Description
+    ? project.Description.slice(0, 155)
+    : `Project ${project.Title} oleh Maceng — Frontend Web Developer.`;
+  const absoluteImg = project.Img
+    ? project.Img.startsWith("http")
+      ? project.Img
+      : `https://maceng.my.id${project.Img.startsWith("/") ? "" : "/"}${project.Img}`
+    : "https://maceng.my.id/Meta.jpg";
+  const structuredData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.Title,
+    description: project.Description || "",
+    url: projectUrl,
+    image: absoluteImg,
+    keywords: project.TechStack,
+    author: {
+      "@type": "Person",
+      name: "Maceng",
+      url: "https://maceng.my.id",
+    },
+  });
+  const hasCaseStudy = Boolean(project.Problem || project.Role || project.Impact);
 
   return (
     <>
       <Helmet>
         <title>{project.Title} — Maceng</title>
-        <meta
-          name="description"
-          content={
-            project.Description
-              ? project.Description.slice(0, 155)
-              : `Project ${project.Title} oleh Maceng — Frontend Web Developer.`
-          }
-        />
+        <meta name="description" content={metaDescription} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={projectUrl} />
-        <meta
-          property="og:title"
-          content={`${project.Title} — Maceng`}
-        />
-        <meta
-          property="og:description"
-          content={project.Description?.slice(0, 155)}
-        />
+        <meta property="og:title" content={`${project.Title} — Maceng`} />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:url" content={projectUrl} />
         <meta property="og:type" content="website" />
-        {project.Img && <meta property="og:image" content={project.Img} />}
-        <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "CreativeWork",
-            "name": "${project.Title}",
-            "description": "${project.Description?.replace(/"/g, '\\"')}",
-            "url": "${projectUrl}",
-            "author": {
-              "@type": "Person",
-              "name": "Maceng",
-              "url": "https://maceng.my.id"
-            }
-          }
-        `}</script>
+        <meta property="og:image" content={absoluteImg} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${project.Title} — Maceng`} />
+        <meta name="twitter:description" content={metaDescription} />
+        <meta name="twitter:image" content={absoluteImg} />
+        <script type="application/ld+json">{structuredData}</script>
       </Helmet>
 
       <div className="min-h-screen bg-[#030014] px-[2%] sm:px-0 relative overflow-hidden">
@@ -551,12 +556,56 @@ const ProjectDetails = () => {
                 <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl group">
                   <div className="absolute inset-0 bg-gradient-to-t from-[#030014] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <img
-                    src={project.Img}
+                    {...responsiveImageProps(project.Img)}
                     alt={project.Title}
+                    decoding="async"
                     className="w-full object-cover transform transition-transform duration-700 will-change-transform group-hover:scale-105"
                   />
                   <div className="absolute inset-0 border-2 border-white/0 group-hover:border-white/10 transition-colors duration-300 rounded-2xl" />
                 </div>
+
+                {hasCaseStudy && (
+                  <div className="bg-white/[0.02] backdrop-blur-xl rounded-2xl p-6 md:p-8 border border-white/10 space-y-5 hover:border-white/20 transition-colors duration-300">
+                    <h3 className="text-xl font-semibold text-white/90">
+                      Case Study
+                    </h3>
+                    <div className="grid grid-cols-1 gap-4">
+                      {project.Problem && (
+                        <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+                          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-300">
+                            <Target className="w-4 h-4" />
+                            <span>Challenge / Problem</span>
+                          </div>
+                          <p className="text-sm text-gray-300 leading-relaxed">
+                            {project.Problem}
+                          </p>
+                        </div>
+                      )}
+                      {project.Role && (
+                        <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+                          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                            <UserCheck className="w-4 h-4" />
+                            <span>My Role</span>
+                          </div>
+                          <p className="text-sm text-gray-300 leading-relaxed">
+                            {project.Role}
+                          </p>
+                        </div>
+                      )}
+                      {project.Impact && (
+                        <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+                          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                            <TrendingUp className="w-4 h-4" />
+                            <span>Result / Impact</span>
+                          </div>
+                          <p className="text-sm text-gray-300 leading-relaxed">
+                            {project.Impact}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <div className="bg-white/[0.02] backdrop-blur-xl rounded-2xl p-8 border border-white/10 space-y-6 hover:border-white/20 transition-colors duration-300 group">
                   <h3 className="text-xl font-semibold text-white/90 flex items-center gap-3">

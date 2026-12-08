@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ExternalLink, ArrowRight } from "lucide-react";
-import PropTypes from "prop-types";
 import { toSlug } from "../utils/slug";
+import { responsiveImageProps } from "../utils/imageUpload";
 
 const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
   // Slug bisa kosong untuk judul yang tidak menghasilkan karakter valid;
@@ -32,8 +32,10 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
         <div className="relative p-5 z-10">
           <div className="relative overflow-hidden rounded-lg">
             <img
-              src={Img}
+              {...responsiveImageProps(Img)}
               alt={Title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover aspect-[16/8] transform group-hover:scale-105 transition-transform duration-500"
             />
           </div>
@@ -88,13 +90,4 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
     </div>
   );
 };
-
-CardProject.propTypes = {
-  Img: PropTypes.string,
-  Title: PropTypes.string.isRequired,
-  Description: PropTypes.string,
-  Link: PropTypes.string,
-  id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-};
-
 export default CardProject;

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-
 const NAV_ITEMS = [
     { href: "#Home", label: "Home" },
     { href: "#About", label: "About" },
@@ -116,9 +116,17 @@ const Navbar = () => {
                                     />
                                 </a>
                             ))}
+                            <Link
+                                to="/cv"
+                                className="group relative px-1 py-2 text-sm font-medium"
+                            >
+                                <span className="relative z-10 transition-colors duration-300 text-[#e2d3fd] group-hover:text-white">
+                                    CV
+                                </span>
+                                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] transform origin-left transition-transform duration-300 scale-x-0 group-hover:scale-x-100" />
+                            </Link>
                         </div>
                     </div>
-        
                     {/* Mobile Menu Button */}
                     <div className="md:hidden">
                         <button
@@ -167,6 +175,13 @@ const Navbar = () => {
                             {item.label}
                         </a>
                     ))}
+                    <Link
+                        to="/cv"
+                        onClick={() => setIsOpen(false)}
+                        className="block px-4 py-3 text-lg font-medium text-[#e2d3fd] hover:text-white transition-all duration-300"
+                    >
+                        CV
+                    </Link>
                 </div>
             </div>
         </nav>

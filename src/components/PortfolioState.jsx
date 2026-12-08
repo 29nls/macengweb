@@ -1,11 +1,7 @@
-import { Skeleton, Box } from "@mui/material";
 import { Code, Award, RefreshCw, CloudOff } from "lucide-react";
 
 /**
  * State UI untuk panel Projects & Certificates di Portofolio.
- * Skeleton ditampilkan saat data sedang diambil, error state saat fetch
- * gagal (mis. kredensial Supabase belum diisi), dan empty state saat
- * fetch sukses tapi tidak ada data.
  */
 
 function PanelHeading({ icon, title, message }) {
@@ -39,7 +35,7 @@ function RetryButton({ onRetry }) {
 export function PortfolioSkeleton({ variant = "projects" }) {
   const isCertificates = variant === "certificates";
   return (
-    <Box sx={{ width: "100%" }} role="status" aria-label="Memuat data...">
+    <div className="w-full" role="status" aria-label="Memuat data...">
       <div
         className={`container mx-auto flex justify-center items-center overflow-hidden ${
           isCertificates ? "pb-[5%]" : ""
@@ -57,33 +53,19 @@ export function PortfolioSkeleton({ variant = "projects" }) {
               key={i}
               className="rounded-xl bg-gradient-to-br from-slate-900/90 to-slate-800/90 border border-white/10 p-5"
             >
-              <Skeleton
-                variant="rounded"
-                sx={{
-                  width: "100%",
-                  height: 0,
-                  paddingBottom: isCertificates ? "71%" : "50%",
-                  borderRadius: "0.5rem",
-                  bgcolor: "rgba(148, 163, 184, 0.12)",
-                }}
+              <div
+                className={`w-full rounded-lg bg-slate-400/15 animate-pulse ${
+                  isCertificates ? "aspect-[16/11.5]" : "aspect-[16/8]"
+                }`}
               />
-              <Skeleton
-                variant="text"
-                sx={{ fontSize: "1.25rem", mt: 2, width: "70%", bgcolor: "rgba(148, 163, 184, 0.12)" }}
-              />
-              <Skeleton
-                variant="text"
-                sx={{ fontSize: "0.875rem", width: "90%", bgcolor: "rgba(148, 163, 184, 0.12)" }}
-              />
-              <Skeleton
-                variant="text"
-                sx={{ fontSize: "0.875rem", width: "45%", bgcolor: "rgba(148, 163, 184, 0.12)" }}
-              />
+              <div className="h-5 mt-4 w-3/4 rounded bg-slate-400/15 animate-pulse" />
+              <div className="h-3.5 mt-2.5 w-11/12 rounded bg-slate-400/15 animate-pulse" />
+              <div className="h-3.5 mt-1.5 w-5/12 rounded bg-slate-400/15 animate-pulse" />
             </div>
           ))}
         </div>
       </div>
-    </Box>
+    </div>
   );
 }
 

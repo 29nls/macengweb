@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../api";
 import { isProjectPublished } from "../../utils/projects";
+import { prepareImageUpload, responsiveImageProps } from "../../utils/imageUpload";
 import {
   Plus,
   Trash2,
@@ -13,8 +14,8 @@ import {
   Pencil,
   Eye,
   EyeOff,
+  Sparkles,
 } from "lucide-react";
-
 const Card = ({ children, className = "" }) => (
   <div className={`relative group ${className}`}>
     <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-2xl blur opacity-10 group-hover:opacity-25 transition duration-500" />
@@ -87,8 +88,10 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
               <div className="w-full h-full animate-pulse bg-white/5" />
             )}
             <img
-              src={project.Img}
+              {...responsiveImageProps(project.Img)}
               alt={project.Title}
+              loading="lazy"
+              decoding="async"
               onLoad={() => setImgLoaded(true)}
               className={`w-full h-full object-cover transition-opacity duration-300 ${imgLoaded ? "opacity-100" : "opacity-0 absolute"}`}
             />
@@ -222,6 +225,9 @@ const ProjectForm = ({
     Features: Array.isArray(initial?.Features)
       ? initial.Features.join(", ")
       : initial?.Features || "",
+    Problem: initial?.Problem || "",
+    Role: initial?.Role || "",
+    Impact: initial?.Impact || "",
     Link: initial?.Link || "",
     Github: initial?.Github || "",
     is_published: initial ? isProjectPublished(initial) : true,
@@ -232,13 +238,30 @@ const ProjectForm = ({
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
+  const fillCaseStudyTemplate = () => {
+    setForm((f) => ({
+      ...f,
+      Problem:
+        f.Problem ||
+        "Jelaskan tantangan teknis atau kebutuhan pengguna yang memicu proyek ini.",
+      Role:
+        f.Role ||
+        "Peran spesifik Anda: arsitektur UI, integrasi API, optimasi performa, atau deployment.",
+      Impact:
+        f.Impact ||
+        "Dampak terukur setelah rilis (kecepatan muat, adopsi pengguna, atau efisiensi alur kerja).",
+      Features:
+        f.Features ||
+        "Responsive UI, Role-based access, Automated testing",
+    }));
+  };
+
   const handleFileChange = (e) => {
     const f = e.target.files[0];
     if (!f) return;
     setFile(f);
     setPreview(URL.createObjectURL(f));
   };
-
   return (
     <form
       onSubmit={(e) => {
@@ -295,7 +318,58 @@ const ProjectForm = ({
           onChange={set("Github")}
           placeholder="https://github.com/username/repo"
         />
+        <div className="sm:col-span-2 pt-1 flex items-center justify-between gap-2">
+          <span className="text-xs text-indigo-300/80 uppercase tracking-wider font-semibold">
+            Case Study (Optional)
+          </span>
+          <button
+            type="button"
+            onClick={fillCaseStudyTemplate}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/25 text-xs transition-colors"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            Fill Case Study Template
+          </button>
+        </div>
 
+        <div className="sm:col-span-2 space-y-1.5">
+          <label className="text-xs text-indigo-300/70 uppercase tracking-wider font-medium">
+            Challenge / Problem
+          </label>
+          <textarea
+            value={form.Problem}
+            onChange={set("Problem")}
+            placeholder="What problem did this project solve?"
+            rows={2}
+            className="w-full bg-[#0d0d22] border border-white/10 rounded-xl px-4 py-2.5 text-gray-200 placeholder-gray-600 text-sm outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 transition-all resize-none"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="text-xs text-indigo-300/70 uppercase tracking-wider font-medium">
+            My Role
+          </label>
+          <textarea
+            value={form.Role}
+            onChange={set("Role")}
+            placeholder="Your responsibilities and technical ownership"
+            rows={2}
+            className="w-full bg-[#0d0d22] border border-white/10 rounded-xl px-4 py-2.5 text-gray-200 placeholder-gray-600 text-sm outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 transition-all resize-none"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="text-xs text-indigo-300/70 uppercase tracking-wider font-medium">
+            Result / Impact
+          </label>
+          <textarea
+            value={form.Impact}
+            onChange={set("Impact")}
+            placeholder="Measurable outcomes or user value delivered"
+            rows={2}
+            className="w-full bg-[#0d0d22] border border-white/10 rounded-xl px-4 py-2.5 text-gray-200 placeholder-gray-600 text-sm outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 transition-all resize-none"
+          />
+        </div>
         <div className="space-y-1.5">
           <label className="text-xs text-indigo-300/70 uppercase tracking-wider font-medium">
             Publish Status
@@ -413,13 +487,9 @@ export default function Projects() {
   const fetchProjects = async () => {
     setLoading(true);
     try {
-      // Disamakan dengan urutan di beranda: order_index naik, lalu id turun,
-      // supaya urutan di dashboard = urutan yang dilihat pengunjung.
-      const data = await api.get("/api/projects");
+      const data = await api.get("/api/admin/projects");
       setProjects(data || []);
     } catch (error) {
-      // Jangan menimpa daftar yang sudah ada kalau permintaan gagal —
-      // sebelumnya data null membuat halaman menampilkan "No projects yet".
       console.error("Failed to load projects:", error.message);
     }
     setLoading(false);
@@ -430,14 +500,13 @@ export default function Projects() {
   }, []);
 
   const uploadImage = async (f) => {
-    // Upload yang gagal harus menghentikan penyimpanan, bukan menyimpan
-    // URL gambar yang tidak pernah ada ke database.
+    const { file, thumb } = await prepareImageUpload(f);
     const form = new FormData();
-    form.append("file", f);
+    form.append("file", file);
+    if (thumb) form.append("thumb", thumb);
     const { url } = await api.post("/api/upload", form);
     return url;
   };
-
   const handleCreate = async (form, file) => {
     setUploading(true);
     try {
@@ -453,6 +522,9 @@ export default function Projects() {
         Features: form.Features.split(",")
           .map((s) => s.trim())
           .filter(Boolean),
+        Problem: form.Problem,
+        Role: form.Role,
+        Impact: form.Impact,
         Link: form.Link,
         Github: form.Github,
         is_published: form.is_published,
@@ -484,6 +556,9 @@ export default function Projects() {
           Features: form.Features.split(",")
             .map((s) => s.trim())
             .filter(Boolean),
+          Problem: form.Problem,
+          Role: form.Role,
+          Impact: form.Impact,
           Link: form.Link,
           Github: form.Github,
           is_published: form.is_published,

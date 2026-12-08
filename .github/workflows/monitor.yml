@@ -1,0 +1,105 @@
+name: Uptime & TLS Monitor
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    name: Check production health & TLS expiry
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Verify API health, counts & TLS certificate
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          node --input-type=module <<'EOF'
+          import tls from 'node:tls';
+
+          const HOST = 'maceng.my.id';
+          const MIN_TLS_DAYS = 14;
+          const errors = [];
+
+          async function checkJsonEndpoint(url, validate) {
+            try {
+              const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+              if (res.status !== 200) {
+                errors.push(`${url} returned HTTP ${res.status}`);
+                return;
+              }
+              const data = await res.json();
+              validate(data);
+            } catch (err) {
+              errors.push(`${url} failed: ${err.message}`);
+            }
+          }
+
+          await Promise.all([
+            checkJsonEndpoint(`https://${HOST}/api/health`, (d) => {
+              if (d?.ok !== true || d?.db !== 'ok') {
+                errors.push(`/api/health invalid payload: ${JSON.stringify(d)}`);
+              }
+            }),
+            checkJsonEndpoint(`https://${HOST}/api/counts`, (d) => {
+              if (typeof d?.projects !== 'number' || typeof d?.certificates !== 'number') {
+                errors.push(`/api/counts invalid payload: ${JSON.stringify(d)}`);
+              }
+            }),
+          ]);
+
+          await new Promise((resolve) => {
+            const socket = tls.connect(443, HOST, { servername: HOST }, () => {
+              const cert = socket.getPeerCertificate();
+              if (!cert?.valid_to) {
+                errors.push('TLS certificate valid_to missing');
+              } else {
+                const daysLeft = (new Date(cert.valid_to).getTime() - Date.now()) / 86_400_000;
+                if (daysLeft < MIN_TLS_DAYS) {
+                  errors.push(`TLS certificate expires in ${daysLeft.toFixed(1)} days (< ${MIN_TLS_DAYS})`);
+                }
+              }
+              socket.end();
+              resolve();
+            });
+            socket.setTimeout(15000, () => {
+              errors.push('TLS socket timeout');
+              socket.destroy();
+              resolve();
+            });
+            socket.on('error', (err) => {
+              errors.push(`TLS check failed: ${err.message}`);
+              resolve();
+            });
+          });
+
+          if (errors.length > 0) {
+            console.error('Monitor failures:', errors);
+            const webhook = process.env.DISCORD_WEBHOOK_URL;
+            if (webhook) {
+              await fetch(webhook, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  embeds: [
+                    {
+                      title: 'Production Monitor Alert (maceng.my.id)',
+                      description: errors.map((e) => `- ${e}`).join('\n'),
+                      color: 0xef4444,
+                      timestamp: new Date().toISOString(),
+                    },
+                  ],
+                }),
+              }).catch(console.error);
+            }
+            process.exit(1);
+          }
+
+          console.log('All uptime and TLS checks passed.');
+          EOF

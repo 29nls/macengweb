@@ -21,6 +21,12 @@ server/uploads/
 
 # Local tooling state
 .freebuff/
+.wrangler/
+
+# Secrets dev Worker
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 
 # Editor directories and files
 .vscode/*

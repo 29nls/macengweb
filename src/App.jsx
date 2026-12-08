@@ -9,16 +9,15 @@ import AnimatedBackground from "./components/Background";
 import { AnimatePresence } from "framer-motion";
 import Footer from "./components/Footer";
 
-import Login from "./Pages/Login";
-import Dashboard from "./Pages/Dashboard";
-import ProtectedRoute from "./components/ProtectedRoute";
-
+const Login = lazy(() => import("./Pages/Login"));
+const Dashboard = lazy(() => import("./Pages/Dashboard"));
+const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
+const CvPage = lazy(() => import("./Pages/Cv"));
 const Portofolio = lazy(() => import("./Pages/Portofolio"));
 const ContactPage = lazy(() => import("./Pages/Contact"));
 const ProjectDetails = lazy(() => import("./components/ProjectDetail"));
 const WelcomeScreen = lazy(() => import("./Pages/WelcomeScreen"));
 const NotFoundPage = lazy(() => import("./Pages/404"));
-
 const LandingPage = ({ showWelcome, setShowWelcome }) => {
   return (
     <>
@@ -86,20 +85,36 @@ function App() {
           />
 
           <Route path="/project/:slug" element={<ProjectPageLayout />} />
+          <Route
+            path="/cv"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-[#030014]" />}>
+                <CvPage />
+              </Suspense>
+            }
+          />
 
           {/* AUTH */}
-          <Route path="/login" element={<Login />} />
+          <Route
+            path="/login"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-[#030014]" />}>
+                <Login />
+              </Suspense>
+            }
+          />
 
           {/* ADMIN (PROTECTED) */}
           <Route
             path="/dashboard/*"
             element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
+              <Suspense fallback={<div className="min-h-screen bg-[#030014]" />}>
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              </Suspense>
             }
           />
-
           {/* 404 */}
           <Route
             path="*"
