@@ -25,7 +25,7 @@ function RetryButton({ onRetry }) {
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex h-10 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+        className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
       >
         <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
         Coba Lagi

@@ -26,7 +26,7 @@ export default function Dashboard() {
   const sidebar = (
     <div className="flex h-full flex-col p-5 gap-6">
       <div className="flex items-center gap-3 shrink-0">
-        <span className="inline-flex h-9 w-9 items-center justify-center border border-line text-quiet">
+        <span className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet">
           <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
         </span>
         <div>
@@ -45,7 +45,7 @@ export default function Dashboard() {
               to={to}
               onClick={() => setSidebarOpen(false)}
               aria-current={active ? 'page' : undefined}
-              className={`flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm transition-colors duration-200 ease-craft ${
+              className={`flex items-center gap-3 border-l-2 px-3 py-3 text-sm transition-colors duration-200 ease-craft ${
                 active
                   ? 'border-accent text-ink'
                   : 'border-transparent text-muted hover:text-ink'
@@ -61,7 +61,7 @@ export default function Dashboard() {
       <button
         type="button"
         onClick={handleLogout}
-        className="flex shrink-0 items-center gap-3 border border-line px-3 py-2.5 text-sm text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+        className="flex shrink-0 items-center gap-3 border border-line px-3 py-3 text-sm text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
       >
         <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
         Sign out
@@ -100,7 +100,7 @@ export default function Dashboard() {
             onClick={() => setSidebarOpen((v) => !v)}
             aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={sidebarOpen}
-            className="inline-flex h-9 w-9 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+            className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
           >
             {sidebarOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
           </button>

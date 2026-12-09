@@ -52,11 +52,11 @@ const splitList = (value) =>
 const joinList = (value) => (Array.isArray(value) ? value.join("\n") : "");
 
 const buttonBase =
-  "inline-flex h-10 items-center gap-2 border px-4 text-xs uppercase tracking-[0.12em] transition-colors duration-200 ease-craft disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-11 items-center gap-2 border px-4 text-xs uppercase tracking-[0.12em] transition-colors duration-200 ease-craft disabled:cursor-not-allowed disabled:opacity-40";
 const buttonPrimary = `${buttonBase} border-accent text-accent hover:border-accent-warm hover:text-accent-warm`;
 const buttonLine = `${buttonBase} border-line text-muted hover:border-ink/40 hover:text-ink`;
 const clearButton =
-  "inline-flex h-7 items-center gap-1 border border-line px-2 text-[11px] text-quiet transition-colors duration-200 hover:border-accent hover:text-accent";
+  "inline-flex h-11 items-center gap-1 border border-line px-2 text-[11px] text-quiet transition-colors duration-200 hover:border-accent hover:text-accent";
 
 function Panel({ title, description, onSave, onReset, saving, children }) {
   return (
@@ -120,6 +120,8 @@ function ImageField({ label, value, onChange, onUploading }) {
           <img
             src={value}
             alt=""
+            width={64}
+            height={64}
             className="h-16 w-16 border border-line object-cover"
             decoding="async"
           />

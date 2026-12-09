@@ -43,7 +43,7 @@ const Navbar = () => {
                     <a
                         href="#Home"
                         onClick={(e) => scrollToSection(e, "#Home")}
-                        className="text-base font-semibold tracking-tight2 text-ink"
+                        className="inline-flex h-11 min-w-11 items-center justify-center text-base font-semibold tracking-tight2 text-ink"
                     >
                         {siteName}
                     </a>
@@ -57,14 +57,14 @@ const Navbar = () => {
                             key={item.label}
                             href={item.href}
                             onClick={(e) => scrollToSection(e, item.href)}
-                            className="text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:text-ink"
+                            className="inline-flex h-11 min-w-11 items-center justify-center text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:text-ink"
                         >
                             {item.label}
                         </a>
                     ))}
                     <a
                         href="/cv"
-                        className="text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:text-accent-warm"
+                        className="inline-flex h-11 min-w-11 items-center justify-center text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:text-accent-warm"
                     >
                         CV
                     </a>
@@ -76,7 +76,7 @@ const Navbar = () => {
                     aria-label={isOpen ? "Tutup menu" : "Buka menu"}
                     aria-expanded={isOpen}
                     aria-controls="mobile-nav"
-                    className="inline-flex h-10 w-10 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink md:hidden"
+                    className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink md:hidden"
                 >
                     {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>

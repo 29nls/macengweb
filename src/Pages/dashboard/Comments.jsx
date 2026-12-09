@@ -14,6 +14,7 @@ import {
   Reply,
   CornerDownRight,
 } from "lucide-react";
+import { labelClass } from "../../components/ui/Field";
 
 const PAGE_SIZE = 10;
 
@@ -198,7 +199,7 @@ export default function Comments() {
               type="button"
               aria-pressed={filter === tab.value}
               onClick={() => setFilter(tab.value)}
-              className={`inline-flex h-9 items-center gap-1.5 border px-3 text-xs transition-colors duration-200 ease-craft ${
+              className={`inline-flex h-11 items-center gap-1.5 border px-3 text-xs transition-colors duration-200 ease-craft ${
                 filter === tab.value
                   ? "border-accent text-ink"
                   : "border-line text-quiet hover:border-ink/40 hover:text-muted"
@@ -211,29 +212,34 @@ export default function Comments() {
         </div>
       </div>
 
-      <div className="relative">
-        <Search
-          className="pointer-events-none absolute left-3.5 top-1/2 w-4 h-4 -translate-y-1/2 text-quiet"
-          aria-hidden="true"
-        />
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          aria-label="Search comments"
-          placeholder="Search by name, message, or reply"
-          className="w-full border border-line bg-surface-deep py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent"
-        />
-        {search && (
-          <button
-            type="button"
-            onClick={() => setSearch("")}
-            aria-label="Clear search"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-quiet transition-colors hover:text-ink"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
-        )}
+      <div className="space-y-2">
+        <label htmlFor="comment-search" className={labelClass}>
+          Search
+        </label>
+        <div className="relative">
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 w-4 h-4 -translate-y-1/2 text-quiet"
+            aria-hidden="true"
+          />
+          <input
+            id="comment-search"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by name, message, or reply"
+            className="h-11 w-full border border-line bg-surface-deep pl-10 pr-12 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent"
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label="Clear search"
+              className="absolute right-0 top-0 inline-flex h-11 w-11 items-center justify-center text-quiet transition-colors hover:text-ink"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
 
       {search && (
@@ -334,7 +340,7 @@ export default function Comments() {
                             type="button"
                             disabled={isBusy}
                             onClick={() => saveReply(comment)}
-                            className="inline-flex h-8 items-center border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex h-11 items-center border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             {isBusy ? "Saving" : "Save Reply"}
                           </button>
@@ -344,7 +350,7 @@ export default function Comments() {
                               setReplyingId(null);
                               setReplyDraft("");
                             }}
-                            className="inline-flex h-8 items-center border border-line px-3 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+                            className="inline-flex h-11 items-center border border-line px-3 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
                           >
                             Cancel
                           </button>
@@ -360,7 +366,7 @@ export default function Comments() {
                           disabled={isBusy}
                           title="Approve"
                           aria-label="Approve comment"
-                          className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent disabled:opacity-40"
+                          className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent disabled:opacity-40"
                         >
                           <Check className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
@@ -372,7 +378,7 @@ export default function Comments() {
                           disabled={isBusy}
                           title="Mark Spam"
                           aria-label="Mark comment as spam"
-                          className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent disabled:opacity-40"
+                          className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent disabled:opacity-40"
                         >
                           <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
@@ -383,7 +389,7 @@ export default function Comments() {
                         title="Reply"
                         aria-label="Reply to comment"
                         aria-expanded={isReplying}
-                        className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+                        className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
                       >
                         <Reply className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -393,7 +399,7 @@ export default function Comments() {
                         title={comment.is_pinned ? "Unpin" : "Pin"}
                         aria-label={comment.is_pinned ? "Unpin comment" : "Pin comment"}
                         aria-pressed={comment.is_pinned}
-                        className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+                        className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
                       >
                         {comment.is_pinned ? (
                           <PinOff className="w-3.5 h-3.5" aria-hidden="true" />
@@ -406,7 +412,7 @@ export default function Comments() {
                         onClick={() => remove(comment.id)}
                         title="Delete"
                         aria-label="Delete comment"
-                        className="inline-flex h-8 w-8 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-accent hover:text-accent"
+                        className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-accent hover:text-accent"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -431,7 +437,7 @@ export default function Comments() {
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
               aria-label="Previous page"
-              className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors hover:border-ink/40 hover:text-ink disabled:opacity-30"
+              className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors hover:border-ink/40 hover:text-ink disabled:opacity-30"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -454,7 +460,7 @@ export default function Comments() {
                     type="button"
                     onClick={() => setPage(p)}
                     aria-current={page === p ? "page" : undefined}
-                    className={`h-8 min-w-[32px] border px-2 text-xs transition-colors duration-200 ${
+                    className={`h-11 min-w-[44px] border px-2 text-xs transition-colors duration-200 ${
                       page === p
                         ? "border-accent text-ink"
                         : "border-line text-quiet hover:border-ink/40 hover:text-muted"
@@ -470,7 +476,7 @@ export default function Comments() {
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
               aria-label="Next page"
-              className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors hover:border-ink/40 hover:text-ink disabled:opacity-30"
+              className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors hover:border-ink/40 hover:text-ink disabled:opacity-30"
             >
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>

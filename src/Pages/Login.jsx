@@ -105,7 +105,7 @@ export default function Login() {
                 type="button"
                 onClick={() => setShowPassword(prev => !prev)}
                 aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-quiet transition-colors duration-200 hover:text-ink"
+                className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center text-quiet transition-colors duration-200 hover:text-ink"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>

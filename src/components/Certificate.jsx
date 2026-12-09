@@ -1,18 +1,25 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, Maximize2 } from "lucide-react";
 import { responsiveImageProps } from "../utils/imageUpload";
 
 const Certificate = ({ ImgSertif }) => {
   const [open, setOpen] = useState(false);
   const [imgOk, setImgOk] = useState(true);
+  const triggerRef = useRef(null);
+  const closeRef = useRef(null);
 
   useEffect(() => {
     if (!open) return undefined;
+    closeRef.current?.focus();
+    const trigger = triggerRef.current;
     const onKeyDown = (e) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      trigger?.focus();
+    };
   }, [open]);
 
   const imgProps = responsiveImageProps(ImgSertif);
@@ -29,6 +36,7 @@ const Certificate = ({ ImgSertif }) => {
   return (
     <div className="w-full">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label="View certificate"
@@ -64,16 +72,19 @@ const Certificate = ({ ImgSertif }) => {
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeRef}
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close certificate preview"
-              className="absolute right-2 top-2 z-10 inline-flex h-10 w-10 items-center justify-center border border-line bg-surface text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+              className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center border border-line bg-surface text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
             <img
               src={ImgSertif}
               alt="Certificate full view"
+              width={1280}
+              height={920}
               decoding="async"
               className="block max-w-full max-h-[90vh] mx-auto object-contain border border-line"
             />

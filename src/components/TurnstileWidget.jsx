@@ -132,7 +132,7 @@ export default function TurnstileWidget({ onVerify, onStatus, resetKey = 0 }) {
         <button
           type="button"
           onClick={() => setAttempt((n) => n + 1)}
-          className="inline-flex h-8 items-center border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm"
+          className="inline-flex h-11 items-center border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm"
         >
           Retry verification
         </button>

@@ -4,7 +4,7 @@ import { isProjectPublished } from "../../utils/projects";
 import { responsiveImageProps } from "../../utils/imageUpload";
 import { uploadImage } from "../../utils/uploadImage";
 import { InputField, TextAreaField, labelClass } from "../../components/ui/Field";
-import { Plus, Trash2, Upload, FolderGit2, X, ImageIcon, ExternalLink, Github, Pencil, Eye, EyeOff, Sparkles } from "lucide-react";
+import { Plus, Trash2, Upload, FolderGit2, X, ImageIcon, ExternalLink, Github, Pencil, Eye, EyeOff, ClipboardList } from "lucide-react";
 
 const Card = ({ children, className = "" }) => (
   <div className={`border border-line bg-surface ${className}`}>{children}</div>
@@ -49,7 +49,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
             onClick={() => onTogglePublish(project)}
             aria-pressed={published}
             title={published ? "Unpublish project" : "Publish project"}
-            className={`inline-flex items-center gap-1 border px-1.5 py-0.5 text-[10px] uppercase tracking-[0.1em] transition-colors duration-200 ${
+            className={`inline-flex h-11 items-center gap-1.5 border px-2.5 text-[10px] uppercase tracking-[0.1em] transition-colors duration-200 ${
               published
                 ? "border-line text-muted hover:border-ink/40 hover:text-ink"
                 : "border-accent text-accent hover:border-accent-warm hover:text-accent-warm"
@@ -79,7 +79,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open live demo"
-                className="inline-flex h-8 w-8 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+                className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-ink/40 hover:text-ink"
               >
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
@@ -90,7 +90,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open repository"
-                className="inline-flex h-8 w-8 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+                className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-ink/40 hover:text-ink"
               >
                 <Github className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
@@ -100,14 +100,14 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
             <button
               type="button"
               onClick={() => onEdit(project)}
-              className="inline-flex h-8 items-center gap-1.5 border border-line px-2.5 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+              className="inline-flex h-11 items-center gap-1.5 border border-line px-2.5 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
             >
               <Pencil className="w-3 h-3" aria-hidden="true" /> Edit
             </button>
             <button
               type="button"
               onClick={() => onDelete(project.id)}
-              className="inline-flex h-8 items-center gap-1.5 border border-line px-2.5 text-xs text-quiet transition-colors duration-200 hover:border-accent hover:text-accent"
+              className="inline-flex h-11 items-center gap-1.5 border border-line px-2.5 text-xs text-quiet transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               <Trash2 className="w-3 h-3" aria-hidden="true" /> Delete
             </button>
@@ -143,7 +143,7 @@ const Modal = ({ title, onClose, children }) => {
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-8 w-8 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+            className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-ink/40 hover:text-ink"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -228,9 +228,9 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
           <button
             type="button"
             onClick={fillCaseStudyTemplate}
-            className="inline-flex h-8 items-center gap-1.5 border border-line px-2.5 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+            className="inline-flex h-11 items-center gap-1.5 border border-line px-2.5 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
           >
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            <ClipboardList className="w-3.5 h-3.5" aria-hidden="true" />
             Fill Case Study Template
           </button>
         </div>
@@ -248,7 +248,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
             role="switch"
             aria-checked={form.is_published}
             onClick={() => setForm((f) => ({ ...f, is_published: !f.is_published }))}
-            className={`flex w-full items-center justify-between gap-3 border px-4 py-2.5 text-sm transition-colors duration-200 ease-craft ${
+            className={`flex min-h-11 w-full items-center justify-between gap-3 border px-4 py-2.5 text-sm transition-colors duration-200 ease-craft ${
               form.is_published
                 ? "border-accent text-accent hover:border-accent-warm hover:text-accent-warm"
                 : "border-line text-muted hover:border-ink/40 hover:text-ink"
@@ -274,7 +274,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
           <label className={labelClass} htmlFor="project-image">Project Image</label>
           <label className="flex w-full cursor-pointer items-center gap-4 border border-line bg-surface-deep px-4 py-4 transition-colors duration-200 hover:border-ink/40">
             {preview ? (
-              <img src={preview} alt="Project image preview" className="h-16 w-24 border border-line object-cover" />
+              <img src={preview} alt="Project image preview" width={96} height={64} className="h-16 w-24 border border-line object-cover" />
             ) : (
               <span className="flex h-16 w-24 items-center justify-center border border-line text-quiet">
                 <ImageIcon className="w-5 h-5" aria-hidden="true" />
@@ -299,14 +299,14 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex h-10 items-center border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+          className="inline-flex h-11 items-center border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={uploading}
-          className="inline-flex h-10 items-center gap-2 border border-accent px-4 text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
         >
           {uploading ? <span className="h-3.5 w-3.5 animate-spin rounded-full border border-line border-t-accent" /> : <Upload className="w-3.5 h-3.5" aria-hidden="true" />}
           <span>{uploading ? "Saving" : submitLabel}</span>
@@ -438,7 +438,7 @@ export default function Projects() {
         <button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="inline-flex h-10 items-center gap-2 border border-accent px-4 text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
         >
           <Plus className="w-3.5 h-3.5" aria-hidden="true" />
           New Project

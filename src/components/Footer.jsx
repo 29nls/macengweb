@@ -14,7 +14,7 @@ const Footer = () => {
         </p>
         <a
           href="https://maceng.my.id"
-          className="inline-flex items-center gap-1.5 text-xs text-quiet transition-colors duration-200 hover:text-ink"
+          className="inline-flex h-11 items-center gap-1.5 text-xs text-quiet transition-colors duration-200 hover:text-ink"
         >
           <span>maceng.my.id</span>
           <ExternalLink className="h-3 w-3" aria-hidden="true" />

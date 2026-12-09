@@ -72,7 +72,7 @@ export default function CvPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
             <Link
               to="/"
-              className="inline-flex h-10 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+              className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back</span>
@@ -84,7 +84,7 @@ export default function CvPage() {
                   href={cv.archiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+                  className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Certificate Archive</span>
@@ -93,7 +93,7 @@ export default function CvPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex h-10 items-center gap-2 border border-accent px-4 text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+                className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Print / Save PDF</span>
@@ -110,7 +110,7 @@ export default function CvPage() {
                 <p className="mt-1 text-sm text-muted">Front-End Web Developer, Informatics Engineering</p>
               </div>
               <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted">
-                <a href="https://maceng.my.id" className="inline-flex items-center gap-1.5 hover:text-ink transition-colors">
+                <a href="https://maceng.my.id" className="inline-flex h-11 items-center gap-1.5 hover:text-ink transition-colors">
                   <Globe className="h-3.5 w-3.5 text-quiet" aria-hidden="true" />
                   maceng.my.id
                 </a>
@@ -219,7 +219,7 @@ export default function CvPage() {
                           {slug && (
                             <Link
                               to={`/project/${slug}`}
-                              className="shrink-0 text-xs text-accent hover:text-accent-warm print:hidden"
+                              className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center text-xs text-accent hover:text-accent-warm print:hidden"
                             >
                               Details
                             </Link>
