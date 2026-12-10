@@ -1,7 +1,7 @@
 // Dibuat otomatis oleh scripts/sync-techstack.mjs. Jangan diedit tangan.
 export default {
   "user": "29nls",
-  "generatedAt": "2026-12-10T14:22:56.174Z",
+  "generatedAt": "2026-12-10T14:28:24.770Z",
   "items": [
     {
       "label": "TypeScript",
@@ -31,7 +31,7 @@ export default {
       "label": "Tcl",
       "language": "Tcl",
       "repos": 1,
-      "icon": null
+      "icon": "tcl.svg"
     }
   ]
 }

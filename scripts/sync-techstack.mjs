@@ -29,13 +29,14 @@ const LABELS = {
   PHP: 'PHP',
 }
 
+// Tcl: public/tcl.svg dari Wikimedia Commons (File:Tcl.svg), CC BY-SA 3.0 oleh Fant0men.
 const ICONS = {
   TypeScript: 'typescript.svg',
   JavaScript: 'javascript.svg',
   Python: 'python.svg',
   HTML: 'html.svg',
   CSS: 'css.svg',
-  Tcl: null,
+  Tcl: 'tcl.svg',
   'C#': null,
 }
 
