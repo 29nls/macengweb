@@ -53,10 +53,10 @@ const joinList = (value) => (Array.isArray(value) ? value.join("\n") : "");
 
 const buttonBase =
   "inline-flex h-11 items-center gap-2 border px-4 text-xs uppercase font-medium leading-none tracking-tighter transition-colors duration-200 ease-craft disabled:cursor-not-allowed disabled:opacity-40";
-const buttonPrimary = `${buttonBase} border-accent text-accent hover:border-accent-warm hover:text-accent-warm`;
+const buttonPrimary = `${buttonBase} border-accent text-accentbright hover:border-accent-warm hover:text-accent-warm`;
 const buttonLine = `${buttonBase} border-line text-muted hover:border-ink/40 hover:text-ink`;
 const clearButton =
-  "inline-flex h-11 items-center gap-1 border border-line px-2 text-[11px] text-quiet transition-colors duration-200 hover:border-accent hover:text-accent";
+  "inline-flex h-11 items-center gap-1 border border-line px-2 text-[11px] text-quiet transition-colors duration-200 hover:border-accent hover:text-accentbright";
 
 function Panel({ title, description, onSave, onReset, saving, children }) {
   return (
@@ -152,7 +152,7 @@ function ImageField({ label, value, onChange, onUploading }) {
         />
       </div>
       {error && (
-        <p role="alert" className="text-xs text-accent">
+        <p role="alert" className="text-xs text-accentbright">
           {error}
         </p>
       )}
@@ -259,7 +259,7 @@ export default function Site() {
   if (status === "error") {
     return (
       <div className="space-y-3 border border-accent p-5">
-        <p role="alert" className="text-sm text-accent">
+        <p role="alert" className="text-sm text-accentbright">
           {error}
         </p>
         <button type="button" onClick={load} className={buttonLine}>
@@ -286,7 +286,7 @@ export default function Site() {
     feedback?.group === group ? (
       <p
         role={feedback.type === "error" ? "alert" : "status"}
-        className={`border p-3 text-xs ${feedback.type === "error" ? "border-accent text-accent" : "border-line text-ink"}`}
+        className={`border p-3 text-xs ${feedback.type === "error" ? "border-accent text-accentbright" : "border-line text-ink"}`}
       >
         {feedback.text}
       </p>

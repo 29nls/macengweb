@@ -9,7 +9,8 @@ export default {
 				ink: "#eee8e8",
 				muted: "#c0c0c0",
 				quiet: "#999999",
-				accent: "#f65893",
+				accent: "#c82924",
+				accentbright: "#ff6557",
 				"accent-warm": "#fffde0",
 			},
 			borderColor: {
@@ -19,6 +20,10 @@ export default {
 			borderRadius: {
 				panel: "0px",
 				chip: "2px",
+			},
+			fontFamily: {
+				display: ["Archivo", "Poppins", "system-ui", "sans-serif"],
+				accentserif: ["\"Instrument Serif\"", "Georgia", "serif"],
 			},
 			letterSpacing: {
 				tightest: "-0.04em",

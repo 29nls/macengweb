@@ -52,7 +52,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
             className={`inline-flex h-11 items-center gap-1.5 border px-2.5 text-[10px] uppercase tracking-tight2 transition-colors duration-200 ${
               published
                 ? "border-line text-muted hover:border-ink/40 hover:text-ink"
-                : "border-accent text-accent hover:border-accent-warm hover:text-accent-warm"
+                : "border-accent text-accentbright hover:border-accent-warm hover:text-accent-warm"
             }`}
           >
             {published ? <Eye className="w-3 h-3" aria-hidden="true" /> : <EyeOff className="w-3 h-3" aria-hidden="true" />}
@@ -107,7 +107,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
             <button
               type="button"
               onClick={() => onDelete(project.id)}
-              className="inline-flex h-11 items-center gap-1.5 border border-line px-2.5 text-xs text-quiet transition-colors duration-200 hover:border-accent hover:text-accent"
+              className="inline-flex h-11 items-center gap-1.5 border border-line px-2.5 text-xs text-quiet transition-colors duration-200 hover:border-accent hover:text-accentbright"
             >
               <Trash2 className="w-3 h-3" aria-hidden="true" /> Delete
             </button>
@@ -250,7 +250,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
             onClick={() => setForm((f) => ({ ...f, is_published: !f.is_published }))}
             className={`flex min-h-11 w-full items-center justify-between gap-3 border px-4 py-2.5 text-sm transition-colors duration-200 ease-craft ${
               form.is_published
-                ? "border-accent text-accent hover:border-accent-warm hover:text-accent-warm"
+                ? "border-accent text-accentbright hover:border-accent-warm hover:text-accent-warm"
                 : "border-line text-muted hover:border-ink/40 hover:text-ink"
             }`}
           >
@@ -306,7 +306,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
         <button
           type="submit"
           disabled={uploading}
-          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
         >
           {uploading ? <span className="h-3.5 w-3.5 animate-spin rounded-full border border-line border-t-accent" /> : <Upload className="w-3.5 h-3.5" aria-hidden="true" />}
           <span>{uploading ? "Saving" : submitLabel}</span>
@@ -438,7 +438,7 @@ export default function Projects() {
         <button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
         >
           <Plus className="w-3.5 h-3.5" aria-hidden="true" />
           New Project
@@ -446,7 +446,7 @@ export default function Projects() {
       </div>
 
       {error && (
-        <p role="alert" className="border border-accent p-3 text-xs text-accent">
+        <p role="alert" className="border border-accent p-3 text-xs text-accentbright">
           {error}
         </p>
       )}

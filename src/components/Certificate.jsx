@@ -76,7 +76,7 @@ const Certificate = ({ ImgSertif }) => {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close certificate preview"
-              className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center border border-line bg-surface text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+              className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center border border-line bg-surface text-ink transition-colors duration-200 hover:border-accent hover:text-accentbright"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>

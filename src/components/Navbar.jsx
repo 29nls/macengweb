@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import useSiteSettings from "../site/settingsStore";
 
@@ -12,38 +12,28 @@ const NAV_ITEMS = [
 const Navbar = () => {
     const siteName = useSiteSettings().brand.siteName;
     const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 8);
-        window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
 
     const scrollToSection = (e, href) => {
         e.preventDefault();
         const section = document.querySelector(href);
         if (section) {
-            section.scrollIntoView({ behavior: "smooth", block: "start" });
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
         }
         setIsOpen(false);
     };
 
     return (
         <nav
-            className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ease-craft ${
-                scrolled || isOpen
-                    ? "border-line bg-surface-deep/95 backdrop-blur-sm"
-                    : "border-transparent bg-transparent"
-            }`}
+            aria-label="Navigasi utama"
+            className="fixed inset-x-0 top-0 z-50 px-[3%] pt-4 lg:px-[14%]"
         >
-            <div className="flex h-16 items-center justify-between px-[3%] lg:px-[14%]">
+            <div className="relative flex h-14 items-center justify-between rounded-full bg-ink pl-5 pr-2 text-surface-deep">
                 {siteName ? (
                     <a
                         href="#Home"
                         onClick={(e) => scrollToSection(e, "#Home")}
-                        className="inline-flex h-11 min-w-11 items-center justify-center text-base font-medium tracking-tight2 text-ink"
+                        className="inline-flex h-11 min-w-11 items-center font-display text-sm font-black uppercase tracking-tight2"
                     >
                         {siteName}
                     </a>
@@ -51,20 +41,20 @@ const Navbar = () => {
                     <span aria-hidden="true" />
                 )}
 
-                <div className="hidden items-center gap-6 md:flex">
+                <div className="hidden items-center gap-1 md:flex">
                     {NAV_ITEMS.map((item) => (
                         <a
                             key={item.label}
                             href={item.href}
                             onClick={(e) => scrollToSection(e, item.href)}
-                            className="inline-flex h-11 min-w-11 items-center justify-center text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:text-ink"
+                            className="inline-flex h-11 min-w-11 items-center justify-center px-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-surface-deep/70 transition-colors duration-200 ease-craft hover:text-accent"
                         >
                             {item.label}
                         </a>
                     ))}
                     <a
                         href="/cv"
-                        className="inline-flex h-11 min-w-11 items-center justify-center text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:text-accent-warm"
+                        className="inline-flex h-11 min-w-11 items-center justify-center px-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-accent transition-colors duration-200 ease-craft hover:text-accentbright"
                     >
                         CV
                     </a>
@@ -76,21 +66,24 @@ const Navbar = () => {
                     aria-label={isOpen ? "Tutup menu" : "Buka menu"}
                     aria-expanded={isOpen}
                     aria-controls="mobile-nav"
-                    className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink md:hidden"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-surface-deep/25 transition-colors duration-200 ease-craft hover:border-accent hover:text-accent md:hidden"
                 >
                     {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
             </div>
 
             {isOpen && (
-                <div id="mobile-nav" className="border-t border-line bg-surface-deep md:hidden">
-                    <div className="flex flex-col px-[3%] py-1">
+                <div
+                    id="mobile-nav"
+                    className="mt-2 rounded-panel border border-surface-deep/15 bg-ink px-5 py-2 text-surface-deep md:hidden"
+                >
+                    <div className="flex flex-col">
                         {NAV_ITEMS.map((item) => (
                             <a
                                 key={item.label}
                                 href={item.href}
                                 onClick={(e) => scrollToSection(e, item.href)}
-                                className="border-b border-line-soft py-3 text-sm uppercase tracking-tight2 text-muted transition-colors duration-200 hover:text-ink"
+                                className="flex min-h-11 items-center border-b border-surface-deep/10 font-display text-sm font-bold uppercase tracking-tight2 text-surface-deep/80 transition-colors duration-200 ease-craft hover:text-accent"
                             >
                                 {item.label}
                             </a>
@@ -98,7 +91,7 @@ const Navbar = () => {
                         <a
                             href="/cv"
                             onClick={() => setIsOpen(false)}
-                            className="py-3 text-sm uppercase tracking-tight2 text-accent transition-colors duration-200 hover:text-accent-warm"
+                            className="flex min-h-11 items-center font-display text-sm font-bold uppercase tracking-tight2 text-accent transition-colors duration-200 ease-craft hover:text-accentbright"
                         >
                             CV
                         </a>

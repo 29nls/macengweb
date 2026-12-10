@@ -122,12 +122,12 @@ export default function FullWidthTabs() {
     >
       <div className="space-y-8">
         <div className="space-y-4">
-          <p className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
+          <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
             Work
           </p>
           {showcase.heading && (
-            <h2 className="text-3xl sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05] font-medium leading-heading tracking-tighter">
+            <h2 className="font-display text-3xl font-black uppercase leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
               {showcase.heading}
             </h2>
           )}

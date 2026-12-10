@@ -3,13 +3,22 @@ import { Helmet } from "react-helmet-async"
 import { Mail, ExternalLink } from "lucide-react"
 import { useReducedMotion } from "framer-motion"
 import { BlurText } from "../components/ui/ShinyText"
+import HeroCanvas from "../components/HeroCanvas"
 import useSiteSettings from "../site/settingsStore"
 import { socialIcon } from "../site/socialIcons"
 
 const MainTitle = memo(({ top, bottom }) => (
-  <h1 className="text-5xl sm:text-6xl sm:leading-display lg:text-[64px] lg:leading-[0.92] font-medium leading-display tracking-tighter text-ink">
-    {top && <BlurText text={top} />}
-    {bottom && <span className="mt-1 block font-light text-quiet">{bottom}</span>}
+  <h1 className="font-display uppercase leading-[0.92] tracking-tighter text-ink">
+    {top && (
+      <span className="block text-[clamp(2.9rem,7.5vw,6.8rem)] font-black leading-[0.92]">
+        <BlurText text={top} />
+      </span>
+    )}
+    {bottom && (
+      <span className="mt-2 block font-accentserif text-[clamp(2.6rem,6.5vw,5.8rem)] font-normal normal-case italic leading-[1.0] text-accentbright">
+        {bottom}
+      </span>
+    )}
   </h1>
 ));
 MainTitle.displayName = "MainTitle";
@@ -25,7 +34,7 @@ const CTAButton = memo(({ href, text, icon: Icon, variant = "line" }) =>
   variant === "accent" ? (
     <a
       href={href}
-      className="inline-flex h-11 w-[160px] items-center justify-center gap-2 rounded-panel border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+      className="inline-flex h-11 w-[160px] items-center justify-center gap-2 rounded-panel border border-accent text-sm font-medium text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
     >
       {Icon && <Icon className="w-4 h-4" aria-hidden="true" />}
       <span>{text}</span>
@@ -140,13 +149,16 @@ const Home = () => {
       </Helmet>
 
       <section
-        className="flex min-h-screen items-center bg-surface px-[3%] lg:px-[14%]"
+        className="relative flex min-h-screen items-center overflow-hidden bg-surface px-[3%] lg:px-[14%]"
         id="Home"
+        tabIndex={-1}
+        style={{ outline: "none" }}
       >
-        <div className="grid w-full gap-12 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-center">
+        <HeroCanvas />
+        <div className="relative z-10 grid w-full gap-12 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-center">
           <div className="space-y-8">
             {hero.eyebrow && (
-              <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">{hero.eyebrow}</p>
+              <p className="font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">{hero.eyebrow}</p>
             )}
 
             <MainTitle top={hero.titleTop} bottom={hero.titleBottom} />

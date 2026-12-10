@@ -6,7 +6,7 @@ import useSiteSettings from "../site/settingsStore"
 import SpotlightCard from "../components/ui/SpotlightCard"
 
 const SectionLabel = memo(({ children }) => (
-  <p className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
+  <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
     <span className="h-px w-6 bg-line" aria-hidden="true" />
     {children}
   </p>
@@ -109,7 +109,7 @@ const AboutPage = () => {
         <div className="space-y-4">
           <SectionLabel>About</SectionLabel>
           {about.heading && (
-            <h2 className="max-w-2xl text-3xl font-medium leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
+            <h2 className="max-w-3xl font-display text-3xl font-black uppercase leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
               {about.heading}
             </h2>
           )}
@@ -130,7 +130,7 @@ const AboutPage = () => {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/cv"
-                className="inline-flex h-11 items-center justify-center gap-2 border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+                className="inline-flex h-11 items-center justify-center gap-2 border border-accent px-5 text-sm font-medium text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>View / Download CV</span>

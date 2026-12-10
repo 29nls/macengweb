@@ -27,7 +27,7 @@ export default function NotFoundPage() {
 
           <Link
             to="/"
-            className="inline-flex h-11 items-center justify-center gap-2 border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+            className="inline-flex h-11 items-center justify-center gap-2 border border-accent px-5 text-sm font-medium text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
             <span>Beranda</span>

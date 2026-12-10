@@ -6,6 +6,7 @@ import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Footer from "./components/Footer";
+import SiteIntro from "./components/SiteIntro";
 import useSiteSettings from "./site/settingsStore";
 
 const Login = lazy(() => import("./Pages/Login"));
@@ -22,6 +23,7 @@ const fallback = <div className="min-h-screen bg-surface" />;
 const LandingPage = () => (
   <>
     <Navbar />
+    <SiteIntro />
     <main>
       <Home />
       <About />

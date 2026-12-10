@@ -17,26 +17,35 @@ Engineer's spec sheet, not a showcase. Dense type, hairline rules, flat surfaces
 | `--text-quiet` | `#999999` | Labels, metadata |
 | `--line` | `rgba(238, 232, 232, 0.16)` | Every hairline rule |
 | `--line-soft` | `rgba(238, 232, 232, 0.08)` | Inner dividers |
-| `--accent` | `#f65893` | One active state or one key action per view |
+| `--accent` | `#c82924` | Brand red (measured from santionispirits.com CSS, 2026-12-10): fills, borders, large text only. On `#181818` it measures 3.21:1, so it never carries small text. |
+| `--accent-bright` | `#ff6557` | Small accent text and focus outlines on dark surfaces. Measures 6.13:1 on `#181818` (WCAG AA). Derived brightening of the brand red for contrast, same hue family. |
 | `--accent-warm` | `#fffde0` | Rare highlight, hover on accent |
 
 Palette cap: 3 neutrals + 1 accent (R-29). No blue to purple gradient, no glow, no colored shadow.
 
 ## Typography
 
-- Family: one tight geometric sans (Poppins, weights 300/400/500). No second display face.
+- Body: Poppins 300/400/500 (long-form text, dashboard).
+- Display and UI labels: Archivo 800/900 uppercase. Free substitute for the reference's chunky ultrabold sans role (PP Nikkei Maru on santionispirits.com); the commercial font files were not copied, and the role is filled by Archivo.
+- Accent word: Instrument Serif italic for the second hero line. Free substitute for the reference's script display role (Charles Rosie); commercial font files were not copied.
 - Body `16px` weight `300`, `line-height: 1.2`, tracking `-0.02em`.
-- Display: weight `500`, tracking `-0.03em`, tight leading (`0.92` hero, `1.05` section).
-- Scale: 64px hero, 44px section heading, 16px body, 12px label.
-- Labels: uppercase, weight `500`, tracking `-0.02em`, on a hairline prefixed by a short rule, never in a pill.
+- Display: Archivo 900 uppercase, tracking `-0.03em`, tight leading (`0.92` hero, `1.05` section). Hero line 1 up to 108px, serif italic line 2 in accent-bright.
+- Scale: hero clamp up to 108px, 44px section heading, 16px body, 12px label.
+- Labels: uppercase, Archivo 800, tracking `-0.02em`, on a hairline prefixed by a short rule, never in a pill.
 
 ## Surface and shape
 
-- Radius: `0` for panels and inputs, `2px` for chips, full round only for avatars.
+- Radius: `0` for panels and inputs, `2px` for chips, full round for avatars and the floating nav pill (the pill is the one deliberate round element, adopted from the reference header).
 - Borders: `1px solid var(--line)` only. No border on hover, change border-color instead.
 - Shadow: none, except a `0 1px 0 var(--line)` ground line under sticky headers.
-- Glass: at most one element per page (the fixed nav). Everything else opaque.
-- Texture: none. No grid, no noise, no orbs.
+- Glass: none. The nav is an opaque cream pill (`#eee8e8` on dark text); everything else opaque.
+- Texture: none. No grid, no noise, no orbs. The hero canvas field (`HeroCanvas`) is the single motion motif: sparse drifting points with pointer parallax, paused offscreen and under reduced motion.
+
+## Intro sequence (landing page only)
+
+- Loader: percent counter and hairline progress bar on `#1d1d1d`, tied to window load with a 2.2s safety cap and a visible Lewati (skip) button. Skipped entirely under `prefers-reduced-motion`.
+- Entry gate: split giant heading (SIAP / MASUK?) with MASUK and NANTI actions, pattern measured from the reference age gate but rewritten as an entry choice for a public portfolio (no age claim, no legal copy). NANTI leads to a BELUM SEKARANG panel with Kembali and Lihat CV exits. MASUK is remembered for the tab session only. Escape declines; Tab is trapped inside the dialog; focus returns to the hero on entry.
+- The gate and loader never appear on dashboard, login, CV, project, or 404 routes.
 
 ## Motion
 
@@ -51,4 +60,4 @@ Palette cap: 3 neutrals + 1 accent (R-29). No blue to purple gradient, no glow, 
 
 ## Dials
 
-ENERGY 2, RHYTHM 3, MOTION 2.
+ENERGY 3, RHYTHM 3, MOTION 2. (Raised from ENERGY 2 on 2026-12-10: giant display type, cream pill header, and the intro sequence now carry the hello.)

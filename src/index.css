@@ -6,7 +6,8 @@
 	--text-quiet: #999999;
 	--line: rgba(238, 232, 232, 0.16);
 	--line-soft: rgba(238, 232, 232, 0.08);
-	--accent: #f65893;
+	--accent: #c82924;
+	--accent-bright: #ff6557;
 	--accent-warm: #fffde0;
 }
 
@@ -76,7 +77,7 @@ body {
 
 /* Aksesibilitas: focus terlihat jelas untuk navigasi keyboard */
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--accent-bright);
 	outline-offset: 2px;
 }
 

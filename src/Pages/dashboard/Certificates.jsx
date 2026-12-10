@@ -27,7 +27,7 @@ const CertCard = ({ cert, onDelete }) => {
         <button
           type="button"
           onClick={() => onDelete(cert.id)}
-          className="inline-flex h-11 items-center gap-1.5 border border-accent px-2.5 text-[11px] text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm"
+          className="inline-flex h-11 items-center gap-1.5 border border-accent px-2.5 text-[11px] text-accentbright transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm"
         >
           <Trash2 className="h-3 w-3" aria-hidden="true" /> Delete
         </button>
@@ -52,7 +52,7 @@ const CertCard = ({ cert, onDelete }) => {
           <button
             type="button"
             onClick={() => onDelete(cert.id)}
-            className="flex w-full items-center justify-center gap-1.5 border border-accent py-1.5 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm"
+            className="flex w-full items-center justify-center gap-1.5 border border-accent py-1.5 text-xs text-accentbright transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm"
           >
             <Trash2 className="w-3 h-3" aria-hidden="true" /> Delete
           </button>
@@ -142,7 +142,7 @@ export default function Certificates() {
       </div>
 
       {error && (
-        <p role="alert" className="border border-accent p-3 text-xs text-accent">
+        <p role="alert" className="border border-accent p-3 text-xs text-accentbright">
           {error}
         </p>
       )}
@@ -188,7 +188,7 @@ export default function Certificates() {
                   type="button"
                   onClick={handleUpload}
                   disabled={uploading}
-                  className="inline-flex h-11 items-center gap-2 border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-11 items-center gap-2 border border-accent px-3 text-xs text-accentbright transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {uploading ? (
                     <span className="h-3.5 w-3.5 animate-spin rounded-full border border-line border-t-accent" />

@@ -61,11 +61,11 @@ const ContactPage = () => {
     <section className="border-t border-line bg-surface px-[3%] py-20 lg:px-[14%]">
       <div className="space-y-10">
         <div className="space-y-4">
-          <p className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
+          <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
             Contact
           </p>
-          <h2 className="text-3xl font-medium leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
+          <h2 className="font-display text-3xl font-black uppercase leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
             Hubungi Saya
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
@@ -149,7 +149,7 @@ const ContactPage = () => {
                 <p
                   role={feedback.type === "error" ? "alert" : "status"}
                   className={`border p-3 text-xs leading-relaxed ${
-                    feedback.type === "error" ? "border-accent text-accent" : "border-line text-ink"
+                    feedback.type === "error" ? "border-accent text-accentbright" : "border-line text-ink"
                   }`}
                 >
                   {feedback.text}
@@ -159,7 +159,7 @@ const ContactPage = () => {
               <button
                 type="submit"
                 disabled={isSubmitting || !contactEmail}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isSubmitting ? (
                   <>

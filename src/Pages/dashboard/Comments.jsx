@@ -23,7 +23,7 @@ const Card = ({ children, className = "" }) => (
 );
 
 const STATUS_PILL = {
-  pending: "border-accent text-accent",
+  pending: "border-accent text-accentbright",
   approved: "border-line text-ink",
   spam: "border-line text-quiet",
 };
@@ -249,7 +249,7 @@ export default function Comments() {
       )}
 
       {error && (
-        <p role="alert" className="border border-accent p-3 text-xs text-accent">
+        <p role="alert" className="border border-accent p-3 text-xs text-accentbright">
           {error}
         </p>
       )}
@@ -311,7 +311,7 @@ export default function Comments() {
 
                     {comment.admin_reply && !isReplying && (
                       <div className="border-l border-accent bg-surface-deep py-2 pl-3 pr-3">
-                        <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-tight2 text-accent">
+                        <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-tight2 text-accentbright">
                           <CornerDownRight className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Reply from Maceng</span>
                         </p>
@@ -340,7 +340,7 @@ export default function Comments() {
                             type="button"
                             disabled={isBusy}
                             onClick={() => saveReply(comment)}
-                            className="inline-flex h-11 items-center border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex h-11 items-center border border-accent px-3 text-xs text-accentbright transition-colors duration-200 hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             {isBusy ? "Saving" : "Save Reply"}
                           </button>
@@ -366,7 +366,7 @@ export default function Comments() {
                           disabled={isBusy}
                           title="Approve"
                           aria-label="Approve comment"
-                          className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent disabled:opacity-40"
+                          className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accentbright disabled:opacity-40"
                         >
                           <Check className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
@@ -378,7 +378,7 @@ export default function Comments() {
                           disabled={isBusy}
                           title="Mark Spam"
                           aria-label="Mark comment as spam"
-                          className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent disabled:opacity-40"
+                          className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accentbright disabled:opacity-40"
                         >
                           <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
@@ -389,7 +389,7 @@ export default function Comments() {
                         title="Reply"
                         aria-label="Reply to comment"
                         aria-expanded={isReplying}
-                        className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+                        className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accentbright"
                       >
                         <Reply className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -399,7 +399,7 @@ export default function Comments() {
                         title={comment.is_pinned ? "Unpin" : "Pin"}
                         aria-label={comment.is_pinned ? "Unpin comment" : "Pin comment"}
                         aria-pressed={comment.is_pinned}
-                        className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+                        className="inline-flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accentbright"
                       >
                         {comment.is_pinned ? (
                           <PinOff className="w-3.5 h-3.5" aria-hidden="true" />
@@ -412,7 +412,7 @@ export default function Comments() {
                         onClick={() => remove(comment.id)}
                         title="Delete"
                         aria-label="Delete comment"
-                        className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-accent hover:text-accent"
+                        className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-accent hover:text-accentbright"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
