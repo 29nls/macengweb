@@ -87,9 +87,9 @@ const handleGithubClick = (githubLink) => {
       title: "Source Code Private",
       text: "Maaf, source code untuk proyek ini bersifat privat.",
       confirmButtonText: "Mengerti",
-      confirmButtonColor: "#f65893",
-      background: "#181818",
-      color: "#eee8e8",
+      confirmButtonColor: "#0a66c2",
+      background: "#ffffff",
+      color: "#191919",
     });
     return false;
   }
@@ -97,7 +97,7 @@ const handleGithubClick = (githubLink) => {
 };
 
 const actionPrimary =
-  "inline-flex h-11 items-center gap-2 border border-accent px-5 text-sm font-medium text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm";
+  "inline-flex h-11 items-center gap-2 border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white";
 
 const actionSecondary =
   "inline-flex h-11 items-center gap-2 border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink";

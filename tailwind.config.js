@@ -3,27 +3,26 @@ export default {
 	content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
 	theme: {
 		extend: {
-			colors: {
-				surface: "#181818",
-				"surface-deep": "#121211",
-				ink: "#eee8e8",
-				muted: "#c0c0c0",
-				quiet: "#999999",
-				accent: "#c82924",
-				accentbright: "#ff6557",
-				"accent-warm": "#fffde0",
-			},
+      colors: {
+        surface: "#f4f2ee",
+        "surface-deep": "#ffffff",
+        ink: "#191919",
+        muted: "#595959",
+        quiet: "#666666",
+        accent: "#0a66c2",
+        accentbright: "#0958a6",
+      },
 			borderColor: {
-				line: "rgba(238, 232, 232, 0.16)",
-				"line-soft": "rgba(238, 232, 232, 0.08)",
+        line: "rgba(0, 0, 0, 0.15)",
+        "line-soft": "rgba(0, 0, 0, 0.08)",
 			},
 			borderRadius: {
-				panel: "0px",
-				chip: "2px",
+        panel: "8px",
+        chip: "999px",
 			},
 			fontFamily: {
-				display: ["Archivo", "Poppins", "system-ui", "sans-serif"],
-				accentserif: ["\"Instrument Serif\"", "Georgia", "serif"],
+        display: ["-apple-system", "BlinkMacSystemFont", "\"Segoe UI\"", "system-ui", "sans-serif"],
+        accentserif: ["Georgia", "\"Times New Roman\"", "serif"],
 			},
 			letterSpacing: {
 				tightest: "-0.04em",
@@ -37,6 +36,9 @@ export default {
 			transitionTimingFunction: {
 				craft: "cubic-bezier(0.22, 1, 0.36, 1)",
 			},
+      boxShadow: {
+        card: "0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 4px rgba(0, 0, 0, 0.03)",
+      },
 			backdropBlur: {
 				sm: "4px",
 			},

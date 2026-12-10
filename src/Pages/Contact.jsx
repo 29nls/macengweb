@@ -149,7 +149,7 @@ const ContactPage = () => {
                 <p
                   role={feedback.type === "error" ? "alert" : "status"}
                   className={`border p-3 text-xs leading-relaxed ${
-                    feedback.type === "error" ? "border-accent text-accentbright" : "border-line text-ink"
+                    feedback.type === "error" ? "border-accent text-accent" : "border-line text-ink"
                   }`}
                 >
                   {feedback.text}
@@ -159,7 +159,7 @@ const ContactPage = () => {
               <button
                 type="submit"
                 disabled={isSubmitting || !contactEmail}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isSubmitting ? (
                   <>

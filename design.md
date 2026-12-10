@@ -10,42 +10,36 @@ Engineer's spec sheet, not a showcase. Dense type, hairline rules, flat surfaces
 
 | Token | Value | Use |
 |---|---|---|
-| `--surface` | `#181818` | Page and card base |
-| `--surface-deep` | `#121211` | Inset panels, nav bar |
-| `--text` | `#eee8e8` | Primary text |
-| `--text-muted` | `#c0c0c0` | Secondary text, captions |
-| `--text-quiet` | `#999999` | Labels, metadata |
-| `--line` | `rgba(238, 232, 232, 0.16)` | Every hairline rule |
-| `--line-soft` | `rgba(238, 232, 232, 0.08)` | Inner dividers |
-| `--accent` | `#c82924` | Brand red (measured from santionispirits.com CSS, 2026-12-10): fills, borders, large text only. On `#181818` it measures 3.21:1, so it never carries small text. |
-| `--accent-bright` | `#ff6557` | Small accent text and focus outlines on dark surfaces. Measures 6.13:1 on `#181818` (WCAG AA). Derived brightening of the brand red for contrast, same hue family. |
-| `--accent-warm` | `#fffde0` | Rare highlight, hover on accent |
+| `--surface` | `#f4f2ee` | Page background (LinkedIn canvas) |
+| `--surface-deep` | `#ffffff` | Cards, top bar, panels |
+| `--text` | `#191919` | Primary text |
+| `--text-muted` | `#595959` | Secondary text, captions |
+| `--text-quiet` | `#666666` | Labels, metadata |
+| `--line` | `rgba(0, 0, 0, 0.15)` | Card borders |
+| `--line-soft` | `rgba(0, 0, 0, 0.08)` | Inner dividers |
+| `--accent` | `#0a66c2` | LinkedIn blue: pill buttons, links, fills. White on it measures ~5.9:1 (AA). |
+| `--accent-bright` | `#0958a6` | Hover shade of the accent, small notch darker so hover reads on white. |
 
 Palette cap: 3 neutrals + 1 accent (R-29). No blue to purple gradient, no glow, no colored shadow.
 
 ## Typography
 
-- Body: Poppins 300/400/500 (long-form text, dashboard).
-- Display and UI labels: Archivo 800/900 uppercase. Free substitute for the reference's chunky ultrabold sans role (PP Nikkei Maru on santionispirits.com); the commercial font files were not copied, and the role is filled by Archivo.
-- Accent word: Instrument Serif italic for the second hero line. Free substitute for the reference's script display role (Charles Rosie); commercial font files were not copied.
-- Body `16px` weight `300`, `line-height: 1.2`, tracking `-0.02em`.
-- Display: Archivo 900 uppercase, tracking `-0.03em`, tight leading (`0.92` hero, `1.05` section). Hero line 1 up to 108px, serif italic line 2 in accent-bright.
-- Scale: hero clamp up to 108px, 44px section heading, 16px body, 12px label.
-- Labels: uppercase, Archivo 800, tracking `-0.02em`, on a hairline prefixed by a short rule, never in a pill.
+- Body: system sans stack (`-apple-system`, BlinkMacSystemFont, Segoe UI, Roboto). No webfont; system stack replaces Poppins/Archivo so no font files ship.
+- Display: system sans bold/black, sentence or title case. No script or serif accent line. (LinkedIn pattern adopted 2026-12-10; proprietary LinkedIn assets not copied.)
+- Body `16px` weight `400`, `line-height: 1.4`.
+- Hero: clamp up to ~92px, weight 900, tight leading.
+- Labels: sentence case, weight 600, muted color.
 
 ## Surface and shape
 
-- Radius: `0` for panels and inputs, `2px` for chips, full round for avatars and the floating nav pill (the pill is the one deliberate round element, adopted from the reference header).
-- Borders: `1px solid var(--line)` only. No border on hover, change border-color instead.
-- Shadow: none, except a `0 1px 0 var(--line)` ground line under sticky headers.
-- Glass: none. The nav is an opaque cream pill (`#eee8e8` on dark text); everything else opaque.
-- Texture: none. No grid, no noise, no orbs. The hero canvas field (`HeroCanvas`) is the single motion motif: sparse drifting points with pointer parallax, paused offscreen and under reduced motion.
+- Radius: `8px` for cards, panels, and inputs; `999px` (pill) for buttons and chips; full round for avatars.
+- Borders: `1px solid var(--line)` on cards; shadow `0 0 0 1px rgba(0,0,0,0.08), 0 4px 4px rgba(0,0,0,0.03)` only where separation needs it.
+- Top bar: opaque white bar with hairline bottom border, no glass, no pill.
+- Texture: none.
 
-## Intro sequence (landing page only)
+## Intro sequence
 
-- Loader: percent counter and hairline progress bar on `#1d1d1d`, tied to window load with a 2.2s safety cap and a visible Lewati (skip) button. Skipped entirely under `prefers-reduced-motion`.
-- Entry gate: split giant heading (SIAP / MASUK?) with MASUK and NANTI actions, pattern measured from the reference age gate but rewritten as an entry choice for a public portfolio (no age claim, no legal copy). NANTI leads to a BELUM SEKARANG panel with Kembali and Lihat CV exits. MASUK is remembered for the tab session only. Escape declines; Tab is trapped inside the dialog; focus returns to the hero on entry.
-- The gate and loader never appear on dashboard, login, CV, project, or 404 routes.
+- None. No loader, no entry gate. Page renders directly; the hero canvas field is the only motion motif before content.
 
 ## Motion
 
@@ -60,4 +54,4 @@ Palette cap: 3 neutrals + 1 accent (R-29). No blue to purple gradient, no glow, 
 
 ## Dials
 
-ENERGY 3, RHYTHM 3, MOTION 2. (Raised from ENERGY 2 on 2026-12-10: giant display type, cream pill header, and the intro sequence now carry the hello.)
+ENERGY 3, RHYTHM 3, MOTION 2. (Raised from ENERGY 2 on 2026-12-10: giant display type and blue pill actions carry the hello. LinkedIn pattern adopted 2026-12-10: light canvas, white cards, blue pill buttons, system font stack, no intro gate.)

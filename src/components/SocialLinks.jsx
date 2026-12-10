@@ -33,7 +33,7 @@ const SocialLinks = ({ links = [] }) => {
                     )}
                   </span>
                 </span>
-                <ExternalLink className="h-4 w-4 text-quiet group-hover:text-accentbright" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 text-quiet group-hover:text-accent" aria-hidden="true" />
               </a>
             </li>
           );

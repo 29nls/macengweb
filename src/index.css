@@ -1,14 +1,13 @@
 :root {
-	--surface: #181818;
-	--surface-deep: #121211;
-	--text: #eee8e8;
-	--text-muted: #c0c0c0;
-	--text-quiet: #999999;
-	--line: rgba(238, 232, 232, 0.16);
-	--line-soft: rgba(238, 232, 232, 0.08);
-	--accent: #c82924;
-	--accent-bright: #ff6557;
-	--accent-warm: #fffde0;
+	--surface: #f4f2ee;
+	--surface-deep: #ffffff;
+	--text: #191919;
+	--text-muted: #595959;
+	--text-quiet: #666666;
+	--line: rgba(0, 0, 0, 0.15);
+	--line-soft: rgba(0, 0, 0, 0.08);
+	--accent: #0a66c2;
+	--accent-bright: #0958a6;
 }
 
 @tailwind base;
@@ -19,9 +18,9 @@
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
-	font-family: "Poppins", system-ui, sans-serif;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 	scrollbar-width: thin;
-	scrollbar-color: rgba(238, 232, 232, 0.24) transparent;
+	scrollbar-color: rgba(0, 0, 0, 0.24) transparent;
 }
 
 html,
@@ -29,8 +28,8 @@ body {
 	overflow-x: hidden;
 	background: var(--surface);
 	color: var(--text);
-	font-weight: 300;
-	line-height: 1.2;
+	font-weight: 400;
+	line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -52,12 +51,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-	background: rgba(238, 232, 232, 0.24);
-	border-radius: 0;
+	background: rgba(0, 0, 0, 0.24);
+	border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-	background: rgba(238, 232, 232, 0.4);
+	background: rgba(0, 0, 0, 0.4);
 }
 
 ::-webkit-scrollbar-corner {
@@ -79,6 +78,18 @@ body {
 :focus-visible {
 	outline: 2px solid var(--accent-bright);
 	outline-offset: 2px;
+}
+
+/* LinkedIn pattern: panels 8px radius, buttons pill (design.md) */
+button,
+input,
+select,
+textarea {
+	border-radius: 8px;
+}
+
+button {
+	border-radius: 999px;
 }
 
 @media print {

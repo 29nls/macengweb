@@ -10,12 +10,12 @@ import { socialIcon } from "../site/socialIcons"
 const MainTitle = memo(({ top, bottom }) => (
   <h1 className="font-display uppercase leading-[0.92] tracking-tighter text-ink">
     {top && (
-      <span className="block text-[clamp(2.9rem,7.5vw,6.8rem)] font-black leading-[0.92]">
+          <span className="block text-[clamp(2.6rem,5.5vw,5rem)] font-black leading-[0.92]">
         <BlurText text={top} />
       </span>
     )}
     {bottom && (
-      <span className="mt-2 block font-accentserif text-[clamp(2.6rem,6.5vw,5.8rem)] font-normal normal-case italic leading-[1.0] text-accentbright">
+          <span className="mt-2 block text-[clamp(2.3rem,4.8vw,4.4rem)] font-black uppercase leading-[0.92] tracking-tighter text-accent">
         {bottom}
       </span>
     )}
@@ -34,7 +34,7 @@ const CTAButton = memo(({ href, text, icon: Icon, variant = "line" }) =>
   variant === "accent" ? (
     <a
       href={href}
-      className="inline-flex h-11 w-[160px] items-center justify-center gap-2 rounded-panel border border-accent text-sm font-medium text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+      className="inline-flex h-11 w-[160px] items-center justify-center gap-2 rounded-full border border-accent bg-accent text-sm font-semibold text-white transition-colors duration-200 ease-craft hover:bg-accentbright hover:text-white"
     >
       {Icon && <Icon className="w-4 h-4" aria-hidden="true" />}
       <span>{text}</span>
@@ -42,7 +42,7 @@ const CTAButton = memo(({ href, text, icon: Icon, variant = "line" }) =>
   ) : (
     <a
       href={href}
-      className="inline-flex h-11 w-[160px] items-center justify-center gap-2 rounded-panel border border-line text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+      className="inline-flex h-11 w-[160px] items-center justify-center gap-2 rounded-full border border-line bg-surface-deep text-sm font-semibold text-accent transition-colors duration-200 ease-craft hover:border-accent hover:text-accentbright"
     >
       {Icon && <Icon className="w-4 h-4" aria-hidden="true" />}
       <span>{text}</span>

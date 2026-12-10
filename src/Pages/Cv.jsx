@@ -93,7 +93,7 @@ export default function CvPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+                className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Print / Save PDF</span>
@@ -219,7 +219,7 @@ export default function CvPage() {
                           {slug && (
                             <Link
                               to={`/project/${slug}`}
-                              className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center text-xs text-accentbright hover:text-accent-warm print:hidden"
+                              className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center text-xs text-accent hover:text-accentbright print:hidden"
                             >
                               Details
                             </Link>

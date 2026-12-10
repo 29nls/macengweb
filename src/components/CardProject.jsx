@@ -49,7 +49,7 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleLiveDemo}
-              className="inline-flex h-11 items-center gap-2 text-sm text-accentbright transition-colors duration-200 ease-craft hover:text-accent-warm"
+              className="inline-flex h-11 items-center gap-2 text-sm text-accent transition-colors duration-200 ease-craft hover:text-accentbright"
             >
               <span>Live Demo</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

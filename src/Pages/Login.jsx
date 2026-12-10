@@ -124,7 +124,7 @@ export default function Login() {
           )}
 
           {error && (
-            <p role="alert" className="border border-accent p-3 text-xs text-accentbright">
+            <p role="alert" className="border border-accent p-3 text-xs text-accent">
               {error}
             </p>
           )}
@@ -132,7 +132,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading ? (
               <span className="h-4 w-4 animate-spin rounded-full border border-line border-t-accent" />

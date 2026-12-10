@@ -24,7 +24,7 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => {
     } p-4 transition-colors duration-200 ease-craft`}
   >
     {isPinned && (
-      <div className="mb-3 flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-accentbright">
+      <div className="mb-3 flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-accent">
         <Pin className="w-3.5 h-3.5" aria-hidden="true" />
         <span>Pinned</span>
       </div>
@@ -57,7 +57,7 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => {
         <p className="text-sm leading-relaxed text-muted break-words">{comment.content}</p>
         {comment.admin_reply && (
           <div className="mt-3 border-l border-accent bg-surface-deep py-2 pl-3 pr-3">
-            <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-tight2 text-accentbright">
+            <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-tight2 text-accent">
               <CornerDownRight className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reply from Maceng</span>
             </p>
@@ -165,7 +165,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
       <button
         type="submit"
         disabled={submitDisabled}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accentbright transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+        className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
       >
         {isSubmitting ? (
           <>
@@ -282,7 +282,7 @@ const Komentar = () => {
 
       <div className="space-y-5">
         {error && (
-          <div role="alert" className="flex items-start gap-2 border border-accent bg-surface-deep p-3 text-accentbright">
+          <div role="alert" className="flex items-start gap-2 border border-accent bg-surface-deep p-3 text-accent">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-xs leading-relaxed">{error}</p>
           </div>

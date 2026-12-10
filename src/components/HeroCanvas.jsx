@@ -59,8 +59,8 @@ export default function HeroCanvas() {
         ctx.beginPath();
         ctx.arc(x, y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.accent
-          ? `rgba(255, 101, 87, ${p.alpha + 0.25})`
-          : `rgba(238, 232, 232, ${p.alpha})`;
+							? `rgba(10, 102, 194, ${p.alpha + 0.25})`
+							: `rgba(25, 25, 25, ${p.alpha})`;
         ctx.fill();
       }
     };

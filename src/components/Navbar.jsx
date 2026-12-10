@@ -26,14 +26,14 @@ const Navbar = () => {
     return (
         <nav
             aria-label="Navigasi utama"
-            className="fixed inset-x-0 top-0 z-50 px-[3%] pt-4 lg:px-[14%]"
+            className="fixed inset-x-0 top-0 z-50 border-b border-line-soft bg-surface-deep px-[3%] lg:px-[14%]"
         >
-            <div className="relative flex h-14 items-center justify-between rounded-full bg-ink pl-5 pr-2 text-surface-deep">
+            <div className="relative flex h-14 items-center justify-between pl-1 pr-2 text-ink">
                 {siteName ? (
                     <a
                         href="#Home"
                         onClick={(e) => scrollToSection(e, "#Home")}
-                        className="inline-flex h-11 min-w-11 items-center font-display text-sm font-black uppercase tracking-tight2"
+                        className="inline-flex h-11 min-w-11 items-center font-display text-base font-bold tracking-tight2 text-ink"
                     >
                         {siteName}
                     </a>
@@ -66,7 +66,7 @@ const Navbar = () => {
                     aria-label={isOpen ? "Tutup menu" : "Buka menu"}
                     aria-expanded={isOpen}
                     aria-controls="mobile-nav"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-surface-deep/25 transition-colors duration-200 ease-craft hover:border-accent hover:text-accent md:hidden"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors duration-200 ease-craft hover:border-accent hover:text-accent md:hidden"
                 >
                     {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
@@ -75,7 +75,7 @@ const Navbar = () => {
             {isOpen && (
                 <div
                     id="mobile-nav"
-                    className="mt-2 rounded-panel border border-surface-deep/15 bg-ink px-5 py-2 text-surface-deep md:hidden"
+                    className="mt-2 rounded-panel border border-line bg-surface-deep px-5 py-2 text-ink shadow-card md:hidden"
                 >
                     <div className="flex flex-col">
                         {NAV_ITEMS.map((item) => (
@@ -83,7 +83,7 @@ const Navbar = () => {
                                 key={item.label}
                                 href={item.href}
                                 onClick={(e) => scrollToSection(e, item.href)}
-                                className="flex min-h-11 items-center border-b border-surface-deep/10 font-display text-sm font-bold uppercase tracking-tight2 text-surface-deep/80 transition-colors duration-200 ease-craft hover:text-accent"
+                                className="flex min-h-11 items-center border-b border-line-soft font-display text-sm font-bold uppercase tracking-tight2 text-muted transition-colors duration-200 ease-craft hover:text-accent"
                             >
                                 {item.label}
                             </a>
