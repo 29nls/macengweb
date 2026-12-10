@@ -36,7 +36,7 @@ export default function Dashboard() {
       </div>
 
       <nav className="flex flex-1 min-h-0 flex-col gap-1">
-        <p className="mb-2 px-1 text-[10px] uppercase tracking-[0.16em] text-quiet">Menu</p>
+        <p className="mb-2 px-1 text-[10px] uppercase tracking-tight2 text-quiet">Menu</p>
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
           const active = location.pathname === to || location.pathname.startsWith(`${to}/`)
           return (

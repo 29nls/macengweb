@@ -5,10 +5,10 @@ export default function NotFoundPage() {
   const navigate = useNavigate();
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-surface px-[5%]">
+    <section className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
       <div className="w-full max-w-xl border border-line bg-surface p-8 space-y-6 text-center">
-        <p className="text-xs uppercase tracking-[0.16em] text-quiet">Error 404</p>
-        <h1 className="text-3xl md:text-4xl font-semibold tracking-tightest text-ink">
+        <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Error 404</p>
+        <h1 className="text-3xl md:text-4xl font-medium tracking-tightest text-ink">
           Halaman tidak ditemukan
         </h1>
         <p className="text-sm text-muted leading-relaxed">

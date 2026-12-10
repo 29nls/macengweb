@@ -24,7 +24,7 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => {
     } p-4 transition-colors duration-200 ease-craft`}
   >
     {isPinned && (
-      <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-accent">
+      <div className="mb-3 flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-accent">
         <Pin className="w-3.5 h-3.5" aria-hidden="true" />
         <span>Pinned</span>
       </div>
@@ -57,7 +57,7 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => {
         <p className="text-sm leading-relaxed text-muted break-words">{comment.content}</p>
         {comment.admin_reply && (
           <div className="mt-3 border-l border-accent bg-surface-deep py-2 pl-3 pr-3">
-            <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-accent">
+            <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-tight2 text-accent">
               <CornerDownRight className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reply from Maceng</span>
             </p>
@@ -108,7 +108,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-2">
-        <label htmlFor="comment-name" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+        <label htmlFor="comment-name" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
           Name
         </label>
         <input
@@ -124,7 +124,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="comment-message" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+        <label htmlFor="comment-message" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
           Message
         </label>
         <textarea
@@ -273,7 +273,7 @@ const Komentar = () => {
   return (
     <div className="w-full">
       <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-line pb-3">
-        <h3 className="flex items-center gap-2 text-sm uppercase tracking-[0.12em] text-quiet">
+        <h3 className="flex items-center gap-2 text-sm uppercase tracking-tight2 text-quiet">
           <MessageCircle className="w-4 h-4" aria-hidden="true" />
           Comments
         </h3>

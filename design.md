@@ -24,11 +24,11 @@ Palette cap: 3 neutrals + 1 accent (R-29). No blue to purple gradient, no glow, 
 
 ## Typography
 
-- Family: one tight geometric sans (Poppins already loaded). No second display face.
-- Body weight `300`, `line-height: 1.2`.
-- Tracking: `-0.02em` for body, `-0.03em` to `-0.04em` for headings.
-- Scale: 64px hero, 44px section heading, 18px body, 13px label, uppercase labels at `0.12em` tracking.
-- Labels sit on a hairline, prefixed by a short rule, never in a pill.
+- Family: one tight geometric sans (Poppins, weights 300/400/500). No second display face.
+- Body `16px` weight `300`, `line-height: 1.2`, tracking `-0.02em`.
+- Display: weight `500`, tracking `-0.03em`, tight leading (`0.92` hero, `1.05` section).
+- Scale: 64px hero, 44px section heading, 16px body, 12px label.
+- Labels: uppercase, weight `500`, tracking `-0.02em`, on a hairline prefixed by a short rule, never in a pill.
 
 ## Surface and shape
 
@@ -43,6 +43,11 @@ Palette cap: 3 neutrals + 1 accent (R-29). No blue to purple gradient, no glow, 
 - `transform` and `opacity` only.
 - Easing `cubic-bezier(.22, 1, .36, 1)`, durations `180ms` (state) and `420ms` (enter).
 - Every loop animation stops under `prefers-reduced-motion: reduce`.
+
+## Layout
+
+- Gutters: `3%` below `lg`, `14vw` at `lg` and up (202px at 1440). No content max-width; the gutter sets the measure.
+- Section padding: `80px` vertical.
 
 ## Dials
 

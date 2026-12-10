@@ -1,6 +1,6 @@
 const TechStackIcon = ({ TechStackIcon: IconSrc, Language, count }) => {
   const label = (
-    <span className="text-xs uppercase tracking-[0.12em] text-muted group-hover:text-ink transition-colors duration-200">
+    <span className="text-xs uppercase font-medium leading-none tracking-tighter text-muted group-hover:text-ink transition-colors duration-200">
       {Language}
     </span>
   );

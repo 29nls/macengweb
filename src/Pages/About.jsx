@@ -6,7 +6,7 @@ import useSiteSettings from "../site/settingsStore"
 import SpotlightCard from "../components/ui/SpotlightCard"
 
 const SectionLabel = memo(({ children }) => (
-  <p className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-quiet">
+  <p className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
     <span className="h-px w-6 bg-line" aria-hidden="true" />
     {children}
   </p>
@@ -18,7 +18,7 @@ const ProfileImage = memo(({ src, thumb, alt }) => {
 
   if (!imgOk) {
     return (
-      <div className="flex h-72 w-72 items-center justify-center border border-dashed border-line text-xs uppercase tracking-[0.12em] text-quiet sm:h-80 sm:w-80">
+      <div className="flex h-72 w-72 items-center justify-center border border-dashed border-line text-xs uppercase font-medium leading-none tracking-tighter text-quiet sm:h-80 sm:w-80">
         Photo missing
       </div>
     );
@@ -52,10 +52,10 @@ const StatCard = memo(({ icon: Icon, value, label, description }) => (
       <div className="flex h-full flex-col justify-between gap-6 p-6">
         <div className="flex items-center justify-between">
           <Icon className="h-5 w-5 text-quiet" aria-hidden="true" />
-          <span className="text-3xl font-semibold tabular-nums text-ink">{value}</span>
+          <span className="text-3xl font-medium tabular-nums text-ink">{value}</span>
         </div>
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-[0.12em] text-muted">{label}</p>
+          <p className="text-xs uppercase font-medium leading-none tracking-tighter text-muted">{label}</p>
           <p className="text-xs text-quiet">{description}</p>
         </div>
       </div>
@@ -102,14 +102,14 @@ const AboutPage = () => {
 
   return (
     <section
-      className="border-t border-line bg-surface px-[5%] py-20 text-ink lg:px-[10%]"
+      className="border-t border-line bg-surface px-[3%] py-20 text-ink lg:px-[14%]"
       id="About"
     >
-      <div className="mx-auto max-w-6xl space-y-12">
+      <div className="space-y-12">
         <div className="space-y-4">
           <SectionLabel>About</SectionLabel>
           {about.heading && (
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-tightest sm:text-4xl lg:text-5xl">
+            <h2 className="max-w-2xl text-3xl font-medium leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
               {about.heading}
             </h2>
           )}

@@ -8,7 +8,7 @@ import { toSlug } from "../utils/slug";
 import useSiteSettings from "../site/settingsStore";
 
 const SectionLabel = ({ children }) => (
-  <h2 className="flex items-center gap-3 text-xs uppercase tracking-[0.12em] text-quiet">
+  <h2 className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
     <span className="h-px w-6 bg-line" aria-hidden="true" />
     {children}
   </h2>
@@ -67,12 +67,12 @@ export default function CvPage() {
         <link rel="canonical" href="https://maceng.my.id/cv" />
       </Helmet>
 
-      <div className="min-h-screen bg-surface px-[5%] py-10 lg:px-[10%]">
+      <div className="min-h-screen bg-surface px-[3%] py-10 lg:px-[14%]">
         <div className="mx-auto max-w-4xl space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
             <Link
               to="/"
-              className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+              className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back</span>
@@ -84,7 +84,7 @@ export default function CvPage() {
                   href={cv.archiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+                  className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Certificate Archive</span>
@@ -93,7 +93,7 @@ export default function CvPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+                className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Print / Save PDF</span>
@@ -104,7 +104,7 @@ export default function CvPage() {
           <main id="cv-sheet" className="space-y-8 border border-line bg-surface p-6 sm:p-10">
             <header className="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
               <div>
-                <h1 className="text-3xl font-semibold tracking-tightest text-ink sm:text-4xl">
+                <h1 className="text-3xl font-medium tracking-tightest text-ink sm:text-4xl">
                   {settings.brand.siteName}
                 </h1>
                 <p className="mt-1 text-sm text-muted">Front-End Web Developer, Informatics Engineering</p>
@@ -130,7 +130,7 @@ export default function CvPage() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   {skills.map((group) => (
                     <div key={group.group} className="cv-card space-y-2 border border-line p-4">
-                      <h3 className="text-xs uppercase tracking-[0.12em] text-ink">{group.group}</h3>
+                      <h3 className="text-xs uppercase font-medium leading-none tracking-tighter text-ink">{group.group}</h3>
                       <ul className="space-y-1">
                         {group.items.map((item) => (
                           <li key={item} className="cv-chip text-xs text-muted">

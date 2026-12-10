@@ -7,7 +7,7 @@ import useSiteSettings from "../site/settingsStore"
 import { socialIcon } from "../site/socialIcons"
 
 const MainTitle = memo(({ top, bottom }) => (
-  <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tightest text-ink">
+  <h1 className="text-5xl sm:text-6xl sm:leading-display lg:text-[64px] lg:leading-[0.92] font-medium leading-display tracking-tighter text-ink">
     {top && <BlurText text={top} />}
     {bottom && <span className="mt-1 block font-light text-quiet">{bottom}</span>}
   </h1>
@@ -15,7 +15,7 @@ const MainTitle = memo(({ top, bottom }) => (
 MainTitle.displayName = "MainTitle";
 
 const TechStack = memo(({ tech }) => (
-  <span className="hidden items-center rounded-chip border border-line px-3 py-1 text-xs uppercase tracking-[0.12em] text-muted sm:inline-flex">
+  <span className="hidden items-center rounded-chip border border-line px-3 py-1 text-xs uppercase font-medium leading-none tracking-tighter text-muted sm:inline-flex">
     {tech}
   </span>
 ));
@@ -140,13 +140,13 @@ const Home = () => {
       </Helmet>
 
       <section
-        className="flex min-h-screen items-center bg-surface px-[5%] lg:px-[10%]"
+        className="flex min-h-screen items-center bg-surface px-[3%] lg:px-[14%]"
         id="Home"
       >
-        <div className="mx-auto grid w-full max-w-6xl gap-12 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-center">
+        <div className="grid w-full gap-12 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-center">
           <div className="space-y-8">
             {hero.eyebrow && (
-              <p className="text-xs uppercase tracking-[0.16em] text-quiet">{hero.eyebrow}</p>
+              <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">{hero.eyebrow}</p>
             )}
 
             <MainTitle top={hero.titleTop} bottom={hero.titleBottom} />

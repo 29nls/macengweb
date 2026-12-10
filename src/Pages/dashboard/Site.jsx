@@ -52,7 +52,7 @@ const splitList = (value) =>
 const joinList = (value) => (Array.isArray(value) ? value.join("\n") : "");
 
 const buttonBase =
-  "inline-flex h-11 items-center gap-2 border px-4 text-xs uppercase tracking-[0.12em] transition-colors duration-200 ease-craft disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-11 items-center gap-2 border px-4 text-xs uppercase font-medium leading-none tracking-tighter transition-colors duration-200 ease-craft disabled:cursor-not-allowed disabled:opacity-40";
 const buttonPrimary = `${buttonBase} border-accent text-accent hover:border-accent-warm hover:text-accent-warm`;
 const buttonLine = `${buttonBase} border-line text-muted hover:border-ink/40 hover:text-ink`;
 const clearButton =
@@ -62,7 +62,7 @@ function Panel({ title, description, onSave, onReset, saving, children }) {
   return (
     <section className="space-y-4 border border-line bg-surface p-5 sm:p-6">
       <div className="space-y-1">
-        <h2 className="text-sm font-medium uppercase tracking-[0.12em] text-ink">{title}</h2>
+        <h2 className="text-sm font-medium uppercase tracking-tight2 text-ink">{title}</h2>
         {description && <p className="text-xs text-quiet">{description}</p>}
       </div>
       <div className="space-y-4">{children}</div>
@@ -114,7 +114,7 @@ function ImageField({ label, value, onChange, onUploading }) {
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs uppercase tracking-[0.12em] text-quiet">{label}</label>
+      <label className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">{label}</label>
       <div className="flex flex-wrap items-center gap-3">
         {value ? (
           <img
@@ -296,13 +296,13 @@ export default function Site() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight2 text-ink">Site</h1>
+          <h1 className="text-xl font-medium tracking-tight2 text-ink">Site</h1>
           <p className="mt-1 text-xs text-quiet">
             Edit or clear the page content. Saving an empty field hides that part of the page.
           </p>
         </div>
         {uploading && (
-          <p className="text-xs uppercase tracking-[0.12em] text-quiet" role="status">
+          <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet" role="status">
             Uploading image
           </p>
         )}
@@ -506,7 +506,7 @@ export default function Site() {
           const link = links[index];
           return (
             <div key={name} className="space-y-2 border border-line-soft p-3">
-              <p className="text-xs uppercase tracking-[0.12em] text-quiet">{name}</p>
+              <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">{name}</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <InputField
                   label="Label"

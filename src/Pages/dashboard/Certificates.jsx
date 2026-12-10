@@ -23,7 +23,7 @@ const CertCard = ({ cert, onDelete }) => {
     return (
       <div className="flex aspect-[16/11.5] flex-col items-center justify-center gap-2 border border-dashed border-line text-quiet">
         <ImageIcon className="h-5 w-5" aria-hidden="true" />
-        <p className="text-[11px] uppercase tracking-[0.1em]">Image missing</p>
+        <p className="text-[11px] uppercase tracking-tight2">Image missing</p>
         <button
           type="button"
           onClick={() => onDelete(cert.id)}
@@ -135,7 +135,7 @@ export default function Certificates() {
   return (
     <div className="space-y-6">
       <div className="border-b border-line pb-5">
-        <h1 className="text-xl font-semibold tracking-tight2 text-ink">Certificates</h1>
+        <h1 className="text-xl font-medium tracking-tight2 text-ink">Certificates</h1>
         <p className="mt-1 text-xs text-quiet tabular-nums">
           {loading ? 'Loading' : `${certs.length} certificates total`}
         </p>
@@ -149,7 +149,7 @@ export default function Certificates() {
 
       <Card>
         <div className="p-5 sm:p-6 space-y-4">
-          <h2 className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-quiet">
+          <h2 className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
             <Plus className="w-3.5 h-3.5" aria-hidden="true" /> Upload certificate
           </h2>
 

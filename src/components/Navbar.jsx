@@ -38,12 +38,12 @@ const Navbar = () => {
                     : "border-transparent bg-transparent"
             }`}
         >
-            <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-[5%] lg:px-[10%]">
+            <div className="flex h-16 items-center justify-between px-[3%] lg:px-[14%]">
                 {siteName ? (
                     <a
                         href="#Home"
                         onClick={(e) => scrollToSection(e, "#Home")}
-                        className="inline-flex h-11 min-w-11 items-center justify-center text-base font-semibold tracking-tight2 text-ink"
+                        className="inline-flex h-11 min-w-11 items-center justify-center text-base font-medium tracking-tight2 text-ink"
                     >
                         {siteName}
                     </a>
@@ -57,14 +57,14 @@ const Navbar = () => {
                             key={item.label}
                             href={item.href}
                             onClick={(e) => scrollToSection(e, item.href)}
-                            className="inline-flex h-11 min-w-11 items-center justify-center text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:text-ink"
+                            className="inline-flex h-11 min-w-11 items-center justify-center text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:text-ink"
                         >
                             {item.label}
                         </a>
                     ))}
                     <a
                         href="/cv"
-                        className="inline-flex h-11 min-w-11 items-center justify-center text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:text-accent-warm"
+                        className="inline-flex h-11 min-w-11 items-center justify-center text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:text-accent-warm"
                     >
                         CV
                     </a>
@@ -84,13 +84,13 @@ const Navbar = () => {
 
             {isOpen && (
                 <div id="mobile-nav" className="border-t border-line bg-surface-deep md:hidden">
-                    <div className="flex flex-col px-[5%] py-1">
+                    <div className="flex flex-col px-[3%] py-1">
                         {NAV_ITEMS.map((item) => (
                             <a
                                 key={item.label}
                                 href={item.href}
                                 onClick={(e) => scrollToSection(e, item.href)}
-                                className="border-b border-line-soft py-3 text-sm uppercase tracking-[0.12em] text-muted transition-colors duration-200 hover:text-ink"
+                                className="border-b border-line-soft py-3 text-sm uppercase tracking-tight2 text-muted transition-colors duration-200 hover:text-ink"
                             >
                                 {item.label}
                             </a>
@@ -98,7 +98,7 @@ const Navbar = () => {
                         <a
                             href="/cv"
                             onClick={() => setIsOpen(false)}
-                            className="py-3 text-sm uppercase tracking-[0.12em] text-accent transition-colors duration-200 hover:text-accent-warm"
+                            className="py-3 text-sm uppercase tracking-tight2 text-accent transition-colors duration-200 hover:text-accent-warm"
                         >
                             CV
                         </a>

@@ -25,6 +25,10 @@ export default {
 				tighter: "-0.03em",
 				tight2: "-0.02em",
 			},
+			lineHeight: {
+				display: "0.92",
+				heading: "1.05",
+			},
 			transitionTimingFunction: {
 				craft: "cubic-bezier(0.22, 1, 0.36, 1)",
 			},

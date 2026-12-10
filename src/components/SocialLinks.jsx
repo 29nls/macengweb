@@ -8,7 +8,7 @@ const SocialLinks = ({ links = [] }) => {
 
   return (
     <div className="w-full space-y-4">
-      <h3 className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-quiet">
+      <h3 className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
         <span className="h-px w-6 bg-line" aria-hidden="true" />
         Connect
       </h3>

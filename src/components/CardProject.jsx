@@ -38,7 +38,7 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
       )}
 
       <div className="p-5 space-y-4">
-        <h3 className="text-lg font-semibold tracking-tight2 text-ink">{Title}</h3>
+        <h3 className="text-lg font-medium tracking-tight2 text-ink">{Title}</h3>
 
         <p className="text-sm text-muted leading-relaxed line-clamp-2">{Description}</p>
 

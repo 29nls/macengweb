@@ -12,14 +12,14 @@
   <link
     rel="preload"
     as="style"
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
     onload="this.onload=null;this.rel='stylesheet'"
   >
 
   <noscript>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
     >
   </noscript>
   
@@ -76,13 +76,12 @@
 </head>
 
 <body>
-  <!-- Konten teks penting untuk SEO -->
-  <header style="display:none">
-    <h1>Maceng</h1>
+  <!-- Ringkasan untuk crawler tanpa JS. Tidak memakai heading agar dokumen tetap satu h1. -->
+  <div id="seo-fallback" hidden>
     <p>
-      Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan.
+      Maceng, Front-End Web Developer. Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan.
     </p>
-  </header>
+  </div>
 
   <!-- Root React -->
   <div id="root"></div>

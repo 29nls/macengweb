@@ -49,7 +49,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
             onClick={() => onTogglePublish(project)}
             aria-pressed={published}
             title={published ? "Unpublish project" : "Publish project"}
-            className={`inline-flex h-11 items-center gap-1.5 border px-2.5 text-[10px] uppercase tracking-[0.1em] transition-colors duration-200 ${
+            className={`inline-flex h-11 items-center gap-1.5 border px-2.5 text-[10px] uppercase tracking-tight2 transition-colors duration-200 ${
               published
                 ? "border-line text-muted hover:border-ink/40 hover:text-ink"
                 : "border-accent text-accent hover:border-accent-warm hover:text-accent-warm"
@@ -224,7 +224,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
         <InputField label="GitHub URL" value={form.Github} onChange={set("Github")} placeholder="https://github.com/username/repo" />
 
         <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
-          <span className="text-xs uppercase tracking-[0.12em] text-quiet">Case Study (optional)</span>
+          <span className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Case Study (optional)</span>
           <button
             type="button"
             onClick={fillCaseStudyTemplate}
@@ -299,14 +299,14 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex h-11 items-center border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+          className="inline-flex h-11 items-center border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={uploading}
-          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm disabled:cursor-not-allowed disabled:opacity-40"
         >
           {uploading ? <span className="h-3.5 w-3.5 animate-spin rounded-full border border-line border-t-accent" /> : <Upload className="w-3.5 h-3.5" aria-hidden="true" />}
           <span>{uploading ? "Saving" : submitLabel}</span>
@@ -429,7 +429,7 @@ export default function Projects() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight2 text-ink">Projects</h1>
+          <h1 className="text-xl font-medium tracking-tight2 text-ink">Projects</h1>
           <p className="mt-1 text-xs text-quiet tabular-nums">
             {loading ? "Loading" : `${projects.length} projects total`}
           </p>
@@ -438,7 +438,7 @@ export default function Projects() {
         <button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase tracking-[0.12em] text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
+          className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:border-accent-warm hover:text-accent-warm"
         >
           <Plus className="w-3.5 h-3.5" aria-hidden="true" />
           New Project

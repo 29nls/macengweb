@@ -12,7 +12,7 @@ function PanelHeading({ icon, title, message }) {
       <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center border border-line text-quiet">
         {icon}
       </div>
-      <h3 className="mb-1 text-base font-semibold tracking-tight2 text-ink">{title}</h3>
+      <h3 className="mb-1 text-base font-medium tracking-tight2 text-ink">{title}</h3>
       <p className="mx-auto max-w-md text-sm text-quiet">{message}</p>
     </div>
   );
@@ -25,7 +25,7 @@ function RetryButton({ onRetry }) {
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+        className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
       >
         <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
         Coba Lagi

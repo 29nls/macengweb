@@ -58,14 +58,14 @@ const ContactPage = () => {
   };
 
   return (
-    <section className="border-t border-line bg-surface px-[5%] py-20 lg:px-[10%]">
-      <div className="mx-auto max-w-6xl space-y-10">
+    <section className="border-t border-line bg-surface px-[3%] py-20 lg:px-[14%]">
+      <div className="space-y-10">
         <div className="space-y-4">
-          <p className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-quiet">
+          <p className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
             Contact
           </p>
-          <h2 className="text-3xl font-semibold tracking-tightest sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-medium leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
             Hubungi Saya
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
@@ -77,7 +77,7 @@ const ContactPage = () => {
           <div className="space-y-6 border border-line bg-surface p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <label htmlFor="contact-name" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+                <label htmlFor="contact-name" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                   Nama
                 </label>
                 <div className="relative">
@@ -100,7 +100,7 @@ const ContactPage = () => {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="contact-email" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+                <label htmlFor="contact-email" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                   Email
                 </label>
                 <div className="relative">
@@ -123,7 +123,7 @@ const ContactPage = () => {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="contact-message" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+                <label htmlFor="contact-message" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                   Pesan
                 </label>
                 <div className="relative">

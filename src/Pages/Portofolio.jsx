@@ -17,7 +17,7 @@ const ToggleButton = ({ onClick, isShowingMore }) => (
   <button
     type="button"
     onClick={onClick}
-    className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase tracking-[0.12em] text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+    className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
   >
     {isShowingMore ? "See Less" : "See More"}
   </button>
@@ -117,17 +117,17 @@ export default function FullWidthTabs() {
 
   return (
     <section
-      className="bg-surface px-[5%] lg:px-[10%] py-20 border-t border-line"
+      className="bg-surface px-[3%] lg:px-[14%] py-20 border-t border-line"
       id="Portofolio"
     >
-      <div className="max-w-6xl mx-auto space-y-8">
+      <div className="space-y-8">
         <div className="space-y-4">
-          <p className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-quiet">
+          <p className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
             Work
           </p>
           {showcase.heading && (
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tightest">
+            <h2 className="text-3xl sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05] font-medium leading-heading tracking-tighter">
               {showcase.heading}
             </h2>
           )}
@@ -252,7 +252,7 @@ export default function FullWidthTabs() {
                       />
                     ))}
                   </div>
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.12em] text-quiet">
+                  <p className="mt-4 text-[11px] uppercase tracking-tight2 text-quiet">
                     Source: github.com/{settings.techstack?.user || "29nls"}
                   </p>
                 </>

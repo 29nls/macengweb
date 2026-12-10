@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-export const labelClass = "block text-xs uppercase tracking-[0.12em] text-quiet"
+export const labelClass = "block text-xs uppercase font-medium leading-none tracking-tighter text-quiet"
 
 export const fieldClass =
   "min-h-11 w-full border border-line bg-surface-deep px-4 py-2.5 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent"

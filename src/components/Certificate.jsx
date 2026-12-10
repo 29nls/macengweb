@@ -28,7 +28,7 @@ const Certificate = ({ ImgSertif }) => {
     return (
       <div className="flex aspect-[16/11.5] flex-col items-center justify-center gap-2 border border-dashed border-line text-quiet">
         <Maximize2 className="w-4 h-4" aria-hidden="true" />
-        <p className="text-[11px] uppercase tracking-[0.1em]">Image missing</p>
+        <p className="text-[11px] uppercase tracking-tight2">Image missing</p>
       </div>
     );
   }
@@ -55,7 +55,7 @@ const Certificate = ({ ImgSertif }) => {
 
         <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface-deep/85 text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100">
           <Maximize2 className="w-6 h-6" aria-hidden="true" />
-          <span className="text-xs uppercase tracking-[0.12em]">View Certificate</span>
+          <span className="text-xs uppercase font-medium leading-none tracking-tighter">View Certificate</span>
         </span>
       </button>
 

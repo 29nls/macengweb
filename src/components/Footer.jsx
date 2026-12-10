@@ -6,8 +6,8 @@ const Footer = () => {
   const siteName = useSiteSettings().brand.siteName;
 
   return (
-    <footer className="border-t border-line bg-surface px-[5%] py-6 lg:px-[10%]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+    <footer className="border-t border-line bg-surface px-[3%] py-6 lg:px-[14%]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-quiet">
           &copy; {currentYear}
           {siteName ? ` ${siteName}` : ""}. All rights reserved.

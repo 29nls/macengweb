@@ -53,17 +53,17 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface px-[5%]">
+    <div className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
       <div className="w-full max-w-sm border border-line bg-surface p-8 space-y-6">
         <div className="space-y-2">
-          <p className="text-xs uppercase tracking-[0.16em] text-quiet">Admin</p>
-          <h1 className="text-2xl font-semibold tracking-tightest text-ink">Sign in</h1>
+          <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Admin</p>
+          <h1 className="text-2xl font-medium tracking-tightest text-ink">Sign in</h1>
           <p className="text-sm text-muted">Manage the portfolio content.</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-2">
-            <label htmlFor="login-email" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+            <label htmlFor="login-email" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
               Email
             </label>
             <div className="relative">
@@ -84,7 +84,7 @@ export default function Login() {
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="login-password" className="block text-xs uppercase tracking-[0.12em] text-quiet">
+            <label htmlFor="login-password" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
               Password
             </label>
             <div className="relative">

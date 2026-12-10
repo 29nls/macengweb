@@ -43,14 +43,14 @@ const enhanceProject = (project) => ({
 });
 
 const SectionLabel = ({ children }) => (
-  <p className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-quiet">
+  <p className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
     <span className="h-px w-6 bg-line" aria-hidden="true" />
     {children}
   </p>
 );
 
 const TechBadge = ({ tech }) => (
-  <span className="inline-flex items-center gap-1.5 border border-line px-2.5 py-1 text-xs uppercase tracking-[0.12em] text-muted">
+  <span className="inline-flex items-center gap-1.5 border border-line px-2.5 py-1 text-xs uppercase font-medium leading-none tracking-tighter text-muted">
     <Code2 className="w-3 h-3 text-quiet" aria-hidden="true" />
     {tech}
   </span>
@@ -66,14 +66,14 @@ const FeatureItem = ({ feature }) => (
 const ProjectStats = ({ project }) => (
   <dl className="grid grid-cols-2 divide-x divide-line border border-line bg-surface">
     <div className="p-4">
-      <dt className="text-xs uppercase tracking-[0.12em] text-quiet">Total Teknologi</dt>
-      <dd className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+      <dt className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Total Teknologi</dt>
+      <dd className="mt-1 text-2xl font-medium tabular-nums text-ink">
         {project?.TechStack?.length || 0}
       </dd>
     </div>
     <div className="p-4">
-      <dt className="text-xs uppercase tracking-[0.12em] text-quiet">Fitur Utama</dt>
-      <dd className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+      <dt className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Fitur Utama</dt>
+      <dd className="mt-1 text-2xl font-medium tabular-nums text-ink">
         {project?.Features?.length || 0}
       </dd>
     </div>
@@ -103,12 +103,12 @@ const actionSecondary =
   "inline-flex h-11 items-center gap-2 border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink";
 
 const StatusScreen = ({ code, title, description, actions }) => (
-  <div className="flex min-h-screen items-center justify-center bg-surface px-[5%]">
+  <div className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
     <div className="w-full max-w-2xl border border-line bg-surface p-8 text-center space-y-5">
       {code && (
-        <p className="text-xs uppercase tracking-[0.16em] text-quiet">{code}</p>
+        <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">{code}</p>
       )}
-      <h1 className="text-2xl md:text-3xl font-semibold tracking-tightest text-ink">{title}</h1>
+      <h1 className="text-2xl md:text-3xl font-medium tracking-tightest text-ink">{title}</h1>
       <p className="text-sm text-muted leading-relaxed">{description}</p>
       {actions && <div className="flex flex-wrap items-center justify-center gap-3 pt-2">{actions}</div>}
     </div>
@@ -252,7 +252,7 @@ const ProjectDetails = () => {
   if (status !== "ready" || !project) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-surface">
-        <p className="text-xs uppercase tracking-[0.16em] text-quiet" role="status">
+        <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet" role="status">
           Memuat project
         </p>
       </div>
@@ -303,8 +303,8 @@ const ProjectDetails = () => {
         <script type="application/ld+json">{structuredData}</script>
       </Helmet>
 
-      <div className="min-h-screen bg-surface px-[5%] lg:px-[10%]">
-        <div className="mx-auto max-w-6xl py-10 md:py-16 space-y-10">
+      <div className="min-h-screen bg-surface px-[3%] lg:px-[14%]">
+        <div className="py-10 md:py-16 space-y-10">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -314,7 +314,7 @@ const ProjectDetails = () => {
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back</span>
             </button>
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-quiet">
+            <div className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
               <span>Projects</span>
               <ChevronRight className="w-3 h-3" aria-hidden="true" />
               <span className="truncate text-muted">{project.Title}</span>
@@ -324,7 +324,7 @@ const ProjectDetails = () => {
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div className="space-y-8">
               <div className="space-y-4">
-                <h1 className="text-3xl md:text-5xl font-semibold tracking-tightest text-ink">
+                <h1 className="text-3xl md:text-[44px] md:leading-[1.05] font-medium leading-heading tracking-tighter text-ink">
                   {project.Title}
                 </h1>
                 <div className="h-px w-16 bg-accent" aria-hidden="true" />
@@ -395,7 +395,7 @@ const ProjectDetails = () => {
                   <dl className="divide-y divide-line border border-line bg-surface">
                     {project.Problem && (
                       <div className="p-5 space-y-2">
-                        <dt className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-quiet">
+                        <dt className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           <Target className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Challenge</span>
                         </dt>
@@ -404,7 +404,7 @@ const ProjectDetails = () => {
                     )}
                     {project.Role && (
                       <div className="p-5 space-y-2">
-                        <dt className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-quiet">
+                        <dt className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>My Role</span>
                         </dt>
@@ -413,7 +413,7 @@ const ProjectDetails = () => {
                     )}
                     {project.Impact && (
                       <div className="p-5 space-y-2">
-                        <dt className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-quiet">
+                        <dt className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Result</span>
                         </dt>

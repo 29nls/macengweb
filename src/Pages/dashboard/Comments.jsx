@@ -186,7 +186,7 @@ export default function Comments() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight2 text-ink">Comments</h1>
+          <h1 className="text-xl font-medium tracking-tight2 text-ink">Comments</h1>
           <p className="mt-1 text-xs text-quiet tabular-nums">
             {comments.length} total, {pendingCount} pending, {pinnedCount} pinned
           </p>
@@ -289,14 +289,14 @@ export default function Comments() {
                         {highlightMatch(comment.user_name || "Anonymous", search)}
                       </span>
                       <span
-                        className={`border px-2 py-0.5 text-[11px] uppercase tracking-[0.1em] ${
+                        className={`border px-2 py-0.5 text-[11px] uppercase tracking-tight2 ${
                           STATUS_PILL[status] || STATUS_PILL.approved
                         }`}
                       >
                         {STATUS_LABEL[status] || status}
                       </span>
                       {comment.is_pinned && (
-                        <span className="inline-flex items-center gap-1 border border-line px-2 py-0.5 text-[11px] uppercase tracking-[0.1em] text-muted">
+                        <span className="inline-flex items-center gap-1 border border-line px-2 py-0.5 text-[11px] uppercase tracking-tight2 text-muted">
                           <Pin className="w-2.5 h-2.5" aria-hidden="true" /> Pinned
                         </span>
                       )}
@@ -311,7 +311,7 @@ export default function Comments() {
 
                     {comment.admin_reply && !isReplying && (
                       <div className="border-l border-accent bg-surface-deep py-2 pl-3 pr-3">
-                        <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-accent">
+                        <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-tight2 text-accent">
                           <CornerDownRight className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Reply from Maceng</span>
                         </p>
@@ -323,7 +323,7 @@ export default function Comments() {
 
                     {isReplying && (
                       <div className="space-y-2 pt-1">
-                        <label htmlFor={`reply-${comment.id}`} className="block text-xs uppercase tracking-[0.12em] text-quiet">
+                        <label htmlFor={`reply-${comment.id}`} className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           Admin reply
                         </label>
                         <textarea
