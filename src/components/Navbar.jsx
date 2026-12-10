@@ -47,7 +47,7 @@ const Navbar = () => {
                             key={item.label}
                             href={item.href}
                             onClick={(e) => scrollToSection(e, item.href)}
-                            className="inline-flex h-11 min-w-11 items-center justify-center px-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-surface-deep/70 transition-colors duration-200 ease-craft hover:text-accent"
+                            className="inline-flex h-11 min-w-11 items-center justify-center px-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-muted transition-colors duration-200 ease-craft hover:text-accent"
                         >
                             {item.label}
                         </a>
