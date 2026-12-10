@@ -68,7 +68,7 @@ export default function TurnstileWidget({ onVerify, onStatus, resetKey = 0 }) {
         if (cancelled || !turnstile || !containerRef.current) return
         widgetIdRef.current = turnstile.render(containerRef.current, {
           sitekey: SITE_KEY,
-          theme: 'dark',
+          theme: 'light',
           callback: (token) => {
             solved = true
             report('ready')
