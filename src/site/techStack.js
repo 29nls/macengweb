@@ -1,19 +1,19 @@
 // Dibuat otomatis oleh scripts/sync-techstack.mjs. Jangan diedit tangan.
 export default {
   "user": "29nls",
-  "generatedAt": "2026-12-08T13:34:11.322Z",
+  "generatedAt": "2026-12-10T14:22:56.174Z",
   "items": [
     {
       "label": "TypeScript",
       "language": "TypeScript",
-      "repos": 7,
-      "icon": null
+      "repos": 5,
+      "icon": "typescript.svg"
     },
     {
-      "label": "HTML",
-      "language": "HTML",
-      "repos": 2,
-      "icon": "html.svg"
+      "label": "Python",
+      "language": "Python",
+      "repos": 3,
+      "icon": "python.svg"
     },
     {
       "label": "JavaScript",
@@ -22,10 +22,10 @@ export default {
       "icon": "javascript.svg"
     },
     {
-      "label": "Python",
-      "language": "Python",
-      "repos": 2,
-      "icon": null
+      "label": "HTML",
+      "language": "HTML",
+      "repos": 1,
+      "icon": "html.svg"
     },
     {
       "label": "Tcl",

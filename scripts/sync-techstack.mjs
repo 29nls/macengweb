@@ -30,9 +30,9 @@ const LABELS = {
 }
 
 const ICONS = {
-  TypeScript: null,
+  TypeScript: 'typescript.svg',
   JavaScript: 'javascript.svg',
-  Python: null,
+  Python: 'python.svg',
   HTML: 'html.svg',
   CSS: 'css.svg',
   Tcl: null,
