@@ -476,4 +476,111 @@ describe('Worker Integration Suite', () => {
     })
     assert.equal(unknownGroup.status, 404)
   })
+
+  it('8. relays contact submissions with Turnstile, honeypot and rate limit', async () => {
+    // Di luar production, verifyTurnstile meloloskan token kosong bila secret
+    // tidak diset, jadi test bisa fokus pada validasi dan relay.
+    const honeypotRes = await req('/api/contact', {
+      method: 'POST',
+      ip: '10.0.8.1',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Bot',
+        email: 'bot@example.com',
+        message: 'spam',
+        website: 'http://spam.example',
+      }),
+    })
+    assert.equal(honeypotRes.status, 400)
+
+    const missingRes = await req('/api/contact', {
+      method: 'POST',
+      ip: '10.0.8.2',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Alice', message: 'no email' }),
+    })
+    assert.equal(missingRes.status, 400)
+
+    const badEmailRes = await req('/api/contact', {
+      method: 'POST',
+      ip: '10.0.8.3',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Alice', email: 'not-an-email', message: 'hi' }),
+    })
+    assert.equal(badEmailRes.status, 400)
+
+    const longMessageRes = await req('/api/contact', {
+      method: 'POST',
+      ip: '10.0.8.4',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Alice', email: 'a@b.co', message: 'x'.repeat(2001) }),
+    })
+    assert.equal(longMessageRes.status, 400)
+
+    for (let i = 1; i <= 3; i += 1) {
+      const okRes = await req('/api/contact', {
+        method: 'POST',
+        ip: '10.0.8.5',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Alice', email: 'a@b.co', message: `Msg ${i}` }),
+      })
+      // Relay keluar ke formsubmit ditolak jaringan test: yang diuji di sini
+      // adalah rate limit, bukan keberhasilan upstream.
+      assert.notEqual(okRes.status, 429)
+    }
+
+    const limitedRes = await req('/api/contact', {
+      method: 'POST',
+      ip: '10.0.8.5',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Alice', email: 'a@b.co', message: 'Msg 4' }),
+    })
+    assert.equal(limitedRes.status, 429)
+    assert.ok(limitedRes.headers.get('retry-after'))
+  })
+
+  it('9. rewrites project meta for published slugs and 404s drafts', async () => {
+    const token = await loginAsAdmin('10.0.9.1')
+    const authHeaders = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    }
+
+    const created = await req('/api/projects', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({
+        Title: 'Meta Rewrite Project',
+        Description: 'Description used for the meta tags.',
+        Img: '/Meta.jpg',
+        TechStack: ['React', 'Hono'],
+        is_published: true,
+        order_index: 9,
+      }),
+    })
+    assert.equal(created.status, 201)
+
+    const page = await req('/project/meta-rewrite-project')
+    assert.equal(page.status, 200)
+    const html = await page.text()
+    assert.match(html, /<title>Meta Rewrite Project \| Maceng<\/title>/)
+    assert.match(html, /content="Description used for the meta tags\."/)
+    assert.match(html, /href="https:\/\/maceng\.my\.id\/project\/meta-rewrite-project"/)
+    assert.match(html, /"@type":"CreativeWork"/)
+
+    const draftCreate = await req('/api/projects', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ Title: 'Draft Meta Project', is_published: false }),
+    })
+    const draft = await draftCreate.json()
+
+    const draftPage = await req('/project/draft-meta-project')
+    assert.equal(draftPage.status, 404)
+
+    await req(`/api/projects/${draft.id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    })
+  })
 })

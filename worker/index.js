@@ -556,6 +556,91 @@ app.delete('/api/comments/:id', auth, async (c) => {
   return c.json({ ok: true })
 })
 
+// ---------- contact form ----------
+// Relay ke formsubmit dari server: browser tidak lagi memanggil pihak ketiga
+// langsung, sehingga Turnstile dan rate limit bisa ditegakkan sebelum kirim.
+app.post('/api/contact', async (c) => {
+  const ip = getClientIp(c)
+  const rl = await checkRateLimit(c.env.DB, `contact:${ip}`, 3, 600)
+  if (!rl.allowed) {
+    c.header('Retry-After', String(rl.retryAfter))
+    return c.json({ error: 'Too many requests. Try again later.' }, 429)
+  }
+
+  const body = await c.req.json().catch(() => ({}))
+  if (typeof body.website === 'string' && body.website.trim().length > 0) {
+    return c.json({ error: 'Invalid submission' }, 400)
+  }
+
+  const ts = await verifyTurnstile(body.turnstileToken, ip, c.env)
+  if (!ts.ok) {
+    return c.json(
+      { error: ts.status === 503 ? 'Verification service unavailable' : 'Verification failed' },
+      ts.status,
+    )
+  }
+
+  const name = str(body.name)
+  const email = str(body.email)
+  const message = str(body.message)
+  if (!name || !email || !message) return c.json({ error: 'name, email & message required' }, 400)
+  if (name.length > 80) return c.json({ error: 'Name must be 80 characters or less' }, 400)
+  if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return c.json({ error: 'Invalid email' }, 400)
+  }
+  if (message.length > 2000) return c.json({ error: 'Message must be 2000 characters or less' }, 400)
+
+  const settings = await readSettings(c.env.DB)
+  const to = str(settings.connect?.contactEmail)
+
+  // Email lewat formsubmit butuh aktivasi pemilik mailbox; bila belum aktif,
+  // pesan tetap dikirim ke Discord supaya tidak hilang.
+  let emailed = false
+  if (to) {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://maceng.my.id',
+        Referer: 'https://maceng.my.id/',
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        message,
+        _subject: 'Pesan Baru dari Website Portfolio',
+        _template: 'table',
+      }),
+    }).catch(() => null)
+    const data = await res?.json().catch(() => null)
+    emailed = Boolean(res?.ok) && data?.success !== 'false' && data?.success !== false
+  }
+
+  if (!emailed && c.env.DISCORD_WEBHOOK_URL) {
+    const hook = await fetch(c.env.DISCORD_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        embeds: [
+          {
+            title: 'Pesan Baru dari Form Kontak',
+            color: 0xf65893,
+            fields: [
+              { name: 'Nama', value: name.slice(0, 100), inline: true },
+              { name: 'Email', value: email.slice(0, 120), inline: true },
+              { name: 'Pesan', value: message.slice(0, 1000) },
+            ],
+          },
+        ],
+      }),
+    }).catch(() => null)
+    if (hook?.ok) return c.json({ ok: true, channel: 'discord' })
+  }
+
+  if (!emailed) return c.json({ error: 'Message could not be delivered' }, 502)
+  return c.json({ ok: true, channel: 'email' })
+})
+
 // ---------- counts ----------
 app.get('/api/counts', async (c) => {
   const [projects, certificates] = await Promise.all([

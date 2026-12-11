@@ -2,8 +2,10 @@ import { useState } from "react";
 import { User, Mail, MessageSquare, Send, Loader2 } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
 import Komentar from "../components/Commentar";
+import TurnstileWidget from "../components/TurnstileWidget";
+import { hasTurnstileKey } from "../site/turnstileKey";
+import { api } from "../api";
 import useSiteSettings from "../site/settingsStore";
-import axios from "axios";
 
 const fieldClass =
   "w-full border border-line bg-surface-deep py-3 pl-11 pr-4 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent";
@@ -11,9 +13,13 @@ const fieldClass =
 const ContactPage = () => {
   const settings = useSiteSettings();
   const contactEmail = settings.connect.contactEmail;
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", website: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [resetKey, setResetKey] = useState(0);
+  const [widgetState, setWidgetState] = useState("loading");
+  const needsToken = hasTurnstileKey();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -28,32 +34,37 @@ const ContactPage = () => {
       setFeedback({ type: "error", text: "Email tujuan belum diatur." });
       return;
     }
+    if (needsToken && !turnstileToken) {
+      setFeedback({ type: "error", text: "Selesaikan verifikasi lalu kirim lagi." });
+      return;
+    }
 
     setIsSubmitting(true);
 
     try {
-      const submitData = new FormData();
-      submitData.append("name", formData.name);
-      submitData.append("email", formData.email);
-      submitData.append("message", formData.message);
-      submitData.append("_subject", "Pesan Baru dari Website Portfolio");
-      submitData.append("_captcha", "false");
-      submitData.append("_template", "table");
-
-      await axios.post(`https://formsubmit.co/ajax/${contactEmail}`, submitData, {
-        headers: { "Content-Type": "multipart/form-data" },
+      await api.post("/api/contact", {
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+        website: formData.website,
+        turnstileToken,
       });
 
       setFeedback({ type: "success", text: "Pesan Anda telah terkirim." });
-      setFormData({ name: "", email: "", message: "" });
+      setFormData({ name: "", email: "", message: "", website: "" });
     } catch (error) {
-      console.error("Gagal mengirim pesan:", error);
       setFeedback({
         type: "error",
-        text: "Pesan tidak dapat dikirim. Periksa koneksi internetmu, lalu coba lagi.",
+        text:
+          error.message === "Message could not be delivered"
+            ? "Pesan gagal dikirim ke email tujuan. Coba lagi nanti."
+            : "Pesan tidak dapat dikirim. Periksa koneksi internetmu, lalu coba lagi.",
       });
     } finally {
       setIsSubmitting(false);
+      // Token Turnstile sekali pakai: minta widget menerbitkan yang baru.
+      setTurnstileToken("");
+      setResetKey((key) => key + 1);
     }
   };
 
@@ -145,6 +156,30 @@ const ContactPage = () => {
                 </div>
               </div>
 
+              <TurnstileWidget
+                onVerify={setTurnstileToken}
+                onStatus={setWidgetState}
+                resetKey={resetKey}
+              />
+              {needsToken && widgetState === "loading" && !turnstileToken && (
+                <p className="text-xs text-quiet" role="status">
+                  Menyiapkan verifikasi.
+                </p>
+              )}
+
+              <div aria-hidden="true" className="absolute -left-[9999px]">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={handleChange}
+                />
+              </div>
+
               {feedback && (
                 <p
                   role={feedback.type === "error" ? "alert" : "status"}
@@ -158,7 +193,7 @@ const ContactPage = () => {
 
               <button
                 type="submit"
-                disabled={isSubmitting || !contactEmail}
+                disabled={isSubmitting || !contactEmail || (needsToken && !turnstileToken)}
                 className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isSubmitting ? (

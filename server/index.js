@@ -426,6 +426,87 @@ app.delete('/api/comments/:id', auth, (c) => {
   return c.json({ ok: true })
 })
 
+// ---------- contact form ----------
+// Cermin route Worker: Turnstile dan rate limit ditegakkan sebelum relay.
+app.post('/api/contact', async (c) => {
+  const ip = getClientIp(c)
+  const rl = checkRateLimit(`contact:${ip}`, 3, 600)
+  if (!rl.allowed) {
+    c.header('Retry-After', String(rl.retryAfter))
+    return c.json({ error: 'Too many requests. Try again later.' }, 429)
+  }
+
+  const b = await c.req.json().catch(() => ({}))
+  if (typeof b.website === 'string' && b.website.trim().length > 0) {
+    return c.json({ error: 'Invalid submission' }, 400)
+  }
+
+  const ts = await verifyTurnstile(b.turnstileToken, ip)
+  if (!ts.ok) {
+    return c.json(
+      { error: ts.status === 503 ? 'Verification service unavailable' : 'Verification failed' },
+      ts.status,
+    )
+  }
+
+  const name = str(b.name)
+  const email = str(b.email)
+  const message = str(b.message)
+  if (!name || !email || !message) return c.json({ error: 'name, email & message required' }, 400)
+  if (name.length > 80) return c.json({ error: 'Name must be 80 characters or less' }, 400)
+  if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return c.json({ error: 'Invalid email' }, 400)
+  }
+  if (message.length > 2000) return c.json({ error: 'Message must be 2000 characters or less' }, 400)
+
+  const to = str(readSettings().connect?.contactEmail)
+
+  let emailed = false
+  if (to) {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://maceng.my.id',
+        Referer: 'https://maceng.my.id/',
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        message,
+        _subject: 'Pesan Baru dari Website Portfolio',
+        _template: 'table',
+      }),
+    }).catch(() => null)
+    const data = await res?.json().catch(() => null)
+    emailed = Boolean(res?.ok) && data?.success !== 'false' && data?.success !== false
+  }
+
+  if (!emailed && process.env.DISCORD_WEBHOOK_URL) {
+    const hook = await fetch(process.env.DISCORD_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        embeds: [
+          {
+            title: 'Pesan Baru dari Form Kontak',
+            color: 0xf65893,
+            fields: [
+              { name: 'Nama', value: name.slice(0, 100), inline: true },
+              { name: 'Email', value: email.slice(0, 120), inline: true },
+              { name: 'Pesan', value: message.slice(0, 1000) },
+            ],
+          },
+        ],
+      }),
+    }).catch(() => null)
+    if (hook?.ok) return c.json({ ok: true, channel: 'discord' })
+  }
+
+  if (!emailed) return c.json({ error: 'Message could not be delivered' }, 502)
+  return c.json({ ok: true, channel: 'email' })
+})
+
 // ---------- counts ----------
 app.get('/api/counts', (c) => c.json({
   projects: db.prepare('SELECT COUNT(*) n FROM projects WHERE is_published = 1').get().n,
@@ -559,6 +640,78 @@ app.get('/sitemap.xml', (c) => {
       'Cache-Control': 'public, max-age=3600',
     },
   })
+})
+
+// ---------- project meta (parity with Worker /project/:slug) ----------
+// Worker memakai HTMLRewriter; Node tidak punya itu, jadi head dist/index.html
+// di-rewrite dengan penggantian string untuk tag yang sama.
+const esc = (value) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+
+const setAttr = (html, pattern, value) => html.replace(pattern, `$1${esc(value)}$2`)
+
+const projectHtml = ({ title, description, canonical, image, ldJson }) => {
+  let html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8')
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+  html = setAttr(html, /(<meta name="description" content=")[^"]*(")/, description)
+  html = setAttr(html, /(<link rel="canonical" href=")[^"]*(")/, canonical)
+  html = setAttr(html, /(<meta property="og:title" content=")[^"]*(")/, title)
+  html = setAttr(html, /(<meta property="og:description" content=")[^"]*(")/, description)
+  html = setAttr(html, /(<meta property="og:url" content=")[^"]*(")/, canonical)
+  html = setAttr(html, /(<meta property="og:image" content=")[^"]*(")/, image)
+  html = setAttr(html, /(<meta name="twitter:url" content=")[^"]*(")/, canonical)
+  html = setAttr(html, /(<meta name="twitter:title" content=")[^"]*(")/, title)
+  html = setAttr(html, /(<meta name="twitter:description" content=")[^"]*(")/, description)
+  html = setAttr(html, /(<meta name="twitter:image" content=")[^"]*(")/, image)
+  html = html.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">${ldJson.replace(/<\//g, '<\\/')}</script>`,
+  )
+  return html
+}
+
+app.get('/project/:slug', (c) => {
+  const slug = c.req.param('slug')
+  const rows = db
+    .prepare('SELECT * FROM projects WHERE is_published = 1 ORDER BY order_index ASC, id DESC')
+    .all()
+  const project = rows.find((row) => toSlug(row.Title) === slug)
+  if (!project) {
+    return c.html(fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8'), 404)
+  }
+
+  const canonical = `https://maceng.my.id/project/${slug}`
+  const title = `${project.Title} | Maceng`
+  const description = (
+    project.Description || `Project ${project.Title} oleh Maceng, Front-End Web Developer.`
+  ).slice(0, 155)
+  const image = project.Img
+    ? project.Img.startsWith('http')
+      ? project.Img
+      : `https://maceng.my.id${project.Img.startsWith('/') ? '' : '/'}${project.Img}`
+    : 'https://maceng.my.id/Meta.jpg'
+  let techStack = []
+  try {
+    techStack = JSON.parse(project.TechStack || '[]')
+  } catch {
+    techStack = []
+  }
+  const ldJson = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.Title,
+    description: project.Description || '',
+    url: canonical,
+    image,
+    keywords: techStack,
+    author: { '@type': 'Person', name: 'Maceng', url: 'https://maceng.my.id' },
+  })
+
+  return c.html(projectHtml({ title, description, canonical, image, ldJson }))
 })
 
 // Produksi: sajikan hasil build Vite (dist/) dengan fallback SPA.
