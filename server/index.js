@@ -714,9 +714,32 @@ app.get('/project/:slug', (c) => {
   return c.html(projectHtml({ title, description, canonical, image, ldJson }))
 })
 
+// /cv punya meta sendiri; cermin route Worker.
+app.get('/cv', (c) => {
+  const site = readSettings().brand?.siteName || 'Maceng'
+  const canonical = 'https://maceng.my.id/cv'
+  const title = `CV | ${site}, Front-End Web Developer`
+  const description = `Curriculum Vitae ${site}, Front-End Web Developer dan mahasiswa Teknik Informatika.`
+  let html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8')
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+  html = setAttr(html, /(<meta name="description" content=")[^"]*(")/, description)
+  html = setAttr(html, /(<link rel="canonical" href=")[^"]*(")/, canonical)
+  html = setAttr(html, /(<meta property="og:title" content=")[^"]*(")/, title)
+  html = setAttr(html, /(<meta property="og:description" content=")[^"]*(")/, description)
+  html = setAttr(html, /(<meta property="og:url" content=")[^"]*(")/, canonical)
+  html = setAttr(html, /(<meta name="twitter:url" content=")[^"]*(")/, canonical)
+  html = setAttr(html, /(<meta name="twitter:title" content=")[^"]*(")/, title)
+  html = setAttr(html, /(<meta name="twitter:description" content=")[^"]*(")/, description)
+  return c.html(html)
+})
+
 // Produksi: sajikan hasil build Vite (dist/) dengan fallback SPA.
 app.use('/*', serveStatic({ root: './dist' }))
-app.get('*', serveStatic({ path: './dist/index.html' }))
+// Rute halaman SPA tidak punya ekstensi file; aset yang hilang tetap 404.
+app.get('*', (c, next) => {
+  if (/\.[a-z0-9]+$/i.test(c.req.path)) return next()
+  return serveStatic({ path: './dist/index.html' })(c, next)
+})
 
 const port = process.env.PORT || 3001
 serve({ fetch: app.fetch, port }, () => console.log(`api on :${port}`))

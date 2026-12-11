@@ -401,6 +401,13 @@ describe('Worker Integration Suite', () => {
       headers: { Accept: 'text/html' },
     })
     assert.equal(spaRes.status, 200)
+
+    // Tanpa Accept text/html (curl/crawler), /cv tetap SPA, bukan 404 JSON.
+    const cvNoAccept = await req('/cv')
+    assert.equal(cvNoAccept.status, 200)
+    const cvHtml = await cvNoAccept.text()
+    assert.match(cvHtml, /<title>CV \| Maceng, Front-End Web Developer<\/title>/)
+    assert.match(cvHtml, /href="https:\/\/maceng\.my\.id\/cv"/)
     assert.match(await spaRes.text(), /<div id="root"><\/div>/)
 
     const missingAssetRes = await req('/assets/definitely-missing-bundle.js')

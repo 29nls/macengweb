@@ -774,6 +774,52 @@ app.get('/sitemap.xml', async (c) => {
   })
 })
 
+// /cv punya meta sendiri; tanpa ini crawler melihat meta home.
+app.get('/cv', async (c) => {
+  const settings = await readSettings(c.env.DB)
+  const site = settings.brand?.siteName || 'Maceng'
+  const canonical = 'https://maceng.my.id/cv'
+  const title = `CV | ${site}, Front-End Web Developer`
+  const description = `Curriculum Vitae ${site}, Front-End Web Developer dan mahasiswa Teknik Informatika.`
+  const image = 'https://maceng.my.id/Meta.jpg'
+
+  const indexReq = new Request(new URL('/', c.req.url), c.req.raw)
+  const assetRes = await c.env.ASSETS.fetch(indexReq)
+
+  const rewritten = new HTMLRewriter()
+    .on('title', { element(el) { el.setInnerContent(title) } })
+    .on('meta[name="description"]', {
+      element(el) { el.setAttribute('content', description) },
+    })
+    .on('link[rel="canonical"]', {
+      element(el) { el.setAttribute('href', canonical) },
+    })
+    .on('meta[property="og:title"]', {
+      element(el) { el.setAttribute('content', title) },
+    })
+    .on('meta[property="og:description"]', {
+      element(el) { el.setAttribute('content', description) },
+    })
+    .on('meta[property="og:url"]', {
+      element(el) { el.setAttribute('content', canonical) },
+    })
+    .on('meta[property="og:image"]', {
+      element(el) { el.setAttribute('content', image) },
+    })
+    .on('meta[name="twitter:url"]', {
+      element(el) { el.setAttribute('content', canonical) },
+    })
+    .on('meta[name="twitter:title"]', {
+      element(el) { el.setAttribute('content', title) },
+    })
+    .on('meta[name="twitter:description"]', {
+      element(el) { el.setAttribute('content', description) },
+    })
+    .transform(assetRes)
+
+  return rewritten
+})
+
 app.get('/project/:slug', async (c) => {
   const slug = c.req.param('slug')
   const { results } = await c.env.DB.prepare(
@@ -890,9 +936,10 @@ app.notFound(async (c) => {
   if (c.req.path.startsWith('/api/')) return c.json({ error: 'Not found' }, 404)
   const asset = await c.env.ASSETS.fetch(c.req.raw)
   if (asset.status !== 404) return asset
-  // Fallback SPA hanya untuk halaman; aset yang hilang tetap 404.
-  const wantsHtml = (c.req.header('Accept') || '').includes('text/html')
-  if (c.req.path === '/' || wantsHtml) {
+  // Rute halaman SPA tidak punya ekstensi file. Cek Accept saja tidak cukup:
+  // crawler dan curl tidak mengirim text/html, dan dulu dapat 404 JSON.
+  const looksLikeAsset = /\.[a-z0-9]+$/i.test(c.req.path)
+  if (!looksLikeAsset && (c.req.method === 'GET' || c.req.method === 'HEAD')) {
     return c.env.ASSETS.fetch(new Request(new URL('/', c.req.url), c.req.raw))
   }
   return c.json({ error: 'Not found' }, 404)
