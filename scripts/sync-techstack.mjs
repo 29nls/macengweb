@@ -88,6 +88,15 @@ const readExisting = () => {
 // Ditulis sebagai modul ESM, bukan .json: server Node, Vite, dan Worker sama-sama
 // mengimpornya tanpa import attribute.
 const write = (data) => {
+  // Tulis hanya bila isinya berubah. generatedAt sendirian tidak cukup alasan
+  // untuk mengotori working tree setiap build.
+  const existing = readExisting()
+  if (existing && JSON.stringify(existing.items) === JSON.stringify(data.items)) {
+    console.log(
+      `techstack: ${data.items.length} entries from GitHub ${data.user}, tidak berubah`,
+    )
+    return
+  }
   const body = `// Dibuat otomatis oleh scripts/sync-techstack.mjs. Jangan diedit tangan.\n`
     + `export default ${JSON.stringify(data, null, 2)}\n`
   fs.writeFileSync(OUT, body)
