@@ -310,7 +310,7 @@ export default function Site() {
 
       <Panel
         title="Hero"
-        description="Home headline, tagline, typing roles, and tech stack chips."
+        description="Home headline, tagline, status lines, and tech stack chips."
         onSave={() => save("hero")}
         onReset={() => reset("hero")}
         saving={savingGroup === "hero"}
@@ -342,7 +342,7 @@ export default function Site() {
         />
         <ClearRow onClear={() => patch("hero", "tagline", "")} />
         <TextAreaField
-          label="Typing roles, one per line"
+          label="Status, one per line"
           value={joinList(hero.roles)}
           onChange={(e) => patch("hero", "roles", splitList(e.target.value))}
           rows={3}

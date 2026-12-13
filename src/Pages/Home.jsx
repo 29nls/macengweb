@@ -1,6 +1,5 @@
-import { useState, useEffect, useCallback, useMemo, memo } from "react"
+import { useMemo, memo } from "react"
 import { Helmet } from "react-helmet-async"
-import { Mail, ExternalLink } from "lucide-react"
 import { useReducedMotion } from "framer-motion"
 import { BlurText } from "../components/ui/ShinyText"
 import HeroCanvas from "../components/HeroCanvas"
@@ -30,27 +29,6 @@ const TechStack = memo(({ tech }) => (
 ));
 TechStack.displayName = "TechStack";
 
-const CTAButton = memo(({ href, text, icon: Icon, variant = "line" }) =>
-  variant === "accent" ? (
-    <a
-      href={href}
-      className="inline-flex h-11 w-[160px] items-center justify-center gap-2 rounded-full border border-accent bg-accent text-sm font-semibold text-white transition-colors duration-200 ease-craft hover:bg-accentbright hover:text-white"
-    >
-      {Icon && <Icon className="w-4 h-4" aria-hidden="true" />}
-      <span>{text}</span>
-    </a>
-  ) : (
-    <a
-      href={href}
-      className="inline-flex h-11 w-[160px] items-center justify-center gap-2 rounded-full border border-line bg-surface-deep text-sm font-semibold text-accent transition-colors duration-200 ease-craft hover:border-accent hover:text-accentbright"
-    >
-      {Icon && <Icon className="w-4 h-4" aria-hidden="true" />}
-      <span>{text}</span>
-    </a>
-  )
-);
-CTAButton.displayName = "CTAButton";
-
 const SocialLink = memo(({ icon: Icon, link, label }) => (
   <a
     href={link}
@@ -63,10 +41,6 @@ const SocialLink = memo(({ icon: Icon, link, label }) => (
   </a>
 ));
 SocialLink.displayName = "SocialLink";
-
-const TYPING_SPEED = 100;
-const ERASING_SPEED = 50;
-const PAUSE_DURATION = 2000;
 
 const Home = () => {
   const reduced = useReducedMotion();
@@ -83,49 +57,24 @@ const Home = () => {
     [connectLinks],
   );
 
-  const [text, setText] = useState("")
-  const [isTyping, setIsTyping] = useState(true)
-  const [wordIndex, setWordIndex] = useState(0)
-  const [charIndex, setCharIndex] = useState(0)
+  const githubUrl = useMemo(
+    () =>
+      socialLinks.find(
+        (link) => link.name === "GitHub" && /^https:\/\/(www\.)?github\.com\//i.test(link.url || ""),
+      )?.url,
+    [socialLinks],
+  );
 
-  const rolesKey = roles.join("|")
-
-  useEffect(() => {
-    setText("")
-    setCharIndex(0)
-    setWordIndex(0)
-    setIsTyping(true)
-  }, [rolesKey])
-
-  const handleTyping = useCallback(() => {
-    if (roles.length === 0) return
-    if (isTyping) {
-      if (charIndex < roles[wordIndex].length) {
-        setText(prev => prev + roles[wordIndex][charIndex]);
-        setCharIndex(prev => prev + 1);
-      } else {
-        setTimeout(() => setIsTyping(false), PAUSE_DURATION);
-      }
-    } else {
-      if (charIndex > 0) {
-        setText(prev => prev.slice(0, -1));
-        setCharIndex(prev => prev - 1);
-      } else {
-        setWordIndex(prev => (prev + 1) % roles.length);
-        setIsTyping(true);
-      }
-    }
-  }, [charIndex, isTyping, wordIndex, roles]);
-
-  useEffect(() => {
-    if (roles.length === 0) return undefined
-    if (reduced) {
-      setText(roles[0])
-      return undefined
-    }
-    const timeout = setTimeout(handleTyping, isTyping ? TYPING_SPEED : ERASING_SPEED);
-    return () => clearTimeout(timeout);
-  }, [handleTyping, isTyping, reduced, roles]);
+  const ramps = useMemo(
+    () => [
+      { key: "recruiter", label: "Rekruter", action: "Lihat CV", href: "/cv" },
+      { key: "client", label: "Klien", action: "Kirim brief", href: "#Contact" },
+      ...(githubUrl
+        ? [{ key: "collab", label: "Kolaborator", action: "GitHub", href: githubUrl, external: true }]
+        : []),
+    ],
+    [githubUrl],
+  );
 
   return (
     <>
@@ -164,13 +113,11 @@ const Home = () => {
             <MainTitle top={hero.titleTop} bottom={hero.titleBottom} />
 
             {roles.length > 0 && (
-              <div className="flex h-7 items-center border-l border-line pl-3">
-                <span className="text-base text-muted">{text}</span>
-              </div>
+              <p className="border-l border-line pl-3 text-sm text-muted">{roles.join(" / ")}</p>
             )}
 
             {hero.tagline && (
-              <p className="max-w-xl text-base text-muted leading-relaxed">{hero.tagline}</p>
+              <p className="max-w-xl text-lg leading-snug text-ink sm:text-xl">{hero.tagline}</p>
             )}
 
             {techStack.length > 0 && (
@@ -181,10 +128,31 @@ const Home = () => {
               </div>
             )}
 
-            <div className="flex flex-wrap gap-3">
-              <CTAButton href="#Portofolio" text="Projects" icon={ExternalLink} variant="accent" />
-              <CTAButton href="#Contact" text="Contact" icon={Mail} />
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="#Portofolio"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-accent bg-accent px-6 text-sm font-semibold text-white transition-colors duration-200 ease-craft hover:bg-accentbright hover:text-white"
+              >
+                Lihat Proyek
+              </a>
             </div>
+
+            {ramps.length > 0 && (
+              <nav aria-label="Jalur cepat" className="flex flex-wrap items-center gap-x-6 border-t border-line pt-2">
+                {ramps.map((item) => (
+                  <a
+                    key={item.key}
+                    href={item.href}
+                    {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group inline-flex min-h-11 items-center gap-2 text-xs uppercase leading-none tracking-tight2 transition-colors duration-200 ease-craft"
+                  >
+                    <span className="text-quiet">{item.label}</span>
+                    <span className="text-quiet/60" aria-hidden="true">/</span>
+                    <span className="text-accent group-hover:text-accentbright">{item.action}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
 
             {socialLinks.length > 0 && (
               <div className="hidden gap-3 sm:flex">

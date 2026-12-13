@@ -428,7 +428,7 @@ describe('Worker Integration Suite', () => {
     const initial = await initialRes.json()
     assert.equal(
       initial.hero.tagline,
-      'Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.',
+      'Membangun antarmuka web yang jelas dan aksesibel dengan React dan Cloudflare.',
     )
     assert.equal(initial.brand.siteName, 'Maceng')
 
@@ -464,13 +464,13 @@ describe('Worker Integration Suite', () => {
     const delBody = await delRes.json()
     assert.equal(
       delBody.hero.tagline,
-      'Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.',
+      'Membangun antarmuka web yang jelas dan aksesibel dengan React dan Cloudflare.',
     )
 
     const afterDelete = await (await req('/api/settings')).json()
     assert.equal(
       afterDelete.hero.tagline,
-      'Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.',
+      'Membangun antarmuka web yang jelas dan aksesibel dengan React dan Cloudflare.',
     )
 
     const unknownGroup = await req('/api/admin/settings/nope', {

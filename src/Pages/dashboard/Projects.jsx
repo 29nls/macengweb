@@ -189,7 +189,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
       ...f,
       Problem: f.Problem || "Jelaskan tantangan teknis atau kebutuhan pengguna yang memicu proyek ini.",
       Role: f.Role || "Peran spesifik Anda: arsitektur UI, integrasi API, optimasi performa, atau deployment.",
-      Impact: f.Impact || "Dampak terukur setelah rilis (kecepatan muat, adopsi pengguna, atau efisiensi alur kerja).",
+      Impact: f.Impact || "Apa yang berubah bagi pengguna setelah proyek ini rilis.",
       Features: f.Features || "Responsive UI, Role-based access, Automated testing",
     }));
   };
@@ -239,7 +239,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
           <TextAreaField label="Challenge / Problem" value={form.Problem} onChange={set("Problem")} placeholder="What problem did this project solve" />
         </div>
         <TextAreaField label="My Role" value={form.Role} onChange={set("Role")} placeholder="Your responsibilities and technical ownership" />
-        <TextAreaField label="Result / Impact" value={form.Impact} onChange={set("Impact")} placeholder="Measurable outcomes or user value delivered" />
+        <TextAreaField label="Result / Impact" value={form.Impact} onChange={set("Impact")} placeholder="Apa yang berubah bagi pengguna setelah rilis" hint="Tulis hasil kualitatif. Jangan tampilkan angka atau data privat." />
 
         <div className="space-y-2">
           <label className={labelClass}>Publish Status</label>

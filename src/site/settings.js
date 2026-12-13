@@ -10,7 +10,7 @@ export const DEFAULT_SETTINGS = {
     titleTop: 'Frontend',
     titleBottom: 'Developer',
     tagline:
-      'Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.',
+      'Membangun antarmuka web yang jelas dan aksesibel dengan React dan Cloudflare.',
     roles: ['Network & Telecom Student', 'Tech Enthusiast'],
     techStack: ['React', 'Javascript', 'Node.js', 'Tailwind'],
   },
@@ -81,7 +81,7 @@ export const DEFAULT_SETTINGS = {
         name: 'GitHub',
         label: 'GitHub',
         handle: '@Maceng',
-        url: 'https://discord.com/users/879164703878807612',
+        url: 'https://github.com/29nls',
       },
     ],
   },

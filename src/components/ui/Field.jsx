@@ -32,8 +32,9 @@ export function InputField({ label, value, onChange, placeholder, type = "text",
   )
 }
 
-export function TextAreaField({ label, value, onChange, placeholder, rows = 2 }) {
+export function TextAreaField({ label, value, onChange, placeholder, rows = 2, hint }) {
   const id = useId();
+  const hintId = `${id}-hint`;
   return (
     <div className="space-y-2">
       <label className={labelClass} htmlFor={id}>{label}</label>
@@ -43,8 +44,10 @@ export function TextAreaField({ label, value, onChange, placeholder, rows = 2 })
         onChange={onChange}
         placeholder={placeholder}
         rows={rows}
+        aria-describedby={hint ? hintId : undefined}
         className={`${fieldClass} resize-none`}
       />
+      {hint && <p id={hintId} className="text-xs leading-relaxed text-quiet">{hint}</p>}
     </div>
   )
 }
