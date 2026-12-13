@@ -590,4 +590,28 @@ describe('Worker Integration Suite', () => {
       headers: { Authorization: `Bearer ${token}` },
     })
   })
+
+  it('10. rejects malformed JSON bodies with 400 instead of 500', async () => {
+    const token = await loginAsAdmin('10.0.10.1')
+    const authHeaders = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    }
+
+    for (const [method, pathname] of [
+      ['POST', '/api/projects'],
+      ['PUT', '/api/projects/1'],
+      ['PATCH', '/api/projects/1/publish'],
+      ['POST', '/api/certificates'],
+      ['PATCH', '/api/comments/some-id/pin'],
+    ]) {
+      const res = await req(pathname, { method, headers: authHeaders, body: '{bad json' })
+      assert.equal(res.status, 400, `${method} ${pathname} should return 400`)
+      assert.equal((await res.json()).error, 'Invalid JSON')
+    }
+
+    const unknownApi = await req('/api/unknown-xyz')
+    assert.equal(unknownApi.status, 404)
+    assert.equal((await unknownApi.json()).error, 'Not found')
+  })
 })

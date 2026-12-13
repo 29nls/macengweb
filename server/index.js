@@ -284,7 +284,11 @@ app.get('/api/admin/projects/:id', auth, (c) => {
 })
 
 app.post('/api/projects', auth, async (c) => {
-  const p = projectBody(await c.req.json())
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const p = projectBody(body)
   const info = db.prepare(`INSERT INTO projects (Title, Description, Img, Link, Github, TechStack, Features, Problem, Role, Impact, is_published, order_index)
     VALUES (@Title, @Description, @Img, @Link, @Github, @TechStack, @Features, @Problem, @Role, @Impact, @is_published, @order_index)`).run(p)
   return c.json(pubProject(db.prepare('SELECT * FROM projects WHERE id = ?').get(info.lastInsertRowid)), 201)
@@ -295,7 +299,11 @@ app.put('/api/projects/:id', auth, async (c) => {
   if (!Number.isInteger(id)) return c.json({ error: 'Not found' }, 404)
   const existing = db.prepare('SELECT id FROM projects WHERE id = ?').get(id)
   if (!existing) return c.json({ error: 'Not found' }, 404)
-  const p = projectBody(await c.req.json())
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const p = projectBody(body)
   db.prepare(`UPDATE projects SET Title=@Title, Description=@Description, Img=@Img, Link=@Link, Github=@Github,
     TechStack=@TechStack, Features=@Features, Problem=@Problem, Role=@Role, Impact=@Impact,
     is_published=@is_published, order_index=@order_index WHERE id=@id`).run({ ...p, id })
@@ -305,7 +313,11 @@ app.put('/api/projects/:id', auth, async (c) => {
 app.patch('/api/projects/:id/publish', auth, async (c) => {
   const id = Number(c.req.param('id'))
   if (!Number.isInteger(id)) return c.json({ error: 'Not found' }, 404)
-  const { is_published } = await c.req.json()
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const { is_published } = body
   db.prepare('UPDATE projects SET is_published = ? WHERE id = ?').run(is_published ? 1 : 0, id)
   return c.json({ ok: true })
 })
@@ -320,12 +332,18 @@ app.delete('/api/projects/:id', auth, (c) => {
 // ---------- certificates ----------
 app.get('/api/certificates', (c) => c.json(db.prepare('SELECT * FROM certificates ORDER BY created_at DESC, id DESC').all()))
 app.post('/api/certificates', auth, async (c) => {
-  const { Img } = await c.req.json()
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const { Img } = body
   const info = db.prepare('INSERT INTO certificates (Img) VALUES (?)').run(Img || '')
   return c.json(db.prepare('SELECT * FROM certificates WHERE id = ?').get(info.lastInsertRowid), 201)
 })
 app.delete('/api/certificates/:id', auth, (c) => {
-  db.prepare('DELETE FROM certificates WHERE id = ?').run(c.req.param('id'))
+  const id = Number(c.req.param('id'))
+  if (!Number.isInteger(id)) return c.json({ error: 'Not found' }, 404)
+  db.prepare('DELETE FROM certificates WHERE id = ?').run(id)
   return c.json({ ok: true })
 })
 
@@ -416,7 +434,11 @@ app.patch('/api/comments/:id/moderate', auth, async (c) => {
 })
 
 app.patch('/api/comments/:id/pin', auth, async (c) => {
-  const { is_pinned } = await c.req.json()
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const { is_pinned } = body
   db.prepare('UPDATE comments SET is_pinned = ? WHERE id = ?').run(is_pinned ? 1 : 0, c.req.param('id'))
   return c.json({ ok: true })
 })
@@ -561,8 +583,8 @@ app.delete('/api/admin/settings/:group', auth, (c) => {
 
 // ---------- upload ----------
 app.post('/api/upload', auth, async (c) => {
-  const form = await c.req.parseBody()
-  const f = form.file
+  const form = await c.req.parseBody().catch(() => null)
+  const f = form?.file
   if (!f || !f.type?.startsWith('image/')) return c.json({ error: 'image required' }, 400)
   if (f.size > MAX_UPLOAD_BYTES) return c.json({ error: 'max 5MB' }, 400)
   const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg'
@@ -732,6 +754,9 @@ app.get('/cv', (c) => {
   html = setAttr(html, /(<meta name="twitter:description" content=")[^"]*(")/, description)
   return c.html(html)
 })
+
+// Rute /api/* yang tidak dikenal tetap JSON 404 seperti Worker, bukan SPA.
+app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
 
 // Produksi: sajikan hasil build Vite (dist/) dengan fallback SPA.
 app.use('/*', serveStatic({ root: './dist' }))

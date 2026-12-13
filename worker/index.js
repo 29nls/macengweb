@@ -333,7 +333,11 @@ app.get('/api/admin/projects/:id', auth, async (c) => {
 })
 
 app.post('/api/projects', auth, async (c) => {
-  const project = projectBody(await c.req.json())
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const project = projectBody(body)
   const info = await c.env.DB.prepare(
     `INSERT INTO projects (Title, Description, Img, Link, Github, TechStack, Features, Problem, Role, Impact, is_published, order_index)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -364,7 +368,11 @@ app.put('/api/projects/:id', auth, async (c) => {
   if (!Number.isInteger(id)) return c.json({ error: 'Not found' }, 404)
   const existing = await c.env.DB.prepare('SELECT id FROM projects WHERE id = ?').bind(id).first()
   if (!existing) return c.json({ error: 'Not found' }, 404)
-  const project = projectBody(await c.req.json())
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const project = projectBody(body)
   await c.env.DB.prepare(
     `UPDATE projects SET Title = ?, Description = ?, Img = ?, Link = ?, Github = ?,
        TechStack = ?, Features = ?, Problem = ?, Role = ?, Impact = ?,
@@ -393,7 +401,11 @@ app.put('/api/projects/:id', auth, async (c) => {
 app.patch('/api/projects/:id/publish', auth, async (c) => {
   const id = Number(c.req.param('id'))
   if (!Number.isInteger(id)) return c.json({ error: 'Not found' }, 404)
-  const { is_published } = await c.req.json()
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const { is_published } = body
   await c.env.DB.prepare('UPDATE projects SET is_published = ? WHERE id = ?')
     .bind(is_published ? 1 : 0, id)
     .run()
@@ -416,7 +428,11 @@ app.get('/api/certificates', async (c) => {
 })
 
 app.post('/api/certificates', auth, async (c) => {
-  const { Img } = await c.req.json()
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const { Img } = body
   const info = await c.env.DB.prepare('INSERT INTO certificates (Img) VALUES (?)')
     .bind(Img || '')
     .run()
@@ -544,7 +560,11 @@ app.patch('/api/comments/:id/moderate', auth, async (c) => {
 })
 
 app.patch('/api/comments/:id/pin', auth, async (c) => {
-  const { is_pinned } = await c.req.json()
+  const body = await c.req.json().catch(() => null)
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return c.json({ error: 'Invalid JSON' }, 400)
+  }
+  const { is_pinned } = body
   await c.env.DB.prepare('UPDATE comments SET is_pinned = ? WHERE id = ?')
     .bind(is_pinned ? 1 : 0, c.req.param('id'))
     .run()
@@ -685,7 +705,8 @@ app.delete('/api/admin/settings/:group', auth, async (c) => {
 
 // ---------- upload (R2) ----------
 app.post('/api/upload', auth, async (c) => {
-  const form = await c.req.formData()
+  const form = await c.req.formData().catch(() => null)
+  if (!form) return c.json({ error: 'image required' }, 400)
   const file = form.get('file')
   if (!(file instanceof File) || !file.type.startsWith('image/')) {
     return c.json({ error: 'image required' }, 400)

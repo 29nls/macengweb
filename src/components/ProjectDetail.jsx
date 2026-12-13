@@ -39,7 +39,6 @@ const enhanceProject = (project) => ({
   ...project,
   Features: project.Features || [],
   TechStack: project.TechStack || [],
-  Github: project.Github || "https://discord.com/users/879164703878807612",
 });
 
 const SectionLabel = ({ children }) => (
@@ -308,7 +307,14 @@ const ProjectDetails = () => {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => navigate(-1)}
+              onClick={() => {
+                if (window.history.state?.idx > 0) {
+                  navigate(-1);
+                } else {
+                  navigate("/");
+                  scrollToPortfolioSection();
+                }
+              }}
               className={actionSecondary}
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -349,16 +355,18 @@ const ProjectDetails = () => {
                   </a>
                 )}
 
-                <a
-                  href={project.Github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={actionSecondary}
-                  onClick={(e) => !handleGithubClick(project.Github) && e.preventDefault()}
-                >
-                  <Github className="w-4 h-4" aria-hidden="true" />
-                  <span>Github</span>
-                </a>
+                {project.Github && (
+                  <a
+                    href={project.Github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={actionSecondary}
+                    onClick={(e) => !handleGithubClick(project.Github) && e.preventDefault()}
+                  >
+                    <Github className="w-4 h-4" aria-hidden="true" />
+                    <span>Github</span>
+                  </a>
+                )}
               </div>
 
               <div className="space-y-3">
