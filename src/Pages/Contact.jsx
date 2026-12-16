@@ -74,7 +74,7 @@ const ContactPage = () => {
         <div className="space-y-4">
           <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
-            Contact
+            Kontak
           </p>
           <h2 className="font-display text-3xl font-black uppercase leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
             Hubungi Saya

@@ -26,14 +26,14 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => {
     {isPinned && (
       <div className="mb-3 flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-accent">
         <Pin className="w-3.5 h-3.5" aria-hidden="true" />
-        <span>Pinned</span>
+        <span>Disematkan</span>
       </div>
     )}
     <div className="flex items-start gap-3">
       {comment.profile_image && !avatarBroken ? (
         <img
           src={comment.profile_image}
-          alt={`${comment.user_name} profile`}
+          alt={`Foto profil ${comment.user_name}`}
           width={40}
           height={40}
           className="h-10 w-10 shrink-0 rounded-full border border-line object-cover"
@@ -59,7 +59,7 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => {
           <div className="mt-3 border-l border-accent bg-surface-deep py-2 pl-3 pr-3">
             <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-tight2 text-accent">
               <CornerDownRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reply from Maceng</span>
+              <span>Balasan dari Maceng</span>
             </p>
             <p className="mt-1 text-xs leading-relaxed text-muted break-words">
               {comment.admin_reply}
@@ -109,7 +109,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-2">
         <label htmlFor="comment-name" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
-          Name
+          Nama
         </label>
         <input
           id="comment-name"
@@ -117,7 +117,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
           value={userName}
           onChange={(e) => setUserName(e.target.value)}
           maxLength={30}
-          placeholder="Your name"
+          placeholder="Nama Anda"
           className={fieldClass}
           required
         />
@@ -125,14 +125,14 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
 
       <div className="space-y-2">
         <label htmlFor="comment-message" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
-          Message
+          Pesan
         </label>
         <textarea
           id="comment-message"
           value={newComment}
           maxLength={500}
           onChange={(e) => setNewComment(e.target.value)}
-          placeholder="Write your message"
+          placeholder="Tulis pesan Anda"
           rows={4}
           className={`${fieldClass} resize-none`}
           required
@@ -170,12 +170,12 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-            <span>Posting</span>
+            <span>Mengirim</span>
           </>
         ) : (
           <>
             <Send className="w-4 h-4" aria-hidden="true" />
-            <span>Post Comment</span>
+            <span>Kirim Komentar</span>
           </>
         )}
       </button>
@@ -227,7 +227,7 @@ const Komentar = () => {
       const now = Date.now();
       if (now - lastSubmitRef.current < 60_000) {
         setSuccessMsg('');
-        setError('Please wait a minute before posting another comment.');
+        setError('Tunggu satu menit sebelum mengirim komentar lagi.');
         return false;
       }
 
@@ -247,7 +247,7 @@ const Komentar = () => {
         setSuccessMsg('Komentar dikirim dan menunggu persetujuan admin.');
         return true;
       } catch (err) {
-        setError(err.message || 'Failed to post comment. Please try again.');
+        setError(err.message || 'Komentar gagal dikirim. Coba lagi.');
         console.error('Error adding comment: ', err);
         return false;
       } finally {
@@ -261,7 +261,7 @@ const Komentar = () => {
     if (!timestamp) return '';
     const date = new Date(timestamp);
     if (Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat('en-GB', {
+    return new Intl.DateTimeFormat('id-ID', {
       year: 'numeric',
       month: 'short',
       day: '2-digit',
@@ -275,7 +275,7 @@ const Komentar = () => {
       <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-line pb-3">
         <h3 className="flex items-center gap-2 text-sm uppercase tracking-tight2 text-quiet">
           <MessageCircle className="w-4 h-4" aria-hidden="true" />
-          Comments
+          Komentar
         </h3>
         <span className="text-xs text-quiet tabular-nums">{totalComments}</span>
       </div>

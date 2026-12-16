@@ -11,7 +11,7 @@ const TechStackIcon = ({ TechStackIcon: IconSrc, Language, count }) => {
       <div className="group flex flex-col items-center justify-center gap-2 border border-line bg-surface px-4 py-6 transition-colors duration-200 ease-craft hover:border-ink/40">
         {label}
         {typeof count === "number" && (
-          <span className="text-[11px] tabular-nums text-quiet">{count} repos</span>
+          <span className="text-[11px] tabular-nums text-quiet">{count} repo</span>
         )}
       </div>
     );
@@ -30,7 +30,7 @@ const TechStackIcon = ({ TechStackIcon: IconSrc, Language, count }) => {
       />
       {label}
       {typeof count === "number" && (
-        <span className="text-[11px] tabular-nums text-quiet">{count} repos</span>
+        <span className="text-[11px] tabular-nums text-quiet">{count} repo</span>
       )}
     </div>
   );

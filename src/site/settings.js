@@ -6,12 +6,12 @@ export const SITE_GROUPS = ['hero', 'about', 'cv', 'connect', 'showcase', 'brand
 
 export const DEFAULT_SETTINGS = {
   hero: {
-    eyebrow: 'Portfolio / 2026',
+    eyebrow: 'Portofolio / 2026',
     titleTop: 'Frontend',
     titleBottom: 'Developer',
     tagline:
       'Membangun antarmuka web yang jelas dan aksesibel dengan React dan Cloudflare.',
-    roles: ['Network & Telecom Student', 'Tech Enthusiast'],
+    roles: ['Mahasiswa Jaringan & Telekomunikasi', 'Penggemar Teknologi'],
     techStack: ['React', 'Javascript', 'Node.js', 'Tailwind'],
   },
   about: {
@@ -86,8 +86,8 @@ export const DEFAULT_SETTINGS = {
     ],
   },
   showcase: {
-    heading: 'Portfolio Showcase',
-    subheading: 'Projects, certificates, and the stack I use to build them.',
+    heading: 'Portofolio',
+    subheading: 'Proyek, sertifikat, dan teknologi yang saya pakai.',
   },
   brand: {
     siteName: 'Maceng',

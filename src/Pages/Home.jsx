@@ -1,6 +1,5 @@
 import { useMemo, memo } from "react"
 import { Helmet } from "react-helmet-async"
-import { useReducedMotion } from "framer-motion"
 import { BlurText } from "../components/ui/ShinyText"
 import HeroCanvas from "../components/HeroCanvas"
 import useSiteSettings from "../site/settingsStore"
@@ -43,7 +42,6 @@ const SocialLink = memo(({ icon: Icon, link, label }) => (
 SocialLink.displayName = "SocialLink";
 
 const Home = () => {
-  const reduced = useReducedMotion();
   const settings = useSiteSettings();
   const hero = settings.hero;
   const connectLinks = settings.connect.links;
@@ -168,22 +166,17 @@ const Home = () => {
             )}
           </div>
 
-          <div className="relative w-full overflow-hidden rounded-panel border border-line">
-            <video
-              poster="Animation1-poster.jpg"
-              width={800}
-              height={800}
-              autoPlay={!reduced}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="Developer Animation"
+          <div className="relative w-full overflow-hidden rounded-panel border border-line bg-surface-deep">
+            <img
+              src="/portfolio-cv-preview.webp"
+              alt="Pratinjau halaman CV Maceng"
+              width={900}
+              height={900}
+              loading="eager"
+              {...{ fetchpriority: "high" }}
+              decoding="async"
               className="h-auto w-full object-cover"
-            >
-              <source src="Animation1.webm" type="video/webm" />
-              <source src="Animation1.mp4" type="video/mp4" />
-            </video>
+            />
           </div>
         </div>
       </section>

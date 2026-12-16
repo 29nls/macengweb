@@ -75,7 +75,7 @@ export default function CvPage() {
               className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Back</span>
+              <span>Kembali</span>
             </Link>
 
             <div className="flex items-center gap-2.5">
@@ -87,7 +87,7 @@ export default function CvPage() {
                   className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Certificate Archive</span>
+                  <span>Arsip Sertifikat</span>
                 </a>
               )}
               <button
@@ -96,7 +96,7 @@ export default function CvPage() {
                 className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Print / Save PDF</span>
+                <span>Cetak / Simpan PDF</span>
               </button>
             </div>
           </div>
@@ -119,14 +119,14 @@ export default function CvPage() {
 
             {cv.summary && (
               <section className="space-y-3">
-                <SectionLabel>Profile</SectionLabel>
+                <SectionLabel>Profil</SectionLabel>
                 <p className="text-sm leading-relaxed text-muted">{cv.summary}</p>
               </section>
             )}
 
             {skills.length > 0 && (
               <section className="space-y-4">
-                <SectionLabel>Technical Skills</SectionLabel>
+                <SectionLabel>Keahlian Teknis</SectionLabel>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   {skills.map((group) => (
                     <div key={group.group} className="cv-card space-y-2 border border-line p-4">
@@ -149,7 +149,7 @@ export default function CvPage() {
                 <div className="space-y-3">
                   <SectionLabel>
                     <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-                    Experience
+                    Pengalaman
                   </SectionLabel>
                   <div className="cv-card space-y-2 border border-line p-4">
                     <div className="flex items-baseline justify-between gap-2">
@@ -174,7 +174,7 @@ export default function CvPage() {
                 <div className="space-y-3">
                   <SectionLabel>
                     <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                    Education
+                    Pendidikan
                   </SectionLabel>
                   <div className="cv-card space-y-3 border border-line p-4">
                     <div>
@@ -192,8 +192,8 @@ export default function CvPage() {
                       <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-quiet" aria-hidden="true" />
                       <span>
                         {certCount > 0
-                          ? `${certCount} course certificates listed in the portfolio archive.`
-                          : "No certificates listed yet."}
+                          ? `${certCount} sertifikat kursus terdaftar di arsip portofolio.`
+                          : "Belum ada sertifikat yang terdaftar."}
                       </span>
                     </div>
                   </div>
@@ -204,10 +204,10 @@ export default function CvPage() {
             <section className="space-y-4">
               <SectionLabel>
                 <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Featured Projects
+                Proyek Pilihan
               </SectionLabel>
               {featuredProjects.length === 0 ? (
-                <p className="text-xs text-quiet">Published projects appear here automatically.</p>
+                <p className="text-xs text-quiet">Proyek yang sudah terbit akan tampil di sini.</p>
               ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {featuredProjects.map((project) => {
@@ -221,17 +221,17 @@ export default function CvPage() {
                               to={`/project/${slug}`}
                               className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center text-xs text-accent hover:text-accentbright print:hidden"
                             >
-                              Details
+                              Detail
                             </Link>
                           )}
                         </div>
                         {project.Description && (
-                          <p className="line-clamp-3 text-xs leading-relaxed text-muted">
+                          <p className="text-xs leading-relaxed text-muted">
                             {project.Description}
                           </p>
                         )}
                         {project.Impact && (
-                          <p className="text-xs leading-relaxed text-muted">Impact: {project.Impact}</p>
+                          <p className="text-xs leading-relaxed text-muted">Dampak: {project.Impact}</p>
                         )}
                         {project.TechStack?.length > 0 && (
                           <p className="cv-chip text-[11px] text-quiet">

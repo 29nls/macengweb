@@ -3,10 +3,10 @@ import { Menu, X } from "lucide-react";
 import useSiteSettings from "../site/settingsStore";
 
 const NAV_ITEMS = [
-    { href: "#Home", label: "Home" },
-    { href: "#About", label: "About" },
+    { href: "#Home", label: "Beranda" },
+    { href: "#About", label: "Tentang" },
     { href: "#Portofolio", label: "Portofolio" },
-    { href: "#Contact", label: "Contact" },
+    { href: "#Contact", label: "Kontak" },
 ];
 
 const Navbar = () => {

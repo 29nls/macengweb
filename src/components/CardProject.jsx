@@ -4,9 +4,10 @@ import { ExternalLink, ArrowRight } from "lucide-react";
 import { toSlug } from "../utils/slug";
 import { responsiveImageProps } from "../utils/imageUpload";
 
-const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
+const CardProject = ({ Img, Title, Description, Link: ProjectLink, id, featured = false }) => {
   const slug = toSlug(Title);
   const [imgOk, setImgOk] = useState(true);
+  const hasImg = Boolean(Img && imgOk);
 
   const handleLiveDemo = (e) => {
     if (!ProjectLink) {
@@ -20,58 +21,74 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
     }
   };
 
+  const actions = (
+    <div className="flex items-center justify-between gap-3 border-t border-line-soft pt-4">
+      {ProjectLink ? (
+        <a
+          href={ProjectLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={handleLiveDemo}
+          className="inline-flex h-11 items-center gap-2 text-sm text-accent transition-colors duration-200 ease-craft hover:text-accentbright"
+        >
+          <span>Buka Demo</span>
+          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
+      ) : (
+        <span className="text-sm text-quiet">Demo belum tersedia</span>
+      )}
+
+      {id && slug ? (
+        <Link
+          to={`/project/${slug}`}
+          onClick={handleDetails}
+          className="inline-flex h-11 items-center gap-2 text-sm text-muted transition-colors duration-200 ease-craft hover:text-ink"
+        >
+          <span>Detail</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
+      ) : (
+        <span className="text-sm text-quiet">Detail belum tersedia</span>
+      )}
+    </div>
+  );
+
   return (
-    <article className="group w-full border border-line bg-surface transition-colors duration-200 ease-craft hover:border-ink/40">
-      {Img && imgOk && (
-        <div className="overflow-hidden border-b border-line">
+    <article
+      className={`group w-full border border-line bg-surface transition-colors duration-200 ease-craft hover:border-ink/40 ${
+        featured && hasImg ? "grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : ""
+      }`}
+    >
+      {hasImg && (
+        <div className={`overflow-hidden border-b border-line ${featured ? "lg:border-b-0 lg:border-r" : ""}`}>
           <img
             {...responsiveImageProps(Img)}
             alt={Title}
             loading="lazy"
             decoding="async"
             width={1280}
-            height={640}
+            height={featured ? 800 : 640}
             onError={() => setImgOk(false)}
-            className="w-full aspect-[16/8] object-cover"
+            className={`w-full object-cover ${featured ? "aspect-[16/10]" : "aspect-[16/8]"}`}
           />
         </div>
       )}
 
-      <div className="p-5 space-y-4">
-        <h3 className="text-lg font-medium tracking-tight2 text-ink">{Title}</h3>
-
-        <p className="text-sm text-muted leading-relaxed line-clamp-2">{Description}</p>
-
-        <div className="flex items-center justify-between gap-3 border-t border-line-soft pt-4">
-          {ProjectLink ? (
-            <a
-              href={ProjectLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleLiveDemo}
-              className="inline-flex h-11 items-center gap-2 text-sm text-accent transition-colors duration-200 ease-craft hover:text-accentbright"
-            >
-              <span>Live Demo</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-          ) : (
-            <span className="text-sm text-quiet">Demo Not Available</span>
-          )}
-
-          {id && slug ? (
-            <Link
-              to={`/project/${slug}`}
-              onClick={handleDetails}
-              className="inline-flex h-11 items-center gap-2 text-sm text-muted transition-colors duration-200 ease-craft hover:text-ink"
-            >
-              <span>Details</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
-          ) : (
-            <span className="text-sm text-quiet">Details Not Available</span>
-          )}
+      {featured ? (
+        <div className="flex flex-col justify-between gap-6 p-6 sm:p-8">
+          <div className="space-y-3">
+            <h3 className="text-xl font-medium tracking-tight2 text-ink sm:text-2xl">{Title}</h3>
+            <p className="text-sm leading-relaxed text-muted sm:text-base">{Description}</p>
+          </div>
+          {actions}
         </div>
-      </div>
+      ) : (
+        <div className="p-5 space-y-4">
+          <h3 className="text-lg font-medium tracking-tight2 text-ink">{Title}</h3>
+          <p className="text-sm text-muted leading-relaxed line-clamp-2">{Description}</p>
+          {actions}
+        </div>
+      )}
     </article>
   );
 };

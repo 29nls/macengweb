@@ -15,7 +15,7 @@ const Footer = () => {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-6">
         <p className="text-xs text-quiet">
           &copy; {currentYear}
-          {siteName ? ` ${siteName}` : ""}. All rights reserved.
+          {siteName ? ` ${siteName}` : ""}. Semua hak dilindungi.
         </p>
         <a
           href="https://maceng.my.id"

@@ -83,8 +83,8 @@ const handleGithubClick = (githubLink) => {
   if (githubLink === "Private") {
     Swal.fire({
       icon: "info",
-      title: "Source Code Private",
-      text: "Maaf, source code untuk proyek ini bersifat privat.",
+      title: "Kode Sumber Privat",
+      text: "Maaf, kode sumber proyek ini bersifat privat.",
       confirmButtonText: "Mengerti",
       confirmButtonColor: "#0a66c2",
       background: "#ffffff",
@@ -138,17 +138,17 @@ const ProjectNotFound = ({ slug }) => {
   return (
     <>
       <Helmet>
-        <title>Project Tidak Ditemukan | Maceng</title>
+        <title>Proyek Tidak Ditemukan | Maceng</title>
         <meta name="robots" content="noindex, follow" />
       </Helmet>
       <StatusScreen
         code="404"
-        title="Project tidak ditemukan"
+        title="Proyek tidak ditemukan"
         description={
           <>
             Tautan dengan alamat{" "}
             <span className="text-ink break-all">{slug}</span> tidak cocok dengan
-            project mana pun. Mungkin tautannya salah ketik, atau projectnya sudah
+            proyek mana pun. Mungkin tautannya salah ketik, atau proyeknya sudah
             tidak ada lagi.
           </>
         }
@@ -156,11 +156,11 @@ const ProjectNotFound = ({ slug }) => {
           <>
             <Link to="/" className={actionPrimary}>
               <Home className="w-4 h-4" aria-hidden="true" />
-              <span>Kembali ke Home</span>
+              <span>Kembali ke Beranda</span>
             </Link>
             <button type="button" onClick={goToProjects} className={actionSecondary}>
               <Layers className="w-4 h-4" aria-hidden="true" />
-              <span>Lihat Semua Project</span>
+              <span>Lihat Semua Proyek</span>
             </button>
           </>
         }
@@ -172,13 +172,13 @@ const ProjectNotFound = ({ slug }) => {
 const ProjectLoadError = ({ onRetry }) => (
   <>
     <Helmet>
-      <title>Gagal Memuat Project | Maceng</title>
+      <title>Gagal Memuat Proyek | Maceng</title>
       <meta name="robots" content="noindex, follow" />
     </Helmet>
     <StatusScreen
       code="Error"
-      title="Gagal memuat project"
-      description="Kami tidak bisa mengambil data project dari server. Periksa koneksi internetmu, lalu coba lagi."
+      title="Gagal memuat proyek"
+      description="Kami tidak bisa mengambil data proyek dari server. Periksa koneksi internetmu, lalu coba lagi."
       actions={
         <>
           <button type="button" onClick={onRetry} className={actionPrimary}>
@@ -187,7 +187,7 @@ const ProjectLoadError = ({ onRetry }) => (
           </button>
           <Link to="/" className={actionSecondary}>
             <Home className="w-4 h-4" aria-hidden="true" />
-            <span>Kembali ke Home</span>
+            <span>Kembali ke Beranda</span>
           </Link>
         </>
       }
@@ -252,7 +252,7 @@ const ProjectDetails = () => {
     return (
       <div className="flex min-h-screen items-center justify-center bg-surface">
         <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet" role="status">
-          Memuat project
+          Memuat proyek
         </p>
       </div>
     );
@@ -261,7 +261,7 @@ const ProjectDetails = () => {
   const projectUrl = `https://maceng.my.id/project/${toSlug(project.Title)}`;
   const metaDescription = project.Description
     ? project.Description.slice(0, 155)
-    : `Project ${project.Title} oleh Maceng, Front-End Web Developer.`;
+    : `Proyek ${project.Title} oleh Maceng, Front-End Web Developer.`;
   const absoluteImg = project.Img
     ? project.Img.startsWith("http")
       ? project.Img
@@ -318,10 +318,10 @@ const ProjectDetails = () => {
               className={actionSecondary}
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Back</span>
+              <span>Kembali</span>
             </button>
             <div className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
-              <span>Projects</span>
+              <span>Proyek</span>
               <ChevronRight className="w-3 h-3" aria-hidden="true" />
               <span className="truncate text-muted">{project.Title}</span>
             </div>
@@ -351,7 +351,7 @@ const ProjectDetails = () => {
                     className={actionPrimary}
                   >
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    <span>Live Demo</span>
+                    <span>Buka Demo</span>
                   </a>
                 )}
 
@@ -364,13 +364,13 @@ const ProjectDetails = () => {
                     onClick={(e) => !handleGithubClick(project.Github) && e.preventDefault()}
                   >
                     <Github className="w-4 h-4" aria-hidden="true" />
-                    <span>Github</span>
+                    <span>GitHub</span>
                   </a>
                 )}
               </div>
 
               <div className="space-y-3">
-                <SectionLabel>Technologies Used</SectionLabel>
+                <SectionLabel>Teknologi yang Dipakai</SectionLabel>
                 {project.TechStack.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
                     {project.TechStack.map((tech) => (
@@ -399,13 +399,13 @@ const ProjectDetails = () => {
 
               {hasCaseStudy && (
                 <div className="space-y-4">
-                  <SectionLabel>Case Study</SectionLabel>
+                  <SectionLabel>Studi Kasus</SectionLabel>
                   <dl className="divide-y divide-line border border-line bg-surface">
                     {project.Problem && (
                       <div className="p-5 space-y-2">
                         <dt className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           <Target className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Challenge</span>
+                          <span>Tantangan</span>
                         </dt>
                         <dd className="text-sm text-muted leading-relaxed">{project.Problem}</dd>
                       </div>
@@ -414,7 +414,7 @@ const ProjectDetails = () => {
                       <div className="p-5 space-y-2">
                         <dt className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>My Role</span>
+                          <span>Peran Saya</span>
                         </dt>
                         <dd className="text-sm text-muted leading-relaxed">{project.Role}</dd>
                       </div>
@@ -423,7 +423,7 @@ const ProjectDetails = () => {
                       <div className="p-5 space-y-2">
                         <dt className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Result</span>
+                          <span>Hasil</span>
                         </dt>
                         <dd className="text-sm text-muted leading-relaxed">{project.Impact}</dd>
                       </div>
@@ -433,7 +433,7 @@ const ProjectDetails = () => {
               )}
 
               <div className="space-y-3">
-                <SectionLabel>Key Features</SectionLabel>
+                <SectionLabel>Fitur Utama</SectionLabel>
                 {project.Features.length > 0 ? (
                   <ul className="border border-line bg-surface px-5">
                     {project.Features.map((feature) => (

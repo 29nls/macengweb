@@ -19,7 +19,7 @@ const ToggleButton = ({ onClick, isShowingMore }) => (
     onClick={onClick}
     className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
   >
-    {isShowingMore ? "See Less" : "See More"}
+    {isShowingMore ? "Lihat Lebih Sedikit" : "Lihat Lebih Banyak"}
   </button>
 );
 
@@ -38,9 +38,9 @@ function TabPanel({ children, value, index }) {
 }
 
 const TABS = [
-  { label: "Projects", icon: Code },
-  { label: "Certificates", icon: Award },
-  { label: "Tech Stack", icon: Boxes },
+  { label: "Proyek", icon: Code },
+  { label: "Sertifikat", icon: Award },
+  { label: "Teknologi", icon: Boxes },
 ];
 
 export default function FullWidthTabs() {
@@ -124,7 +124,7 @@ export default function FullWidthTabs() {
         <div className="space-y-4">
           <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
-            Work
+            Karya
           </p>
           {showcase.heading && (
             <h2 className="font-display text-3xl font-black uppercase leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
@@ -141,7 +141,7 @@ export default function FullWidthTabs() {
         <div>
           <div
             role="tablist"
-            aria-label="Portfolio sections"
+            aria-label="Bagian portofolio"
             className="flex flex-wrap gap-1 border-b border-line"
           >
             {TABS.map((tab, index) => {
@@ -182,10 +182,17 @@ export default function FullWidthTabs() {
               )}
               {projects.length > 0 && (
                 <>
-                  <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-3">
+                  <div
+                    className={
+                      displayedProjects.length === 1
+                        ? ""
+                        : "grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-3"
+                    }
+                  >
                     {displayedProjects.map((project) => (
                       <CardProject
                         key={project.id}
+                        featured={displayedProjects.length === 1}
                         Img={project.Img}
                         Title={project.Title}
                         Description={project.Description}
@@ -253,7 +260,7 @@ export default function FullWidthTabs() {
                     ))}
                   </div>
                   <p className="mt-4 text-[11px] uppercase tracking-tight2 text-quiet">
-                    Source: github.com/{settings.techstack?.user || "29nls"}
+                    Sumber: github.com/{settings.techstack?.user || "29nls"}
                   </p>
                 </>
               )}

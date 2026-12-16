@@ -1,9 +1,7 @@
-import { memo, useMemo, useState } from "react"
+import { memo, useState } from "react"
 import { Link } from "react-router-dom"
-import { FileText, Code, Award, Globe } from "lucide-react"
-import usePortfolioCounts from "../hooks/usePortfolioCounts"
+import { FileText, Code } from "lucide-react"
 import useSiteSettings from "../site/settingsStore"
-import SpotlightCard from "../components/ui/SpotlightCard"
 
 const SectionLabel = memo(({ children }) => (
   <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
@@ -46,59 +44,9 @@ const ProfileImage = memo(({ src, thumb, alt }) => {
 });
 ProfileImage.displayName = "ProfileImage";
 
-const StatCard = memo(({ icon: Icon, value, label, description }) => (
-  <div className="h-full">
-    <SpotlightCard className="h-full">
-      <div className="flex h-full flex-col justify-between gap-6 p-6">
-        <div className="flex items-center justify-between">
-          <Icon className="h-5 w-5 text-quiet" aria-hidden="true" />
-          <span className="text-3xl font-medium tabular-nums text-ink">{value}</span>
-        </div>
-        <div className="space-y-1">
-          <p className="text-xs uppercase font-medium leading-none tracking-tighter text-muted">{label}</p>
-          <p className="text-xs text-quiet">{description}</p>
-        </div>
-      </div>
-    </SpotlightCard>
-  </div>
-));
-StatCard.displayName = "StatCard";
-
 const AboutPage = () => {
-  const { projectCount, certificateCount } = usePortfolioCounts();
   const settings = useSiteSettings();
   const about = settings.about;
-
-  const YearExperience = useMemo(() => {
-    const startDate = new Date("2021-11-06");
-    const today = new Date();
-    return (
-      today.getFullYear() -
-      startDate.getFullYear() -
-      (today < new Date(today.getFullYear(), startDate.getMonth(), startDate.getDate()) ? 1 : 0)
-    );
-  }, []);
-
-  const statsData = useMemo(() => [
-    {
-      icon: Code,
-      value: projectCount,
-      label: "Total Projects",
-      description: "Published work in the portfolio",
-    },
-    {
-      icon: Award,
-      value: certificateCount,
-      label: "Certificates",
-      description: "Course records from the archive",
-    },
-    {
-      icon: Globe,
-      value: YearExperience,
-      label: "Years of Experience",
-      description: "Since November 2021",
-    },
-  ], [projectCount, certificateCount, YearExperience]);
 
   return (
     <section
@@ -107,7 +55,7 @@ const AboutPage = () => {
     >
       <div className="space-y-12">
         <div className="space-y-4">
-          <SectionLabel>About</SectionLabel>
+          <SectionLabel>Tentang</SectionLabel>
           {about.heading && (
             <h2 className="max-w-3xl font-display text-3xl font-black uppercase leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
               {about.heading}
@@ -133,14 +81,14 @@ const AboutPage = () => {
                 className="inline-flex h-11 items-center justify-center gap-2 border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
-                <span>View / Download CV</span>
+                <span>Lihat / Unduh CV</span>
               </Link>
               <a
                 href="#Portofolio"
                 className="inline-flex h-11 items-center justify-center gap-2 border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
               >
                 <Code className="h-4 w-4" aria-hidden="true" />
-                <span>View Projects</span>
+                <span>Lihat Proyek</span>
               </a>
             </div>
           </div>
@@ -152,12 +100,6 @@ const AboutPage = () => {
               alt={`Profile ${settings.brand.siteName}`}
             />
           )}
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {statsData.map((stat) => (
-            <StatCard key={stat.label} {...stat} />
-          ))}
         </div>
       </div>
     </section>
