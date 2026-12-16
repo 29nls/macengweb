@@ -20,7 +20,6 @@ const LABELS = {
   Python: 'Python',
   HTML: 'HTML',
   CSS: 'CSS',
-  Tcl: 'Tcl',
   'C#': 'C#',
   Shell: 'Shell',
   Go: 'Go',
@@ -29,14 +28,12 @@ const LABELS = {
   PHP: 'PHP',
 }
 
-// Tcl: public/tcl.svg dari Wikimedia Commons (File:Tcl.svg), CC BY-SA 3.0 oleh Fant0men.
 const ICONS = {
   TypeScript: 'typescript.svg',
   JavaScript: 'javascript.svg',
   Python: 'python.svg',
   HTML: 'html.svg',
   CSS: 'css.svg',
-  Tcl: 'tcl.svg',
   'C#': null,
 }
 
@@ -123,7 +120,11 @@ const main = async () => {
     )
   }
 
+  // Satu repo di luar fondasi web (HTML/CSS) belum cukup mewakili stack,
+  // misalnya Tcl yang hanya muncul dari satu repo kecil.
+  const KEEP_SINGLE = new Set(['HTML', 'CSS'])
   const items = [...counts.entries()]
+    .filter(([language, repos]) => repos >= 2 || KEEP_SINGLE.has(language))
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([language, repos]) => ({
       label: LABELS[language] || language,

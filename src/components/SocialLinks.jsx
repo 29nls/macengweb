@@ -7,13 +7,13 @@ const SocialLinks = ({ links = [] }) => {
   if (visible.length === 0) return null;
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full space-y-5">
       <h3 className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
         <span className="h-px w-6 bg-line" aria-hidden="true" />
         Terhubung
       </h3>
 
-      <ul className="divide-y divide-line border border-line">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {visible.map((link) => {
           const Icon = socialIcon(link.name);
           return (
@@ -22,7 +22,7 @@ const SocialLinks = ({ links = [] }) => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 px-4 py-3 transition-colors duration-200 ease-craft hover:bg-surface-deep"
+                className="group flex h-full items-center justify-between gap-3 border border-line bg-surface px-4 py-3.5 transition-colors duration-200 ease-craft hover:border-ink/40 hover:bg-surface-deep"
               >
                 <span className="flex items-center gap-3">
                   <Icon className="h-4 w-4 text-quiet" aria-hidden="true" />

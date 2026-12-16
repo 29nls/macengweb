@@ -108,7 +108,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-2">
-        <label htmlFor="comment-name" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
+        <label htmlFor="comment-name" className="block text-sm font-medium text-muted">
           Nama
         </label>
         <input
@@ -124,7 +124,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="comment-message" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
+        <label htmlFor="comment-message" className="block text-sm font-medium text-muted">
           Pesan
         </label>
         <textarea

@@ -249,7 +249,7 @@ export default function FullWidthTabs() {
                 </p>
               ) : (
                 <>
-                  <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-4">
                     {techStackItems.map((stack) => (
                       <TechStackIcon
                         key={stack.language || stack.label}

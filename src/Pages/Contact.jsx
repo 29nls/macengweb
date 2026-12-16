@@ -70,7 +70,7 @@ const ContactPage = () => {
 
   return (
     <section className="border-t border-line bg-surface px-[3%] py-20 lg:px-[14%]">
-      <div className="space-y-10">
+      <div className="space-y-12">
         <div className="space-y-4">
           <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
@@ -84,11 +84,12 @@ const ContactPage = () => {
           </p>
         </div>
 
-        <div id="Contact" className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div className="space-y-6 border border-line bg-surface p-6 sm:p-8">
-            <form onSubmit={handleSubmit} className="space-y-5">
+        <div id="Contact" className="space-y-10">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+            <div className="border border-line bg-surface p-7 sm:p-10">
+              <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <label htmlFor="contact-name" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
+                <label htmlFor="contact-name" className="block text-sm font-medium text-muted">
                   Nama
                 </label>
                 <div className="relative">
@@ -111,7 +112,7 @@ const ContactPage = () => {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="contact-email" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
+                <label htmlFor="contact-email" className="block text-sm font-medium text-muted">
                   Email
                 </label>
                 <div className="relative">
@@ -134,7 +135,7 @@ const ContactPage = () => {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="contact-message" className="block text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
+                <label htmlFor="contact-message" className="block text-sm font-medium text-muted">
                   Pesan
                 </label>
                 <div className="relative">
@@ -208,15 +209,16 @@ const ContactPage = () => {
                   </>
                 )}
               </button>
-            </form>
+              </form>
+            </div>
 
-            <div className="border-t border-line pt-6">
-              <SocialLinks links={settings.connect.links} />
+            <div className="border border-line bg-surface p-7 sm:p-10">
+              <Komentar />
             </div>
           </div>
 
-          <div className="border border-line bg-surface p-6 sm:p-8">
-            <Komentar />
+          <div className="border-t border-line pt-8">
+            <SocialLinks links={settings.connect.links} />
           </div>
         </div>
       </div>
