@@ -614,4 +614,21 @@ describe('Worker Integration Suite', () => {
     assert.equal(unknownApi.status, 404)
     assert.equal((await unknownApi.json()).error, 'Not found')
   })
+
+  it('11. serves hashed /assets/* with immutable cache header', async () => {
+    const html = fs.readFileSync(DIST_INDEX, 'utf8')
+    const match = html.match(/assets\/index-[^"]+\.js/)
+    assert.ok(match, 'hashed entry asset missing from dist/index.html')
+
+    const hashedRes = await req(`/${match[0]}`)
+    assert.equal(hashedRes.status, 200)
+    assert.equal(hashedRes.headers.get('cache-control'), 'public, max-age=31536000, immutable')
+    assert.ok(hashedRes.headers.get('etag'))
+    await hashedRes.body?.cancel()
+
+    const rootAssetRes = await req('/Meta.jpg')
+    assert.equal(rootAssetRes.status, 200)
+    assert.match(rootAssetRes.headers.get('cache-control') || '', /max-age=0/)
+    await rootAssetRes.body?.cancel()
+  })
 })

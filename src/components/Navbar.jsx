@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import useSiteSettings from "../site/settingsStore";
 
@@ -12,6 +12,18 @@ const NAV_ITEMS = [
 const Navbar = () => {
     const siteName = useSiteSettings().brand.siteName;
     const [isOpen, setIsOpen] = useState(false);
+    const menuButtonRef = useRef(null);
+
+    useEffect(() => {
+        if (!isOpen) return undefined;
+        const onKeyDown = (event) => {
+            if (event.key !== "Escape") return;
+            setIsOpen(false);
+            menuButtonRef.current?.focus();
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [isOpen]);
 
     const scrollToSection = (e, href) => {
         e.preventDefault();
@@ -61,6 +73,7 @@ const Navbar = () => {
                 </div>
 
                 <button
+                    ref={menuButtonRef}
                     type="button"
                     onClick={() => setIsOpen((v) => !v)}
                     aria-label={isOpen ? "Tutup menu" : "Buka menu"}

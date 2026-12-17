@@ -125,16 +125,16 @@ export default function TurnstileWidget({ onVerify, onStatus, resetKey = 0 }) {
 
   if (state === 'failed') {
     return (
-      <div className="space-y-2 border border-accent p-3">
-        <p role="alert" className="text-xs leading-relaxed text-accent">
-          Verifikasi tidak bisa dimuat. Periksa koneksi, matikan pemblokir iklan, lalu coba lagi.
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs leading-relaxed text-accent">
+        <p role="alert">
+          Verifikasi gagal dimuat. Periksa koneksi atau matikan pemblokir iklan, lalu coba lagi.
         </p>
         <button
           type="button"
           onClick={() => setAttempt((n) => n + 1)}
-          className="inline-flex h-11 items-center border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:bg-accentbright hover:border-accentbright hover:text-white"
+          className="inline-flex h-11 shrink-0 items-center border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:bg-accentbright hover:border-accentbright hover:text-white"
         >
-          Retry verification
+          Muat ulang verifikasi
         </button>
       </div>
     )

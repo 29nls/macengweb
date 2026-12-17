@@ -107,7 +107,7 @@ export default function CvPage() {
                 <h1 className="text-3xl font-medium tracking-tightest text-ink sm:text-4xl">
                   {settings.brand.siteName}
                 </h1>
-                <p className="mt-1 text-sm text-muted">Front-End Web Developer, Informatics Engineering</p>
+                <p className="mt-1 text-sm text-muted">Front-End Web Developer, Teknik Informatika</p>
               </div>
               <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted">
                 <a href="https://maceng.my.id" className="inline-flex h-11 items-center gap-1.5 hover:text-ink transition-colors">
@@ -213,30 +213,32 @@ export default function CvPage() {
                   {featuredProjects.map((project) => {
                     const slug = toSlug(project.Title);
                     return (
-                      <article key={project.id} className="cv-card space-y-2 border border-line p-4">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-sm font-medium text-ink">{project.Title}</h3>
-                          {slug && (
-                            <Link
-                              to={`/project/${slug}`}
-                              className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center text-xs text-accent hover:text-accentbright print:hidden"
-                            >
-                              Detail
-                            </Link>
-                          )}
-                        </div>
+                      <article key={project.id} className="cv-card flex h-full flex-col gap-2 border border-line p-4">
+                        <h3 className="text-sm font-medium text-ink">{project.Title}</h3>
                         {project.Description && (
-                          <p className="text-xs leading-relaxed text-muted">
+                          <p className="text-sm leading-relaxed text-muted">
                             {project.Description}
                           </p>
                         )}
                         {project.Impact && (
-                          <p className="text-xs leading-relaxed text-muted">Dampak: {project.Impact}</p>
+                          <p className="text-sm leading-relaxed text-muted">
+                            <span className="font-medium text-ink">Dampak:</span> {project.Impact}
+                          </p>
                         )}
                         {project.TechStack?.length > 0 && (
                           <p className="cv-chip text-[11px] text-quiet">
                             {project.TechStack.slice(0, 5).join(", ")}
                           </p>
+                        )}
+                        {slug && (
+                          <div className="mt-auto flex justify-end pt-1 print:hidden">
+                            <Link
+                              to={`/project/${slug}`}
+                              className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center text-xs text-accent hover:text-accentbright"
+                            >
+                              Detail
+                            </Link>
+                          </div>
                         )}
                       </article>
                     );

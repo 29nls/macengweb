@@ -1,4 +1,4 @@
-import { memo, useState } from "react"
+import { memo, useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { FileText, Code } from "lucide-react"
 import useSiteSettings from "../site/settingsStore"
@@ -14,10 +14,14 @@ SectionLabel.displayName = "SectionLabel";
 const ProfileImage = memo(({ src, thumb, alt }) => {
   const [imgOk, setImgOk] = useState(true);
 
+  useEffect(() => {
+    setImgOk(true);
+  }, [src]);
+
   if (!imgOk) {
     return (
       <div className="flex h-72 w-72 items-center justify-center border border-dashed border-line text-xs uppercase font-medium leading-none tracking-tighter text-quiet sm:h-80 sm:w-80">
-        Photo missing
+        Foto tidak tersedia
       </div>
     );
   }
@@ -31,7 +35,7 @@ const ProfileImage = memo(({ src, thumb, alt }) => {
           src={src}
           alt={alt}
           width={640}
-          height={640}
+          height={1046}
           className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"
@@ -97,7 +101,7 @@ const AboutPage = () => {
             <ProfileImage
               src={about.photoUrl}
               thumb={about.photoThumbUrl}
-              alt={`Profile ${settings.brand.siteName}`}
+              alt={`Foto profil ${settings.brand.siteName}`}
             />
           )}
         </div>
