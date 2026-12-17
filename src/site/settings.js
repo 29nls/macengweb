@@ -54,10 +54,10 @@ export const DEFAULT_SETTINGS = {
       status: 'Mahasiswa',
       note: 'Fokus pada Rekayasa Web, Jaringan Komputer, dan Sistem Perangkat Lunak.',
     },
-    archiveUrl: 'https://drive.google.com/drive/folders/1BOm51Grsabb3zj6Xk27K-iRwI1zITcpo',
+    archiveUrl: 'https://drive.google.com/drive/folders/1VY120YxtPM9WOocbYPP3dxISybcN8Akx?usp=sharing',
   },
   connect: {
-    contactEmail: 'ekizulfarrachman@gmail.com',
+    contactEmail: 'niellsamosir@gmail.com',
     links: [
       {
         name: 'Discord',

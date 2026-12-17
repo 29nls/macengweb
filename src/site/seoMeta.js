@@ -3,7 +3,7 @@
 import { toSlug } from '../utils/slug.js'
 
 export const SITE_URL = 'https://maceng.my.id'
-export const DEFAULT_EMAIL = 'ekizulfarrachman@gmail.com'
+export const DEFAULT_EMAIL = 'niellsamosir@gmail.com'
 export const DEFAULT_IMAGE = `${SITE_URL}/Meta.jpg`
 
 export const HOME_TITLE = 'Front-End Web Developer React dan Cloudflare | Maceng'
