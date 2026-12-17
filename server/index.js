@@ -11,6 +11,17 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { toSlug } from '../src/utils/slug.js'
 import { DEFAULT_SETTINGS, SITE_GROUPS, mergeSettings } from '../src/site/settings.js'
+import { getPageMeta, SITE_URL } from '../src/site/seoMeta.js'
+import {
+  renderAboutFallback,
+  renderCvFallback,
+  renderHomeFallback,
+  renderNotFoundFallback,
+  renderPrivacyFallback,
+  renderProjectFallback,
+  renderTermsFallback,
+} from '../src/site/seoFallback.js'
+import { withSecurityHeaders } from '../src/site/securityHeaders.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const dataDir = path.join(__dirname, 'data')
@@ -93,6 +104,21 @@ const MAX_THUMB_BYTES = 2 * 1024 * 1024
 
 const app = new Hono()
 app.use('*', cors())
+app.use('*', async (c, next) => {
+  const url = new URL(c.req.url)
+  const isBareDomain = url.hostname === 'maceng.my.id'
+  if (url.hostname === 'www.maceng.my.id' || (url.protocol === 'http:' && isBareDomain)) {
+    url.protocol = 'https:'
+    url.hostname = 'maceng.my.id'
+    url.port = ''
+    return withSecurityHeaders(c.redirect(url.toString(), 301))
+  }
+  await next()
+  if (c.res) {
+    const secured = withSecurityHeaders(c.res)
+    if (secured !== c.res) c.res = secured
+  }
+})
 
 const getClientIp = (c) =>
   c.req.header('CF-Connecting-IP') ||
@@ -637,7 +663,10 @@ app.get('/sitemap.xml', (c) => {
   const rows = db.prepare('SELECT Title, created_at FROM projects WHERE is_published = 1 ORDER BY order_index ASC, id DESC').all()
   const entries = [
     { loc: 'https://maceng.my.id/', priority: '1.0' },
+    { loc: 'https://maceng.my.id/about', priority: '0.8' },
     { loc: 'https://maceng.my.id/cv', priority: '0.8' },
+    { loc: 'https://maceng.my.id/privacy-policy', priority: '0.3' },
+    { loc: 'https://maceng.my.id/terms-of-service', priority: '0.3' },
   ]
   for (const row of rows) {
     const slug = toSlug(row.Title)
@@ -664,9 +693,7 @@ app.get('/sitemap.xml', (c) => {
   })
 })
 
-// ---------- project meta (parity with Worker /project/:slug) ----------
-// Worker memakai HTMLRewriter; Node tidak punya itu, jadi head dist/index.html
-// di-rewrite dengan penggantian string untuk tag yang sama.
+// ---------- page rendering (parity with Worker) ----------
 const esc = (value) =>
   String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -674,85 +701,116 @@ const esc = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
 
+const readPageData = (withComments = false) => ({
+  settings: readSettings(),
+  projects: db
+    .prepare('SELECT * FROM projects WHERE is_published = 1 ORDER BY order_index ASC, id DESC')
+    .all(),
+  certificates: db.prepare('SELECT * FROM certificates ORDER BY id DESC').all(),
+  comments: withComments
+    ? db
+        .prepare("SELECT * FROM comments WHERE status = 'approved' ORDER BY is_pinned DESC, created_at DESC")
+        .all()
+        .map((row) => ({ ...row, is_pinned: !!row.is_pinned, admin_reply: row.admin_reply || '' }))
+    : [],
+})
+
 const setAttr = (html, pattern, value) => html.replace(pattern, `$1${esc(value)}$2`)
 
-const projectHtml = ({ title, description, canonical, image, ldJson }) => {
+const renderShellHtml = (c, { meta, body = '', status = 200 }) => {
   let html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8')
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-  html = setAttr(html, /(<meta name="description" content=")[^"]*(")/, description)
-  html = setAttr(html, /(<link rel="canonical" href=")[^"]*(")/, canonical)
-  html = setAttr(html, /(<meta property="og:title" content=")[^"]*(")/, title)
-  html = setAttr(html, /(<meta property="og:description" content=")[^"]*(")/, description)
-  html = setAttr(html, /(<meta property="og:url" content=")[^"]*(")/, canonical)
-  html = setAttr(html, /(<meta property="og:image" content=")[^"]*(")/, image)
-  html = setAttr(html, /(<meta name="twitter:url" content=")[^"]*(")/, canonical)
-  html = setAttr(html, /(<meta name="twitter:title" content=")[^"]*(")/, title)
-  html = setAttr(html, /(<meta name="twitter:description" content=")[^"]*(")/, description)
-  html = setAttr(html, /(<meta name="twitter:image" content=")[^"]*(")/, image)
-  html = html.replace(
-    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-    `<script type="application/ld+json">${ldJson.replace(/<\//g, '<\\/')}</script>`,
-  )
-  return html
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title || 'Maceng')}</title>`)
+  html = setAttr(html, /(<meta name="description" content=")[^"]*(")/, meta.description || '')
+  html = setAttr(html, /(<meta name="robots" content=")[^"]*(")/, meta.robots || 'index, follow')
+  if (meta.canonical) {
+    html = setAttr(html, /(<link rel="canonical" href=")[^"]*(")/, meta.canonical)
+    html = setAttr(html, /(<meta property="og:url" content=")[^"]*(")/, meta.canonical)
+    html = setAttr(html, /(<meta name="twitter:url" content=")[^"]*(")/, meta.canonical)
+  } else {
+    html = html.replace(/\s*<link rel="canonical"[^>]*\/>/, '')
+    html = html.replace(/\s*<meta property="og:url"[^>]*\/>/, '')
+    html = html.replace(/\s*<meta name="twitter:url"[^>]*\/>/, '')
+  }
+  html = setAttr(html, /(<meta property="og:title" content=")[^"]*(")/, meta.title || '')
+  html = setAttr(html, /(<meta property="og:description" content=")[^"]*(")/, meta.description || '')
+  html = setAttr(html, /(<meta property="og:image" content=")[^"]*(")/, meta.image || '')
+  html = setAttr(html, /(<meta name="twitter:title" content=")[^"]*(")/, meta.title || '')
+  html = setAttr(html, /(<meta name="twitter:description" content=")[^"]*(")/, meta.description || '')
+  html = setAttr(html, /(<meta name="twitter:image" content=")[^"]*(")/, meta.image || '')
+  if (meta.jsonLd) {
+    html = html.replace(
+      /(<script type="application\/ld\+json"[^>]*>)[\s\S]*?(<\/script>)/,
+      (_, open, close) => `${open}${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}${close}`,
+    )
+  } else {
+    html = html.replace(/\s*<script type="application\/ld\+json"[\s\S]*?<\/script>/, '')
+  }
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+  return c.html(html, status)
 }
+
+app.get('/robots.txt', (c) =>
+  c.text(`User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`, 200, {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'public, max-age=3600',
+  }),
+)
+
+app.get('/', (c) => {
+  const data = readPageData(true)
+  return renderShellHtml(c, {
+    meta: getPageMeta('home', { settings: data.settings }),
+    body: renderHomeFallback(data),
+  })
+})
+
+app.get('/about', (c) => {
+  const data = readPageData()
+  return renderShellHtml(c, {
+    meta: getPageMeta('about', { settings: data.settings }),
+    body: renderAboutFallback(data),
+  })
+})
+
+app.get('/cv', (c) => {
+  const data = readPageData()
+  return renderShellHtml(c, {
+    meta: getPageMeta('cv', { settings: data.settings }),
+    body: renderCvFallback(data),
+  })
+})
+
+app.get('/privacy-policy', (c) => {
+  const settings = readSettings()
+  return renderShellHtml(c, {
+    meta: getPageMeta('privacy', { settings }),
+    body: renderPrivacyFallback({ settings }),
+  })
+})
+
+app.get('/terms-of-service', (c) => {
+  const settings = readSettings()
+  return renderShellHtml(c, {
+    meta: getPageMeta('terms', { settings }),
+    body: renderTermsFallback({ settings }),
+  })
+})
 
 app.get('/project/:slug', (c) => {
   const slug = c.req.param('slug')
-  const rows = db
-    .prepare('SELECT * FROM projects WHERE is_published = 1 ORDER BY order_index ASC, id DESC')
-    .all()
-  const project = rows.find((row) => toSlug(row.Title) === slug)
+  const data = readPageData()
+  const project = data.projects.find((row) => toSlug(row.Title) === slug)
   if (!project) {
-    return c.html(fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8'), 404)
+    return renderShellHtml(c, {
+      meta: getPageMeta('notFound', { settings: data.settings }),
+      body: renderNotFoundFallback({ settings: data.settings, projectMissing: true }),
+      status: 404,
+    })
   }
-
-  const canonical = `https://maceng.my.id/project/${slug}`
-  const title = `${project.Title} | Maceng`
-  const description = (
-    project.Description || `Project ${project.Title} oleh Maceng, Front-End Web Developer.`
-  ).slice(0, 155)
-  const image = project.Img
-    ? project.Img.startsWith('http')
-      ? project.Img
-      : `https://maceng.my.id${project.Img.startsWith('/') ? '' : '/'}${project.Img}`
-    : 'https://maceng.my.id/Meta.jpg'
-  let techStack = []
-  try {
-    techStack = JSON.parse(project.TechStack || '[]')
-  } catch {
-    techStack = []
-  }
-  const ldJson = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: project.Title,
-    description: project.Description || '',
-    url: canonical,
-    image,
-    keywords: techStack,
-    author: { '@type': 'Person', name: 'Maceng', url: 'https://maceng.my.id' },
+  return renderShellHtml(c, {
+    meta: getPageMeta('project', { settings: data.settings, project }),
+    body: renderProjectFallback({ project, settings: data.settings, projects: data.projects }),
   })
-
-  return c.html(projectHtml({ title, description, canonical, image, ldJson }))
-})
-
-// /cv punya meta sendiri; cermin route Worker.
-app.get('/cv', (c) => {
-  const site = readSettings().brand?.siteName || 'Maceng'
-  const canonical = 'https://maceng.my.id/cv'
-  const title = `CV | ${site}, Front-End Web Developer`
-  const description = `Curriculum Vitae ${site}, Front-End Web Developer dan mahasiswa Teknik Informatika.`
-  let html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8')
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-  html = setAttr(html, /(<meta name="description" content=")[^"]*(")/, description)
-  html = setAttr(html, /(<link rel="canonical" href=")[^"]*(")/, canonical)
-  html = setAttr(html, /(<meta property="og:title" content=")[^"]*(")/, title)
-  html = setAttr(html, /(<meta property="og:description" content=")[^"]*(")/, description)
-  html = setAttr(html, /(<meta property="og:url" content=")[^"]*(")/, canonical)
-  html = setAttr(html, /(<meta name="twitter:url" content=")[^"]*(")/, canonical)
-  html = setAttr(html, /(<meta name="twitter:title" content=")[^"]*(")/, title)
-  html = setAttr(html, /(<meta name="twitter:description" content=")[^"]*(")/, description)
-  return c.html(html)
 })
 
 // Rute /api/* yang tidak dikenal tetap JSON 404 seperti Worker, bukan SPA.
@@ -762,8 +820,17 @@ app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
 app.use('/*', serveStatic({ root: './dist' }))
 // Rute halaman SPA tidak punya ekstensi file; aset yang hilang tetap 404.
 app.get('*', (c, next) => {
-  if (/\.[a-z0-9]+$/i.test(c.req.path)) return next()
-  return serveStatic({ path: './dist/index.html' })(c, next)
+  const pathname = c.req.path
+  if (/\.[a-z0-9]+$/i.test(pathname)) return next()
+  if (pathname === '/login' || pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
+    return serveStatic({ path: './dist/index.html' })(c, next)
+  }
+  const settings = readSettings()
+  return renderShellHtml(c, {
+    meta: getPageMeta('notFound', { settings }),
+    body: renderNotFoundFallback({ settings }),
+    status: 404,
+  })
 })
 
 const port = process.env.PORT || 3001

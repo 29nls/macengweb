@@ -6,19 +6,35 @@ import { Hono } from 'hono'
 import { sign, verify } from 'hono/jwt'
 import { toSlug } from '../src/utils/slug.js'
 import { DEFAULT_SETTINGS, SITE_GROUPS, mergeSettings } from '../src/site/settings.js'
+import { getPageMeta, SITE_URL } from '../src/site/seoMeta.js'
+import {
+  renderAboutFallback,
+  renderCvFallback,
+  renderHomeFallback,
+  renderNotFoundFallback,
+  renderPrivacyFallback,
+  renderProjectFallback,
+  renderTermsFallback,
+} from '../src/site/seoFallback.js'
+import { withSecurityHeaders } from '../src/site/securityHeaders.js'
 
 const app = new Hono()
 
-// www -> apex, 301, path dan query tetap dipertahankan.
+// www dan http -> https apex, 301, path dan query tetap dipertahankan.
 app.use('*', async (c, next) => {
   const url = new URL(c.req.url)
-  if (url.hostname === 'www.maceng.my.id') {
+  const isBareDomain = url.hostname === 'maceng.my.id'
+  if (url.hostname === 'www.maceng.my.id' || (url.protocol === 'http:' && isBareDomain)) {
     url.protocol = 'https:'
     url.hostname = 'maceng.my.id'
     url.port = ''
-    return c.redirect(url.toString(), 301)
+    return withSecurityHeaders(c.redirect(url.toString(), 301))
   }
   await next()
+  if (c.res) {
+    const secured = withSecurityHeaders(c.res)
+    if (secured !== c.res) c.res = secured
+  }
 })
 
 const DEFAULT_PBKDF2_ITERATIONS = 100_000
@@ -242,6 +258,73 @@ const escapeXml = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;')
+
+const loadPageData = async (db, { comments = false } = {}) => {
+  const queries = [
+    readSettings(db),
+    db.prepare('SELECT * FROM projects WHERE is_published = 1 ORDER BY order_index ASC, id DESC').all(),
+    db.prepare('SELECT * FROM certificates ORDER BY id DESC').all(),
+  ]
+  if (comments) {
+    queries.push(
+      db.prepare("SELECT * FROM comments WHERE status = 'approved' ORDER BY is_pinned DESC, created_at DESC").all(),
+    )
+  }
+  const [settings, projects, certificates, commentsResult] = await Promise.all(queries)
+  return {
+    settings,
+    projects: projects.results || [],
+    certificates: certificates.results || [],
+    comments: (commentsResult?.results || []).map(pubComment),
+  }
+}
+
+const rewriteShell = async (c, { meta, html = '', status = 200 }) => {
+  const indexReq = new Request(new URL('/', c.req.url), c.req.raw)
+  const assetRes = await c.env.ASSETS.fetch(indexReq)
+  const setMeta = (attribute, value) => ({
+    element(el) {
+      if (value === null || value === undefined || value === '') el.remove()
+      else el.setAttribute(attribute, String(value))
+    },
+  })
+  const rewritten = new HTMLRewriter()
+    .on('title', { element(el) { el.setInnerContent(meta.title || 'Maceng') } })
+    .on('meta[name="description"]', setMeta('content', meta.description))
+    .on('meta[name="robots"]', setMeta('content', meta.robots || 'index, follow'))
+    .on('link[rel="canonical"]', {
+      element(el) {
+        if (meta.canonical) el.setAttribute('href', meta.canonical)
+        else el.remove()
+      },
+    })
+    .on('meta[property="og:title"]', setMeta('content', meta.title))
+    .on('meta[property="og:description"]', setMeta('content', meta.description))
+    .on('meta[property="og:url"]', setMeta('content', meta.canonical))
+    .on('meta[property="og:image"]', setMeta('content', meta.image))
+    .on('meta[name="twitter:card"]', { element(el) { el.setAttribute('content', 'summary_large_image') } })
+    .on('meta[name="twitter:url"]', setMeta('content', meta.canonical))
+    .on('meta[name="twitter:title"]', setMeta('content', meta.title))
+    .on('meta[name="twitter:description"]', setMeta('content', meta.description))
+    .on('meta[name="twitter:image"]', setMeta('content', meta.image))
+    .on('script[type="application/ld+json"]', {
+      element(el) {
+        if (meta.jsonLd) {
+          el.setInnerContent(JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c'), { html: true })
+        } else {
+          el.remove()
+        }
+      },
+    })
+    .on('#root', {
+      element(el) {
+        el.setInnerContent(html, { html: true })
+      },
+    })
+    .transform(new Response(assetRes.body, { status, headers: assetRes.headers }))
+
+  return rewritten
+}
 
 // ---------- health ----------
 app.get('/api/health', async (c) => {
@@ -765,7 +848,10 @@ app.get('/sitemap.xml', async (c) => {
 
   const entries = [
     { loc: 'https://maceng.my.id/', priority: '1.0' },
+    { loc: 'https://maceng.my.id/about', priority: '0.8' },
     { loc: 'https://maceng.my.id/cv', priority: '0.8' },
+    { loc: 'https://maceng.my.id/privacy-policy', priority: '0.3' },
+    { loc: 'https://maceng.my.id/terms-of-service', priority: '0.3' },
   ]
 
   for (const row of results) {
@@ -795,175 +881,111 @@ app.get('/sitemap.xml', async (c) => {
   })
 })
 
-// /cv punya meta sendiri; tanpa ini crawler melihat meta home.
+app.get('/robots.txt', () => {
+  const body = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+  return new Response(body, {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+    },
+  })
+})
+
+app.get('/', async (c) => {
+  const data = await loadPageData(c.env.DB, { comments: true })
+  return rewriteShell(c, {
+    meta: getPageMeta('home', { settings: data.settings }),
+    html: renderHomeFallback(data),
+  })
+})
+
+app.get('/about', async (c) => {
+  const data = await loadPageData(c.env.DB)
+  return rewriteShell(c, {
+    meta: getPageMeta('about', { settings: data.settings }),
+    html: renderAboutFallback(data),
+  })
+})
+
 app.get('/cv', async (c) => {
+  const data = await loadPageData(c.env.DB)
+  return rewriteShell(c, {
+    meta: getPageMeta('cv', { settings: data.settings }),
+    html: renderCvFallback(data),
+  })
+})
+
+app.get('/privacy-policy', async (c) => {
   const settings = await readSettings(c.env.DB)
-  const site = settings.brand?.siteName || 'Maceng'
-  const canonical = 'https://maceng.my.id/cv'
-  const title = `CV | ${site}, Front-End Web Developer`
-  const description = `Curriculum Vitae ${site}, Front-End Web Developer dan mahasiswa Teknik Informatika.`
-  const image = 'https://maceng.my.id/Meta.jpg'
+  return rewriteShell(c, {
+    meta: getPageMeta('privacy', { settings }),
+    html: renderPrivacyFallback({ settings }),
+  })
+})
 
-  const indexReq = new Request(new URL('/', c.req.url), c.req.raw)
-  const assetRes = await c.env.ASSETS.fetch(indexReq)
-
-  const rewritten = new HTMLRewriter()
-    .on('title', { element(el) { el.setInnerContent(title) } })
-    .on('meta[name="description"]', {
-      element(el) { el.setAttribute('content', description) },
-    })
-    .on('link[rel="canonical"]', {
-      element(el) { el.setAttribute('href', canonical) },
-    })
-    .on('meta[property="og:title"]', {
-      element(el) { el.setAttribute('content', title) },
-    })
-    .on('meta[property="og:description"]', {
-      element(el) { el.setAttribute('content', description) },
-    })
-    .on('meta[property="og:url"]', {
-      element(el) { el.setAttribute('content', canonical) },
-    })
-    .on('meta[property="og:image"]', {
-      element(el) { el.setAttribute('content', image) },
-    })
-    .on('meta[name="twitter:url"]', {
-      element(el) { el.setAttribute('content', canonical) },
-    })
-    .on('meta[name="twitter:title"]', {
-      element(el) { el.setAttribute('content', title) },
-    })
-    .on('meta[name="twitter:description"]', {
-      element(el) { el.setAttribute('content', description) },
-    })
-    .transform(assetRes)
-
-  return rewritten
+app.get('/terms-of-service', async (c) => {
+  const settings = await readSettings(c.env.DB)
+  return rewriteShell(c, {
+    meta: getPageMeta('terms', { settings }),
+    html: renderTermsFallback({ settings }),
+  })
 })
 
 app.get('/project/:slug', async (c) => {
   const slug = c.req.param('slug')
-  const { results } = await c.env.DB.prepare(
-    'SELECT * FROM projects WHERE is_published = 1 ORDER BY order_index ASC, id DESC',
-  ).all()
-  const project = results.find((row) => toSlug(row.Title) === slug)
-
-  const indexReq = new Request(new URL('/', c.req.url), c.req.raw)
-  const assetRes = await c.env.ASSETS.fetch(indexReq)
+  const data = await loadPageData(c.env.DB)
+  const project = data.projects.find((row) => toSlug(row.Title) === slug)
 
   if (!project) {
-    return new Response(assetRes.body, { status: 404, headers: assetRes.headers })
+    return rewriteShell(c, {
+      meta: getPageMeta('notFound', { settings: data.settings }),
+      html: renderNotFoundFallback({ settings: data.settings, projectMissing: true }),
+      status: 404,
+    })
   }
 
-  const canonical = `https://maceng.my.id/project/${slug}`
-  const title = `${project.Title} | Maceng`
-  const description = (
-    project.Description || `Project ${project.Title} oleh Maceng , Front-End Web Developer.`
-  ).slice(0, 155)
-  const image = project.Img
-    ? project.Img.startsWith('http')
-      ? project.Img
-      : `https://maceng.my.id${project.Img.startsWith('/') ? '' : '/'}${project.Img}`
-    : 'https://maceng.my.id/Meta.jpg'
-  const techStack = JSON.parse(project.TechStack || '[]')
-  const ldJson = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: project.Title,
-    description: project.Description || '',
-    url: canonical,
-    image,
-    keywords: techStack,
-    author: {
-      '@type': 'Person',
-      name: 'Maceng',
-      url: 'https://maceng.my.id',
-    },
-  }).replace(/<\//g, '<\\/')
-
-  const rewritten = new HTMLRewriter()
-    .on('title', {
-      element(el) {
-        el.setInnerContent(title)
-      },
-    })
-    .on('meta[name="description"]', {
-      element(el) {
-        el.setAttribute('content', description)
-      },
-    })
-    .on('link[rel="canonical"]', {
-      element(el) {
-        el.setAttribute('href', canonical)
-      },
-    })
-    .on('meta[property="og:title"]', {
-      element(el) {
-        el.setAttribute('content', title)
-      },
-    })
-    .on('meta[property="og:description"]', {
-      element(el) {
-        el.setAttribute('content', description)
-      },
-    })
-    .on('meta[property="og:url"]', {
-      element(el) {
-        el.setAttribute('content', canonical)
-      },
-    })
-    .on('meta[property="og:image"]', {
-      element(el) {
-        el.setAttribute('content', image)
-      },
-    })
-    .on('meta[name="twitter:card"]', {
-      element(el) {
-        el.setAttribute('content', 'summary_large_image')
-      },
-    })
-    .on('meta[name="twitter:url"]', {
-      element(el) {
-        el.setAttribute('content', canonical)
-      },
-    })
-    .on('meta[name="twitter:title"]', {
-      element(el) {
-        el.setAttribute('content', title)
-      },
-    })
-    .on('meta[name="twitter:description"]', {
-      element(el) {
-        el.setAttribute('content', description)
-      },
-    })
-    .on('meta[name="twitter:image"]', {
-      element(el) {
-        el.setAttribute('content', image)
-      },
-    })
-    .on('script[type="application/ld+json"]', {
-      element(el) {
-        el.setInnerContent(ldJson, { html: true })
-      },
-    })
-    .transform(assetRes)
-
-  return rewritten
+  const published = pubProject(project)
+  return rewriteShell(c, {
+    meta: getPageMeta('project', { settings: data.settings, project: published }),
+    html: renderProjectFallback({
+      project: published,
+      settings: data.settings,
+      projects: data.projects,
+    }),
+  })
 })
 
-// Sisa request: sajikan aset dari dist/ (SPA fallback ditangani assets config).
+// Sisa request: sajikan aset dari dist/. Rute SPA yang dikenal dapat 200,
+// rute asing dapat 404 dengan halaman yang jelas (bukan soft 404).
 app.notFound(async (c) => {
-  if (c.req.path.startsWith('/api/')) return c.json({ error: 'Not found' }, 404)
+  const path = c.req.path
+  if (path.startsWith('/api/')) return c.json({ error: 'Not found' }, 404)
   const asset = await c.env.ASSETS.fetch(c.req.raw)
   if (asset.status !== 404) return asset
-  // Rute halaman SPA tidak punya ekstensi file. Cek Accept saja tidak cukup:
-  // crawler dan curl tidak mengirim text/html, dan dulu dapat 404 JSON.
-  const looksLikeAsset = /\.[a-z0-9]+$/i.test(c.req.path)
-  if (!looksLikeAsset && (c.req.method === 'GET' || c.req.method === 'HEAD')) {
-    return c.env.ASSETS.fetch(new Request(new URL('/', c.req.url), c.req.raw))
+  const looksLikeAsset = /\.[a-z0-9]+$/i.test(path)
+  if (looksLikeAsset) return c.json({ error: 'Not found' }, 404)
+  if (c.req.method !== 'GET' && c.req.method !== 'HEAD') return c.json({ error: 'Not found' }, 404)
+
+  if (path === '/login' || path === '/dashboard' || path.startsWith('/dashboard/')) {
+    return rewriteShell(c, {
+      meta: {
+        title: 'Admin | Maceng',
+        description: 'Halaman admin situs Maceng.',
+        canonical: null,
+        robots: 'noindex, nofollow',
+        image: `${SITE_URL}/Meta.jpg`,
+        jsonLd: null,
+      },
+      html: '',
+    })
   }
-  return c.json({ error: 'Not found' }, 404)
+
+  const settings = await readSettings(c.env.DB)
+  return rewriteShell(c, {
+    meta: getPageMeta('notFound', { settings }),
+    html: renderNotFoundFallback({ settings }),
+    status: 404,
+  })
 })
 
 app.onError((error, c) => {

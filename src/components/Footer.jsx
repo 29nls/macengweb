@@ -1,9 +1,23 @@
 import { ExternalLink } from "lucide-react";
 import useSiteSettings from "../site/settingsStore";
 
+const FOOTER_LINKS = [
+  { href: "/", label: "Beranda" },
+  { href: "/about", label: "Tentang" },
+  { href: "/cv", label: "CV" },
+  { href: "/#Portofolio", label: "Portofolio" },
+  { href: "/#FAQ", label: "FAQ" },
+  { href: "/#Contact", label: "Kontak" },
+  { href: "/privacy-policy", label: "Kebijakan Privasi" },
+  { href: "/terms-of-service", label: "Syarat dan Ketentuan" },
+  { href: "/sitemap.xml", label: "Sitemap" },
+];
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const siteName = useSiteSettings().brand.siteName;
+  const settings = useSiteSettings();
+  const { siteName } = settings.brand;
+  const contactEmail = settings.connect.contactEmail;
 
   return (
     <footer className="border-t border-line bg-surface px-[3%] py-10 lg:px-[14%]">
@@ -12,7 +26,26 @@ const Footer = () => {
           {siteName}
         </p>
       )}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-6">
+      <nav aria-label="Navigasi footer" className="mt-8 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-6">
+        {FOOTER_LINKS.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className="inline-flex h-11 min-w-11 items-center justify-center px-1 text-xs text-quiet transition-colors duration-200 hover:text-ink"
+          >
+            {item.label}
+          </a>
+        ))}
+        {contactEmail && (
+          <a
+            href={`mailto:${contactEmail}`}
+            className="inline-flex h-11 items-center text-xs text-quiet transition-colors duration-200 hover:text-ink"
+          >
+            {contactEmail}
+          </a>
+        )}
+      </nav>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-6">
         <p className="text-xs text-quiet">
           &copy; {currentYear}
           {siteName ? ` ${siteName}` : ""}. Semua hak dilindungi.

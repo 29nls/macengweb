@@ -1,8 +1,9 @@
 import { ExternalLink } from "lucide-react";
 import { socialIcon } from "../site/socialIcons";
+import { validSocialLinks } from "../site/seoMeta";
 
 const SocialLinks = ({ links = [] }) => {
-  const visible = links.filter((link) => link.url);
+  const visible = validSocialLinks(links);
 
   if (visible.length === 0) return null;
 

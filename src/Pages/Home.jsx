@@ -1,9 +1,10 @@
 import { useMemo, memo } from "react"
-import { Helmet } from "react-helmet-async"
 import { BlurText } from "../components/ui/ShinyText"
 import HeroCanvas from "../components/HeroCanvas"
+import SeoHead from "../components/SeoHead"
 import useSiteSettings from "../site/settingsStore"
 import { socialIcon } from "../site/socialIcons"
+import { getPageMeta, validSocialLinks } from "../site/seoMeta"
 
 const MainTitle = memo(({ top, bottom }) => (
   <h1 className="font-display uppercase leading-[0.92] tracking-tighter text-ink">
@@ -50,10 +51,8 @@ const Home = () => {
     () => (Array.isArray(hero.techStack) ? hero.techStack : []),
     [hero.techStack],
   );
-  const socialLinks = useMemo(
-    () => (Array.isArray(connectLinks) ? connectLinks : []).filter((link) => link.url),
-    [connectLinks],
-  );
+  const socialLinks = useMemo(() => validSocialLinks(connectLinks), [connectLinks]);
+  const meta = useMemo(() => getPageMeta("home", { settings }), [settings]);
 
   const githubUrl = useMemo(
     () =>
@@ -76,24 +75,7 @@ const Home = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{settings.brand.siteName} | Frontend Web Developer</title>
-        <meta name="description" content={hero.tagline || `${settings.brand.siteName}, Front-End Web Developer.`} />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://maceng.my.id" />
-        <meta property="og:title" content={`${settings.brand.siteName} | Frontend Web Developer`} />
-        <meta property="og:description" content={hero.tagline || `${settings.brand.siteName}, Front-End Web Developer.`} />
-        <meta property="og:url" content="https://maceng.my.id" />
-        <meta property="og:type" content="website" />
-        <script type="application/ld+json">{JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: settings.brand.siteName,
-          jobTitle: "Frontend Developer",
-          url: "https://maceng.my.id",
-          sameAs: socialLinks.map((link) => link.url),
-        })}</script>
-      </Helmet>
+      <SeoHead {...meta} siteName={settings.brand.siteName} />
 
       <section
         className="relative flex min-h-screen items-center overflow-hidden bg-surface px-[3%] lg:px-[14%]"
@@ -131,7 +113,13 @@ const Home = () => {
                 href="#Portofolio"
                 className="inline-flex h-11 items-center justify-center rounded-full border border-accent bg-accent px-6 text-sm font-semibold text-white transition-colors duration-200 ease-craft hover:bg-accentbright hover:text-white"
               >
-                Lihat Proyek
+                Lihat Portofolio
+              </a>
+              <a
+                href="#Contact"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-line px-6 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+              >
+                Hubungi Saya
               </a>
             </div>
 

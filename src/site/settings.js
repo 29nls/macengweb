@@ -66,18 +66,6 @@ export const DEFAULT_SETTINGS = {
         url: 'https://discord.com/users/879164703878807612',
       },
       {
-        name: 'Instagram',
-        label: 'Instagram',
-        handle: '@maceng',
-        url: 'https://discord.com/users/879164703878807612',
-      },
-      {
-        name: 'YouTube',
-        label: 'YouTube',
-        handle: '@maceng',
-        url: 'https://discord.com/users/879164703878807612',
-      },
-      {
         name: 'GitHub',
         label: 'GitHub',
         handle: '@Maceng',

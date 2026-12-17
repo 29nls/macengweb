@@ -1,11 +1,20 @@
 import { useNavigate, Link } from 'react-router-dom';
 import { Home, ArrowLeft } from 'lucide-react';
+import SeoHead from '../components/SeoHead';
 
 export default function NotFoundPage() {
   const navigate = useNavigate();
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
+    <>
+      <SeoHead
+        title="Halaman Tidak Ditemukan | Maceng"
+        description="Halaman yang Anda cari tidak tersedia di Maceng. Kembali ke beranda atau lihat portofolio."
+        canonical={null}
+        robots="noindex, follow"
+        jsonLd={null}
+      />
+      <main id="main-content" className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
       <div className="w-full max-w-xl border border-line bg-surface p-8 space-y-6 text-center">
         <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Error 404</p>
         <h1 className="text-3xl md:text-4xl font-medium tracking-tightest text-ink">
@@ -34,6 +43,7 @@ export default function NotFoundPage() {
           </Link>
         </div>
       </div>
-    </section>
+      </main>
+    </>
   );
 }

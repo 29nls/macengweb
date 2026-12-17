@@ -408,7 +408,24 @@ describe('Worker Integration Suite', () => {
     const cvHtml = await cvNoAccept.text()
     assert.match(cvHtml, /<title>CV \| Maceng, Front-End Web Developer<\/title>/)
     assert.match(cvHtml, /href="https:\/\/maceng\.my\.id\/cv"/)
-    assert.match(await spaRes.text(), /<div id="root"><\/div>/)
+    assert.match(await spaRes.text(), /id="cv-sheet"/)
+
+    const homeRes = await req('/')
+    assert.equal(homeRes.status, 200)
+    const homeHtml = await homeRes.text()
+    assert.match(homeHtml, /<h1[^>]*>Maceng, Front-End Web Developer<\/h1>/)
+    assert.match(homeHtml, /<form action="mailto:/)
+    assert.match(homeHtml, /"@type":"FAQPage"/)
+    assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff')
+    assert.match(homeRes.headers.get('content-security-policy') || '', /default-src 'self'/)
+
+    const privacyRes = await req('/privacy-policy')
+    assert.equal(privacyRes.status, 200)
+    assert.match(await privacyRes.text(), /<h1[^>]*>Kebijakan Privasi<\/h1>/)
+
+    const unknownRes = await req('/halaman-tidak-ada')
+    assert.equal(unknownRes.status, 404)
+    assert.match(await unknownRes.text(), /Halaman tidak ditemukan/)
 
     const missingAssetRes = await req('/assets/definitely-missing-bundle.js')
     assert.equal(missingAssetRes.status, 404)

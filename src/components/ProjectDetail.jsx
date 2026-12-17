@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -19,6 +18,9 @@ import { toSlug } from "../utils/slug";
 import { prepareProjects, isProjectPublished } from "../utils/projects";
 import { responsiveImageProps } from "../utils/imageUpload";
 import { api } from "../api";
+import SeoHead from "./SeoHead";
+import useSiteSettings from "../site/settingsStore";
+import { getPageMeta, TECH_NOTES } from "../site/seoMeta";
 
 const CACHE_KEY = "projects";
 
@@ -42,10 +44,10 @@ const enhanceProject = (project) => ({
 });
 
 const SectionLabel = ({ children }) => (
-  <p className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
+  <h2 className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
     <span className="h-px w-6 bg-line" aria-hidden="true" />
     {children}
-  </p>
+  </h2>
 );
 
 const TechBadge = ({ tech }) => (
@@ -137,10 +139,13 @@ const ProjectNotFound = ({ slug }) => {
 
   return (
     <>
-      <Helmet>
-        <title>Proyek Tidak Ditemukan | Maceng</title>
-        <meta name="robots" content="noindex, follow" />
-      </Helmet>
+      <SeoHead
+        title="Proyek Tidak Ditemukan | Maceng"
+        description="Tautan proyek tidak cocok dengan proyek yang sudah dipublikasikan di maceng.my.id."
+        canonical={null}
+        robots="noindex, follow"
+        jsonLd={null}
+      />
       <StatusScreen
         code="404"
         title="Proyek tidak ditemukan"
@@ -171,10 +176,13 @@ const ProjectNotFound = ({ slug }) => {
 
 const ProjectLoadError = ({ onRetry }) => (
   <>
-    <Helmet>
-      <title>Gagal Memuat Proyek | Maceng</title>
-      <meta name="robots" content="noindex, follow" />
-    </Helmet>
+    <SeoHead
+      title="Gagal Memuat Proyek | Maceng"
+      description="Data proyek gagal dimuat dari server maceng.my.id. Coba muat ulang halaman."
+      canonical={null}
+      robots="noindex, follow"
+      jsonLd={null}
+    />
     <StatusScreen
       code="Error"
       title="Gagal memuat proyek"
@@ -198,6 +206,7 @@ const ProjectLoadError = ({ onRetry }) => (
 const ProjectDetails = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const settings = useSiteSettings();
   const [project, setProject] = useState(null);
   const [status, setStatus] = useState("loading");
   const [reloadKey, setReloadKey] = useState(0);
@@ -258,49 +267,12 @@ const ProjectDetails = () => {
     );
   }
 
-  const projectUrl = `https://maceng.my.id/project/${toSlug(project.Title)}`;
-  const metaDescription = project.Description
-    ? project.Description.slice(0, 155)
-    : `Proyek ${project.Title} oleh Maceng, Front-End Web Developer.`;
-  const absoluteImg = project.Img
-    ? project.Img.startsWith("http")
-      ? project.Img
-      : `https://maceng.my.id${project.Img.startsWith("/") ? "" : "/"}${project.Img}`
-    : "https://maceng.my.id/Meta.jpg";
-  const structuredData = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: project.Title,
-    description: project.Description || "",
-    url: projectUrl,
-    image: absoluteImg,
-    keywords: project.TechStack,
-    author: {
-      "@type": "Person",
-      name: "Maceng",
-      url: "https://maceng.my.id",
-    },
-  });
+  const meta = getPageMeta("project", { settings, project });
   const hasCaseStudy = Boolean(project.Problem || project.Role || project.Impact);
 
   return (
     <>
-      <Helmet>
-        <title>{project.Title} | Maceng</title>
-        <meta name="description" content={metaDescription} />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={projectUrl} />
-        <meta property="og:title" content={`${project.Title} | Maceng`} />
-        <meta property="og:description" content={metaDescription} />
-        <meta property="og:url" content={projectUrl} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={absoluteImg} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${project.Title} | Maceng`} />
-        <meta name="twitter:description" content={metaDescription} />
-        <meta name="twitter:image" content={absoluteImg} />
-        <script type="application/ld+json">{structuredData}</script>
-      </Helmet>
+      <SeoHead {...meta} siteName={settings.brand.siteName} />
 
       <div className="min-h-screen bg-surface px-[3%] lg:px-[14%]">
         <div className="py-10 md:py-16 space-y-10">
@@ -381,6 +353,19 @@ const ProjectDetails = () => {
                   <p className="text-sm text-quiet">Belum ada teknologi yang dicatat.</p>
                 )}
               </div>
+
+              {project.TechStack.filter((tech) => TECH_NOTES[tech]).length > 0 && (
+                <div className="space-y-3">
+                  <SectionLabel>Catatan Teknologi</SectionLabel>
+                  <ul className="space-y-1 text-sm leading-relaxed text-muted">
+                    {project.TechStack.filter((tech) => TECH_NOTES[tech]).map((tech) => (
+                      <li key={tech}>
+                        <span className="text-ink">{tech}</span>: {TECH_NOTES[tech]}.
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             <div className="space-y-8">

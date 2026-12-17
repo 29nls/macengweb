@@ -1,0 +1,25 @@
+# Maceng
+
+> Maceng adalah Front-End Web Developer dan mahasiswa Teknik Informatika yang membangun antarmuka web dengan React, Vite, Tailwind CSS, Hono, dan Cloudflare Workers.
+
+Maceng membuat landing page, portofolio, aplikasi web satu halaman, dashboard admin, serta REST API di Cloudflare Workers dengan D1 dan R2. Situs ini adalah portofolio pribadi yang memuat profil singkat, CV, proyek, sertifikat, dan formulir kontak.
+
+## Halaman utama
+
+- [Beranda](https://maceng.my.id/): profil singkat, layanan, teknologi, proyek, FAQ, dan kontak.
+- [Tentang](https://maceng.my.id/about): latar belakang, pendidikan, pengalaman, dan keahlian teknis.
+- [CV](https://maceng.my.id/cv): curriculum vitae, keahlian, pengalaman, pendidikan, dan proyek pilihan.
+- [Website Portfolio Maceng](https://maceng.my.id/project/website-portfolio-maceng): studi kasus proyek portofolio ini.
+- [Kebijakan Privasi](https://maceng.my.id/privacy-policy): data yang dikumpulkan dan cara penggunaannya.
+- [Syarat dan Ketentuan](https://maceng.my.id/terms-of-service): ketentuan penggunaan situs.
+- [Sitemap](https://maceng.my.id/sitemap.xml)
+
+## Kontak
+
+- Email: ekizulfarrachman@gmail.com
+- GitHub: https://github.com/29nls
+- Discord: https://discord.com/users/879164703878807612
+
+## Penggunaan konten
+
+Konten boleh dibaca dan dirujuk dengan tautan ke sumber aslinya. Kutipan singkat harus menyebut Maceng dan maceng.my.id. Untuk penggunaan ulang skala besar, hubungi pemilik melalui email.

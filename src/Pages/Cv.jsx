@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Printer, ExternalLink, Globe, Code2, Award, Briefcase, GraduationCap } from "lucide-react";
 import { api } from "../api";
 import { prepareProjects } from "../utils/projects";
 import { toSlug } from "../utils/slug";
 import useSiteSettings from "../site/settingsStore";
+import SeoHead from "../components/SeoHead";
+import Footer from "../components/Footer";
+import { getPageMeta } from "../site/seoMeta";
 
 const SectionLabel = ({ children }) => (
   <h2 className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
@@ -17,6 +19,7 @@ const SectionLabel = ({ children }) => (
 export default function CvPage() {
   const settings = useSiteSettings();
   const cv = settings.cv;
+  const meta = useMemo(() => getPageMeta("cv", { settings }), [settings]);
   const [projects, setProjects] = useState([]);
   const [certCount, setCertCount] = useState(0);
 
@@ -58,14 +61,7 @@ export default function CvPage() {
 
   return (
     <>
-      <Helmet>
-        <title>CV | {settings.brand.siteName}, Front-End Web Developer</title>
-        <meta
-          name="description"
-          content={`Curriculum Vitae ${settings.brand.siteName}, Front-End Web Developer dan mahasiswa Teknik Informatika.`}
-        />
-        <link rel="canonical" href="https://maceng.my.id/cv" />
-      </Helmet>
+      <SeoHead {...meta} siteName={settings.brand.siteName} />
 
       <div className="min-h-screen bg-surface px-[3%] py-10 lg:px-[14%]">
         <div className="mx-auto max-w-4xl space-y-6">
@@ -101,7 +97,8 @@ export default function CvPage() {
             </div>
           </div>
 
-          <main id="cv-sheet" className="space-y-8 border border-line bg-surface p-6 sm:p-10">
+          <main id="main-content">
+            <div id="cv-sheet" className="space-y-8 border border-line bg-surface p-6 sm:p-10">
             <header className="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
               <div>
                 <h1 className="text-3xl font-medium tracking-tightest text-ink sm:text-4xl">
@@ -121,6 +118,22 @@ export default function CvPage() {
               <section className="space-y-3">
                 <SectionLabel>Profil</SectionLabel>
                 <p className="text-sm leading-relaxed text-muted">{cv.summary}</p>
+                {settings.about?.summary && (
+                  <p className="text-sm leading-relaxed text-muted">{settings.about.summary}</p>
+                )}
+                {settings.about?.quote && (
+                  <blockquote className="border-l border-accent pl-4 text-sm italic text-muted">
+                    {settings.about.quote}
+                  </blockquote>
+                )}
+                <p className="text-sm leading-relaxed text-muted">
+                  Fokus kerja: antarmuka React, dashboard admin, REST API, serta optimasi metadata dan aksesibilitas.
+                </p>
+                {settings.techstack?.items?.length > 0 && (
+                  <p className="text-sm leading-relaxed text-muted">
+                    Bahasa yang dipakai di repositori publik: {settings.techstack.items.map((item) => item.label).join(", ")}.
+                  </p>
+                )}
               </section>
             )}
 
@@ -246,9 +259,11 @@ export default function CvPage() {
                 </div>
               )}
             </section>
+            </div>
           </main>
         </div>
       </div>
+      <Footer />
     </>
   );
 }

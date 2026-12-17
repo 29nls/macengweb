@@ -53,7 +53,7 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
+    <main id="main-content" className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
       <div className="w-full max-w-sm border border-line bg-surface p-8 space-y-6">
         <div className="space-y-2">
           <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Admin</p>
@@ -145,6 +145,6 @@ export default function Login() {
           </button>
         </form>
       </div>
-    </div>
+    </main>
   )
 }

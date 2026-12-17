@@ -25,12 +25,17 @@ const Navbar = () => {
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [isOpen]);
 
+    // Di halaman lain (mis. /about, /cv) target #ID tidak ada, jadi tautan
+    // diarahkan kembali ke beranda alih-alih berhenti diam.
     const scrollToSection = (e, href) => {
         e.preventDefault();
         const section = document.querySelector(href);
         if (section) {
             const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        } else if (window.location.pathname !== "/") {
+            window.location.assign(`/${href}`);
+            return;
         }
         setIsOpen(false);
     };
