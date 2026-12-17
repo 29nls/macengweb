@@ -433,7 +433,7 @@ export const renderCvFallback = ({ settings = {}, projects = [], certificates = 
           <h1 class="text-3xl font-medium tracking-tightest text-ink sm:text-4xl">${esc(siteName)}</h1>
           <p class="mt-1 text-sm text-muted">Front-End Web Developer, Teknik Informatika</p>
         </div>
-        <p class="text-xs text-muted"><a class="${linkClass}" href="https://maceng.my.id">maceng.my.id</a></p>
+        <p class="text-xs text-muted"><a class="${linkClass}" href="https://maceng.my.id">maceng.my.id</a>${cv.archiveUrl ? ` / <a class="${linkClass}" href="${esc(cv.archiveUrl)}" target="_blank" rel="noopener noreferrer">Arsip Sertifikat</a>` : ''}</p>
       </header>
       <section class="space-y-3">
         <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Profil</h2>
