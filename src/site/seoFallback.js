@@ -611,7 +611,7 @@ export const renderPrivacyContent = ({ settings = {} } = {}) => {
           <li>Data teknis seperti alamat IP dan informasi permintaan yang digunakan untuk rate limit, verifikasi keamanan, dan pencegahan penyalahgunaan.</li>
           <li>Token sesi admin yang disimpan di localStorage browser hanya setelah login dan dipakai untuk mengakses dashboard.</li>
           <li>Cache data publik seperti daftar proyek dan sertifikat disimpan di localStorage browser untuk mempercepat tampilan.</li>
-          <li>Situs ini tidak memasang cookie iklan dan tidak memakai alat analitik pihak ketiga.</li>
+          <li>Situs ini tidak memasang cookie iklan. Statistik trafik agregat dikumpulkan oleh Cloudflare Web Analytics tanpa cookie.</li>
         </ul>
       </div>
       <div class="space-y-3">
@@ -632,6 +632,7 @@ export const renderPrivacyContent = ({ settings = {} } = {}) => {
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Layanan pihak ketiga</h2>
         <ul class="list-disc space-y-2 pl-5">
           <li>Cloudflare untuk hosting, basis data D1, penyimpanan gambar R2, dan verifikasi Turnstile. Permintaan dan challenge Turnstile diproses oleh Cloudflare.</li>
+          <li>Cloudflare Web Analytics untuk statistik trafik agregat tanpa cookie.</li>
           <li>FormSubmit untuk mengirim isi formulir kontak ke email tujuan.</li>
           <li>Discord webhook sebagai cadangan notifikasi bila email formulir gagal terkirim.</li>
         </ul>
