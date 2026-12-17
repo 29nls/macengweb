@@ -94,8 +94,8 @@ export default function TurnstileWidget({ onVerify, onStatus, resetKey = 0 }) {
 
     const timeout = setTimeout(() => {
       if (cancelled || solved) return
-      report('failed')
-      onVerifyRef.current?.('')
+      // Widget tetap terpasang: pengguna mungkin masih perlu menyelesaikan tantangan.
+      report('stalled')
     }, VERIFY_TIMEOUT_MS)
 
     return () => {
@@ -140,5 +140,23 @@ export default function TurnstileWidget({ onVerify, onStatus, resetKey = 0 }) {
     )
   }
 
-  return <div ref={containerRef} className="min-h-[65px] flex justify-center" />
+  return (
+    <div className="space-y-2">
+      <div ref={containerRef} className="min-h-[65px] flex justify-center" />
+      {state === 'stalled' && (
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs leading-relaxed text-quiet">
+          <p role="status">
+            Verifikasi belum selesai. Selesaikan tantangan di atas atau muat ulang verifikasi.
+          </p>
+          <button
+            type="button"
+            onClick={() => setAttempt((n) => n + 1)}
+            className="inline-flex h-11 shrink-0 items-center border border-line px-3 text-xs text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+          >
+            Muat ulang verifikasi
+          </button>
+        </div>
+      )}
+    </div>
+  )
 }

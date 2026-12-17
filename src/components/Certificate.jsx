@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { X, Maximize2 } from "lucide-react";
 import { responsiveImageProps } from "../utils/imageUpload";
 
@@ -40,7 +41,7 @@ const Certificate = ({ ImgSertif }) => {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Lihat sertifikat"
-        className="group relative block w-full overflow-hidden border border-line transition-colors duration-200 ease-craft hover:border-ink/40 cursor-pointer"
+        className="group relative block w-full overflow-hidden rounded-panel border border-line bg-surface-deep transition-colors duration-200 ease-craft hover:border-ink/40 cursor-pointer"
       >
         <img
           {...imgProps}
@@ -50,7 +51,7 @@ const Certificate = ({ ImgSertif }) => {
           width={1280}
           height={920}
           onError={() => setImgOk(false)}
-          className="w-full aspect-[16/11.5] object-cover"
+          className="w-full aspect-[16/11.5] object-contain"
         />
 
         <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface-deep/85 text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100">
@@ -59,7 +60,7 @@ const Certificate = ({ ImgSertif }) => {
         </span>
       </button>
 
-      {open && (
+      {open && createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -89,7 +90,8 @@ const Certificate = ({ ImgSertif }) => {
               className="block max-w-full max-h-[90vh] mx-auto object-contain border border-line"
             />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

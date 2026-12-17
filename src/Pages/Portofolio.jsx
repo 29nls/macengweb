@@ -58,11 +58,7 @@ export default function FullWidthTabs() {
   const initialItems = isMobile ? 4 : 6;
 
   const fetchData = useCallback(async () => {
-    setStatus((prev) =>
-      prev === "error" || (projects.length === 0 && certificates.length === 0)
-        ? "idle"
-        : prev,
-    );
+    setStatus((prev) => (prev === "error" ? "idle" : prev));
     try {
       const [projectsData, certificatesData] = await Promise.all([
         api.get("/api/projects"),
@@ -83,7 +79,7 @@ export default function FullWidthTabs() {
       console.error("Error fetching data from API:", error.message);
       setStatus("error");
     }
-  }, [projects.length, certificates.length]);
+  }, []);
 
   useEffect(() => {
     const cachedProjects = localStorage.getItem("projects");
@@ -225,7 +221,13 @@ export default function FullWidthTabs() {
               )}
               {certificates.length > 0 && (
                 <>
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <div
+                    className={
+                      displayedCertificates.length === 1
+                        ? "max-w-md"
+                        : "grid grid-cols-1 gap-4 md:grid-cols-3"
+                    }
+                  >
                     {displayedCertificates.map((certificate) => (
                       <Certificate key={certificate.id} ImgSertif={certificate.Img} />
                     ))}

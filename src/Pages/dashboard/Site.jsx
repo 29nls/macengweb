@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Plus, RotateCcw, Save, Trash2, Upload } from "lucide-react";
 import { api } from "../../api";
 import { mergeSettings } from "../../site/settings";
-import { applySiteSettings, replaceSiteSettings } from "../../site/settingsStore";
+import { applySiteSettings, ensureSiteSettings } from "../../site/settingsStore";
 import { uploadImage } from "../../utils/uploadImage";
 import { InputField, TextAreaField } from "../../components/ui/Field";
 
@@ -172,10 +172,8 @@ export default function Site() {
     setStatus("loading");
     setError("");
     try {
-      const data = await api.get("/api/settings");
-      const merged = normalizeDraft(mergeSettings(data));
-      setDraft(merged);
-      replaceSiteSettings(merged);
+      const data = await ensureSiteSettings();
+      setDraft(normalizeDraft(mergeSettings(data)));
       setStatus("ready");
     } catch (err) {
       setError(err.message);

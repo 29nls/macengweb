@@ -35,14 +35,18 @@ const refreshFromCache = () => {
   emit()
 }
 
+let loaded = false
+
 // Satu request untuk seluruh halaman, bukan satu per komponen.
 const load = () => {
   if (inflight) return inflight
   inflight = api
     .get('/api/settings')
-    .then((data) => setSnapshot(mergeSettings(data)))
-    .catch(() => {
-      // Offline atau server mati: cache dan nilai bawaan tetap tampil.
+    .then((data) => {
+      const merged = mergeSettings(data)
+      loaded = true
+      setSnapshot(merged)
+      return merged
     })
     .finally(() => {
       inflight = null
@@ -50,12 +54,19 @@ const load = () => {
   return inflight
 }
 
+export const ensureSiteSettings = () => {
+  if (loaded) return Promise.resolve(snapshot)
+  return load()
+}
+
 const subscribe = (listener) => {
   listeners.add(listener)
   if (listeners.size === 1) {
     window.addEventListener('siteSettingsUpdated', refreshFromCache)
     window.addEventListener('storage', refreshFromCache)
-    load()
+    ensureSiteSettings().catch(() => {
+      // Offline atau server mati: cache dan nilai bawaan tetap tampil.
+    })
   }
   return () => {
     listeners.delete(listener)
@@ -72,9 +83,6 @@ export const applySiteSettings = (group, value) => {
   setSnapshot({ ...snapshot, [group]: value })
 }
 
-export const replaceSiteSettings = (next) => {
-  setSnapshot(mergeSettings(next))
-}
 
 export default function useSiteSettings() {
   return useSyncExternalStore(subscribe, getSnapshot)
