@@ -21,6 +21,7 @@ import { api } from "../api";
 import SeoHead from "./SeoHead";
 import useSiteSettings from "../site/settingsStore";
 import { getPageMeta, TECH_NOTES } from "../site/seoMeta";
+import { HOME_SERVICES, PROJECT_CTA } from "../site/homeContent";
 
 const CACHE_KEY = "projects";
 
@@ -431,6 +432,37 @@ const ProjectDetails = () => {
               </div>
             </div>
           </div>
+
+          <section className="space-y-6 border-t border-line pt-10">
+            <div className="space-y-3">
+              <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
+                <span className="h-px w-6 bg-line" aria-hidden="true" />
+                {PROJECT_CTA.label}
+              </p>
+              <h2 className="font-display text-2xl font-black uppercase leading-heading tracking-tighter text-ink md:text-[32px]">
+                {PROJECT_CTA.title}
+              </h2>
+              <p className="max-w-2xl text-base leading-relaxed text-muted">{PROJECT_CTA.intro}</p>
+            </div>
+            <ul className="grid gap-3 text-sm leading-relaxed text-muted sm:grid-cols-2">
+              {HOME_SERVICES.items.map((item) => (
+                <li key={item} className="border border-line bg-surface-deep p-4">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3">
+              <a href="/#Contact" className={actionPrimary}>
+                Hubungi saya
+              </a>
+              <a href="/cv" className={actionSecondary}>
+                Lihat CV
+              </a>
+              <Link to="/about" className={actionSecondary}>
+                Tentang saya
+              </Link>
+            </div>
+          </section>
         </div>
       </div>
     </>

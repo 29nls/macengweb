@@ -7,6 +7,7 @@ import { toSlug } from "../utils/slug";
 import useSiteSettings from "../site/settingsStore";
 import SeoHead from "../components/SeoHead";
 import Footer from "../components/Footer";
+import SocialLinks from "../components/SocialLinks";
 import { getPageMeta } from "../site/seoMeta";
 
 const SectionLabel = ({ children }) => (
@@ -15,6 +16,12 @@ const SectionLabel = ({ children }) => (
     {children}
   </h2>
 );
+
+const actionPrimary =
+  "inline-flex h-11 items-center justify-center border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white";
+
+const actionSecondary =
+  "inline-flex h-11 items-center justify-center border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink";
 
 export default function CvPage() {
   const settings = useSiteSettings();
@@ -58,6 +65,7 @@ export default function CvPage() {
   const experience = cv.experience || {};
   const education = cv.education || {};
   const bullets = Array.isArray(experience.bullets) ? experience.bullets : [];
+  const contactEmail = settings.connect?.contactEmail;
 
   return (
     <>
@@ -117,6 +125,9 @@ export default function CvPage() {
             {cv.summary && (
               <section className="space-y-3">
                 <SectionLabel>Profil</SectionLabel>
+                {settings.about?.heading && (
+                  <p className="text-sm font-medium text-ink">{settings.about.heading}</p>
+                )}
                 <p className="text-sm leading-relaxed text-muted">{cv.summary}</p>
                 {settings.about?.summary && (
                   <p className="text-sm leading-relaxed text-muted">{settings.about.summary}</p>
@@ -258,6 +269,46 @@ export default function CvPage() {
                   })}
                 </div>
               )}
+            </section>
+
+            <section className="space-y-3 border-t border-line pt-6">
+              <SectionLabel>Kontak</SectionLabel>
+              {contactEmail && (
+                <p className="text-sm leading-relaxed text-muted">
+                  Email:{" "}
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-accentbright"
+                  >
+                    {contactEmail}
+                  </a>
+                  . Portofolio:{" "}
+                  <a
+                    href="https://maceng.my.id"
+                    className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-accentbright"
+                  >
+                    maceng.my.id
+                  </a>
+                  .
+                </p>
+              )}
+              {cv.archiveUrl && (
+                <p className="text-sm leading-relaxed text-muted">
+                  Arsip sertifikat kursus tersimpan di Google Drive dan dapat dibuka melalui tautan Arsip Sertifikat di bagian atas halaman ini.
+                </p>
+              )}
+              <p className="text-sm leading-relaxed text-muted">
+                Halaman ini dapat dicetak atau disimpan sebagai PDF melalui tombol Cetak / Simpan PDF.
+              </p>
+              <SocialLinks links={settings.connect?.links} />
+              <div className="flex flex-wrap gap-3 print:hidden">
+                <Link to="/" className={actionSecondary}>
+                  Kembali ke beranda
+                </Link>
+                <a href="/#Contact" className={actionPrimary}>
+                  Hubungi saya
+                </a>
+              </div>
             </section>
             </div>
           </main>

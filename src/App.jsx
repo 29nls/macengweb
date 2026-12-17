@@ -7,6 +7,7 @@ import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
+import { ProcessSection, ServicesSection, StandardsSection } from "./components/HomeSections";
 import useSiteSettings from "./site/settingsStore";
 
 const Login = lazy(() => import("./Pages/Login"));
@@ -27,8 +28,11 @@ const LandingPage = () => (
     <main id="main-content">
       <Home />
       <About />
+      <ServicesSection />
       <Suspense fallback={<div className="h-40 bg-surface" />}>
         <Portofolio />
+        <ProcessSection />
+        <StandardsSection />
         <Faq />
         <ContactPage />
       </Suspense>

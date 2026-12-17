@@ -1,6 +1,7 @@
 // Static, crawlable HTML rendered into #root for crawlers and browsers before
 // React mounts. The client app replaces this content on hydration.
 import { DEFAULT_EMAIL, FAQ_ITEMS, SITE_URL, TECH_NOTES, validSocialLinks } from './seoMeta.js'
+import { HOME_PROCESS, HOME_SERVICES, HOME_STANDARDS, PROJECT_CTA } from './homeContent.js'
 import { toSlug } from '../utils/slug.js'
 
 export const esc = (value) =>
@@ -148,16 +149,11 @@ const aboutSectionHtml = (settings) => {
 }
 
 const servicesSectionHtml = () => sectionShell(
-  'Layanan',
-  `${sectionHeading('Layanan', 'Layanan yang saya kerjakan')}
-  <p class="max-w-3xl text-base leading-relaxed text-muted">Saya membantu mengubah kebutuhan menjadi antarmuka web yang jelas, cepat, dan mudah dirawat. Ruang lingkup kerja yang biasa saya tangani:</p>
+  HOME_SERVICES.id,
+  `${sectionHeading(HOME_SERVICES.label, HOME_SERVICES.title)}
+  <p class="max-w-3xl text-base leading-relaxed text-muted">${esc(HOME_SERVICES.intro)}</p>
   <ul class="grid gap-3 text-sm leading-relaxed text-muted sm:grid-cols-2">
-    <li class="border border-line bg-surface-deep p-4">Landing page dan portofolio pribadi yang responsif dengan React, Vite, dan Tailwind CSS.</li>
-    <li class="border border-line bg-surface-deep p-4">Aplikasi web satu halaman atau SPA dengan routing, formulir, dan pengelolaan state yang jelas.</li>
-    <li class="border border-line bg-surface-deep p-4">Dashboard admin dan CMS untuk mengelola konten, unggahan gambar, serta moderasi komentar.</li>
-    <li class="border border-line bg-surface-deep p-4">REST API di Cloudflare Workers dengan basis data D1 dan penyimpanan gambar R2.</li>
-    <li class="border border-line bg-surface-deep p-4">Optimasi metadata SEO, structured data, dan pengujian otomatis sebelum rilis.</li>
-    <li class="border border-line bg-surface-deep p-4">Integrasi verifikasi Turnstile, rate limit, dan relay formulir kontak yang aman.</li>
+    ${HOME_SERVICES.items.map((item) => `<li class="border border-line bg-surface-deep p-4">${esc(item)}</li>`).join('\n    ')}
   </ul>`,
 )
 
@@ -235,29 +231,42 @@ const certificatesNoteHtml = (certificates) => {
 }
 
 const processSectionHtml = () => sectionShell(
-  'Proses',
-  `${sectionHeading('Proses', 'Cara saya bekerja')}
+  HOME_PROCESS.id,
+  `${sectionHeading(HOME_PROCESS.label, HOME_PROCESS.title)}
   <ol class="space-y-3 text-base leading-relaxed text-muted">
-    <li><strong class="text-ink">1. Diskusi kebutuhan.</strong> Saya memahami tujuan, audiens, isi halaman, dan batasan teknis sebelum menulis kode.</li>
-    <li><strong class="text-ink">2. Rancang struktur.</strong> Informasi disusun menjadi bagian yang jelas, dengan hierarki heading, navigasi, dan jalur menuju kontak.</li>
-    <li><strong class="text-ink">3. Implementasi.</strong> Antarmuka dibangun dengan React, Vite, dan Tailwind CSS, lalu dihubungkan ke API Hono di Cloudflare Workers.</li>
-    <li><strong class="text-ink">4. Uji dan tinjau.</strong> Saya memeriksa tampilan desktop dan ponsel, aksesibilitas keyboard, metadata SEO, serta perilaku formulir.</li>
-    <li><strong class="text-ink">5. Rilis dan dokumentasi.</strong> Perubahan dideploy, lalu dicek langsung di domain produksi agar hasilnya sesuai dengan build lokal.</li>
+    ${HOME_PROCESS.steps
+      .map(
+        (step, index) =>
+          `<li><strong class="text-ink">${index + 1}. ${esc(step.title)}.</strong> ${esc(step.body)}</li>`,
+      )
+      .join('\n    ')}
   </ol>`,
 )
 
 const standardsSectionHtml = () => sectionShell(
-  'Standar',
-  `${sectionHeading('Standar', 'Standar yang saya terapkan')}
+  HOME_STANDARDS.id,
+  `${sectionHeading(HOME_STANDARDS.label, HOME_STANDARDS.title)}
   <ul class="grid gap-3 text-base leading-relaxed text-muted sm:grid-cols-2">
-    <li class="border border-line bg-surface-deep p-4">Markup semantik dengan heading berurutan, landmark, dan tautan lewati ke konten utama.</li>
-    <li class="border border-line bg-surface-deep p-4">Kontras warna WCAG AA, fokus keyboard yang terlihat, dan dukungan prefers-reduced-motion.</li>
-    <li class="border border-line bg-surface-deep p-4">Gambar dengan dimensi eksplisit dan lazy loading di bawah fold untuk mengurangi pergeseran layout.</li>
-    <li class="border border-line bg-surface-deep p-4">Metadata halaman, canonical, Open Graph, dan JSON-LD yang sesuai dengan konten terlihat.</li>
-    <li class="border border-line bg-surface-deep p-4">Pengujian otomatis dan build yang direproduksi sebelum perubahan dideploy.</li>
-    <li class="border border-line bg-surface-deep p-4">Formulir dengan label terlihat, honeypot, verifikasi Turnstile, dan rate limit di sisi server.</li>
+    ${HOME_STANDARDS.items.map((item) => `<li class="border border-line bg-surface-deep p-4">${esc(item)}</li>`).join('\n    ')}
   </ul>`,
 )
+
+const projectCtaSectionHtml = () => `
+      <section class="space-y-6 border-t border-line pt-10">
+        <div class="space-y-3">
+          <p class="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet"><span class="h-px w-6 bg-line" aria-hidden="true"></span>${esc(PROJECT_CTA.label)}</p>
+          <h2 class="font-display text-2xl font-black uppercase leading-heading tracking-tighter text-ink md:text-[32px]">${esc(PROJECT_CTA.title)}</h2>
+          <p class="max-w-2xl text-base leading-relaxed text-muted">${esc(PROJECT_CTA.intro)}</p>
+        </div>
+        <ul class="grid gap-3 text-sm leading-relaxed text-muted sm:grid-cols-2">
+          ${HOME_SERVICES.items.map((item) => `<li class="border border-line bg-surface-deep p-4">${esc(item)}</li>`).join('\n          ')}
+        </ul>
+        <div class="flex flex-wrap gap-3">
+          <a class="${primaryAction}" href="/#Contact">Hubungi saya</a>
+          <a class="${secondaryAction}" href="/cv">Lihat CV</a>
+          <a class="${secondaryAction}" href="/about">Tentang saya</a>
+        </div>
+      </section>`
 
 const faqSectionHtml = () => sectionShell(
   'FAQ',
@@ -437,6 +446,7 @@ export const renderCvFallback = ({ settings = {}, projects = [], certificates = 
       </header>
       <section class="space-y-3">
         <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Profil</h2>
+        ${settings.about?.heading ? `<p class="text-sm font-medium text-ink">${esc(settings.about.heading)}</p>` : ''}
         <p class="text-sm leading-relaxed text-muted">${esc(cv.summary || settings.about?.summary || '')}</p>
         ${settings.about?.summary ? `<p class="text-sm leading-relaxed text-muted">${esc(settings.about.summary)}</p>` : ''}
         ${settings.about?.quote ? `<blockquote class="border-l border-accent pl-4 text-sm italic text-muted">${esc(settings.about.quote)}</blockquote>` : ''}
@@ -495,6 +505,8 @@ export const renderCvFallback = ({ settings = {}, projects = [], certificates = 
       <section class="space-y-3 border-t border-line pt-6">
         <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Kontak</h2>
         <p class="text-sm leading-relaxed text-muted">Email: <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a>. Portofolio: <a class="${linkClass}" href="/">${esc(SITE_URL.replace('https://', ''))}</a>.</p>
+        ${cv.archiveUrl ? `<p class="text-sm leading-relaxed text-muted">Arsip sertifikat kursus tersimpan di Google Drive dan dapat dibuka melalui tautan Arsip Sertifikat di bagian atas halaman ini.</p>` : ''}
+        <p class="text-sm leading-relaxed text-muted">Halaman ini dapat dicetak atau disimpan sebagai PDF melalui tombol Cetak / Simpan PDF.</p>
         ${socialLinksHtml(settings)}
         <div class="flex flex-wrap gap-3">
           <a class="${secondaryAction}" href="/">Kembali ke beranda</a>
@@ -574,6 +586,7 @@ export const renderProjectFallback = ({ project, settings = {}, projects = [] } 
           }
         </div>
       </div>
+      ${projectCtaSectionHtml()}
       ${
         others.length
           ? `<section class="space-y-3 border-t border-line pt-8">
