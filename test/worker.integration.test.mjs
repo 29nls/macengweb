@@ -417,7 +417,13 @@ describe('Worker Integration Suite', () => {
     assert.match(homeHtml, /<form action="mailto:/)
     assert.match(homeHtml, /"@type":"FAQPage"/)
     assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff')
-    assert.match(homeRes.headers.get('content-security-policy') || '', /default-src 'self'/)
+    const csp = homeRes.headers.get('content-security-policy') || ''
+    assert.match(csp, /default-src 'self'/)
+    assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/)
+    assert.match(csp, /script-src[^;]*'nonce-[^']+'/)
+    assert.match(homeHtml, /<a class="sr-only[^"]*" href="#main-content">Lewati ke konten utama<\/a>/)
+    assert.match(homeHtml, /aria-label="GitHub, @Maceng" href="https:\/\/github\.com\/29nls"/)
+    assert.match(homeHtml, /aria-label="Discord, Let&#39;s connect" href="https:\/\/discord\.com\/users\/879164703878807612"/)
 
     const privacyRes = await req('/privacy-policy')
     assert.equal(privacyRes.status, 200)

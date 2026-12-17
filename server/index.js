@@ -21,7 +21,7 @@ import {
   renderProjectFallback,
   renderTermsFallback,
 } from '../src/site/seoFallback.js'
-import { withSecurityHeaders } from '../src/site/securityHeaders.js'
+import { createNonce, withSecurityHeaders } from '../src/site/securityHeaders.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const dataDir = path.join(__dirname, 'data')
@@ -105,17 +105,19 @@ const MAX_THUMB_BYTES = 2 * 1024 * 1024
 const app = new Hono()
 app.use('*', cors())
 app.use('*', async (c, next) => {
+  const nonce = createNonce()
+  c.set('cspNonce', nonce)
   const url = new URL(c.req.url)
   const isBareDomain = url.hostname === 'maceng.my.id'
   if (url.hostname === 'www.maceng.my.id' || (url.protocol === 'http:' && isBareDomain)) {
     url.protocol = 'https:'
     url.hostname = 'maceng.my.id'
     url.port = ''
-    return withSecurityHeaders(c.redirect(url.toString(), 301))
+    return withSecurityHeaders(c.redirect(url.toString(), 301), nonce)
   }
   await next()
   if (c.res) {
-    const secured = withSecurityHeaders(c.res)
+    const secured = withSecurityHeaders(c.res, c.get('cspNonce'))
     if (secured !== c.res) c.res = secured
   }
 })
@@ -718,6 +720,7 @@ const readPageData = (withComments = false) => ({
 const setAttr = (html, pattern, value) => html.replace(pattern, `$1${esc(value)}$2`)
 
 const renderShellHtml = (c, { meta, body = '', status = 200 }) => {
+  const nonce = c.get('cspNonce')
   let html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8')
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title || 'Maceng')}</title>`)
   html = setAttr(html, /(<meta name="description" content=")[^"]*(")/, meta.description || '')
@@ -744,6 +747,12 @@ const renderShellHtml = (c, { meta, body = '', status = 200 }) => {
     )
   } else {
     html = html.replace(/\s*<script type="application\/ld\+json"[\s\S]*?<\/script>/, '')
+  }
+  if (nonce) {
+    html = html.replace(
+      /<script type="module"(?![^>]*\snonce=)/g,
+      (match) => `${match} nonce="${nonce}"`,
+    )
   }
   html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
   return c.html(html, status)

@@ -16,23 +16,25 @@ import {
   renderProjectFallback,
   renderTermsFallback,
 } from '../src/site/seoFallback.js'
-import { withSecurityHeaders } from '../src/site/securityHeaders.js'
+import { createNonce, withSecurityHeaders } from '../src/site/securityHeaders.js'
 
 const app = new Hono()
 
 // www dan http -> https apex, 301, path dan query tetap dipertahankan.
 app.use('*', async (c, next) => {
+  const nonce = createNonce()
+  c.set('cspNonce', nonce)
   const url = new URL(c.req.url)
   const isBareDomain = url.hostname === 'maceng.my.id'
   if (url.hostname === 'www.maceng.my.id' || (url.protocol === 'http:' && isBareDomain)) {
     url.protocol = 'https:'
     url.hostname = 'maceng.my.id'
     url.port = ''
-    return withSecurityHeaders(c.redirect(url.toString(), 301))
+    return withSecurityHeaders(c.redirect(url.toString(), 301), nonce)
   }
   await next()
   if (c.res) {
-    const secured = withSecurityHeaders(c.res)
+    const secured = withSecurityHeaders(c.res, c.get('cspNonce'))
     if (secured !== c.res) c.res = secured
   }
 })
@@ -280,6 +282,7 @@ const loadPageData = async (db, { comments = false } = {}) => {
 }
 
 const rewriteShell = async (c, { meta, html = '', status = 200 }) => {
+  const nonce = c.get('cspNonce')
   const indexReq = new Request(new URL('/', c.req.url), c.req.raw)
   const assetRes = await c.env.ASSETS.fetch(indexReq)
   const setMeta = (attribute, value) => ({
@@ -314,6 +317,11 @@ const rewriteShell = async (c, { meta, html = '', status = 200 }) => {
         } else {
           el.remove()
         }
+      },
+    })
+    .on('script[src]', {
+      element(el) {
+        if (nonce) el.setAttribute('nonce', nonce)
       },
     })
     .on('#root', {

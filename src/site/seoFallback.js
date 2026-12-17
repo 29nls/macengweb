@@ -73,11 +73,12 @@ const socialLinksHtml = (settings) => {
   const email = emailOf(settings)
   const items = links.map((link) => {
     const label = link.label || link.name
-    return `<li><a class="${linkClass}" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`
+    const accessibleLabel = link.handle ? `${label}, ${link.handle}` : label
+    return `<li><a class="inline-flex min-h-11 min-w-11 items-center ${linkClass}" aria-label="${esc(accessibleLabel)}" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`
   })
   if (email) {
     items.push(
-      `<li><a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a></li>`,
+      `<li><a class="inline-flex min-h-11 min-w-11 items-center ${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a></li>`,
     )
   }
   return items.length ? `<ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">${items.join('')}</ul>` : ''
@@ -688,12 +689,21 @@ export const renderTermsContent = ({ settings = {} } = {}) => {
         <p>Kecuali dinyatakan lain, teks, gambar, kode antarmuka, dan desain situs ini milik ${esc(siteName)}. Anda boleh membaca dan membagikan tautan halaman untuk keperluan rujukan. Anda tidak boleh menyalin seluruh situs atau mengklaim karya orang lain sebagai milik Anda.</p>
       </div>
       <div class="space-y-3">
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Akses dan ketersediaan situs</h2>
+        <p>Situs ini disediakan untuk keperluan portofolio dan dapat berubah sewaktu-waktu. Saya dapat menambah, mengubah, atau menghapus halaman, proyek, dan fitur tanpa pemberitahuan sebelumnya. Saya tidak menjamin situs selalu tersedia tanpa gangguan karena pemeliharaan, pembaruan, atau gangguan layanan pihak ketiga dapat membuat situs sementara tidak dapat diakses.</p>
+      </div>
+      <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Penggunaan yang diperbolehkan</h2>
         <ul class="list-disc space-y-2 pl-5">
           <li>Melihat portofolio, CV, dan informasi kontak untuk keperluan rekrutmen, kolaborasi, atau diskusi proyek.</li>
           <li>Mengirim pesan atau komentar yang relevan dan tidak melanggar hukum.</li>
           <li>Tidak melakukan spam, serangan otomatis, pengujian beban tanpa izin, atau upaya mengakses area admin tanpa hak.</li>
         </ul>
+        <p>Anda bertanggung jawab atas isi pesan atau komentar yang dikirim melalui situs ini. Jangan mencantumkan data pribadi orang lain tanpa izin dan jangan mengirim konten yang menyesatkan, mengancam, atau melanggar hak cipta pihak lain.</p>
+      </div>
+      <div class="space-y-3">
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Data dan privasi</h2>
+        <p>Pengelolaan data pribadi dijelaskan secara terpisah di halaman <a class="${linkClass}" href="/privacy-policy">Kebijakan Privasi</a>. Dengan mengirim pesan melalui formulir kontak atau kolom komentar, Anda memahami bahwa data yang dikirim diproses sesuai kebijakan tersebut. Jangan mengirim informasi rahasia atau data sensitif melalui formulir karena pesan diteruskan ke email tujuan dan dapat disimpan di kotak masuk.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Komentar pengunjung</h2>
@@ -706,6 +716,10 @@ export const renderTermsContent = ({ settings = {} } = {}) => {
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Penafian dan batasan tanggung jawab</h2>
         <p>Informasi di situs ini disediakan apa adanya untuk keperluan portofolio. Saya berupaya menjaga informasi tetap akurat, tetapi tidak menjamin situs bebas dari kesalahan atau gangguan. Sejauh diizinkan hukum yang berlaku, saya tidak bertanggung jawab atas kerugian tidak langsung yang timbul dari penggunaan situs atau tautan eksternal.</p>
+      </div>
+      <div class="space-y-3">
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Hukum yang berlaku</h2>
+        <p>Syarat dan ketentuan ini ditafsirkan sesuai hukum yang berlaku di Indonesia. Jika ada perbedaan penafsiran atau kendala terkait situs, Anda dapat menghubungi saya terlebih dahulu melalui email agar masalah dapat diselesaikan dengan diskusi.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Perubahan dan kontak</h2>

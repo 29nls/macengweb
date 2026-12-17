@@ -1,5 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import useSiteSettings from "../site/settingsStore";
+import { validSocialLinks } from "../site/seoMeta";
+import { socialIcon } from "../site/socialIcons";
 
 const FOOTER_LINKS = [
   { href: "/", label: "Beranda" },
@@ -18,6 +20,7 @@ const Footer = () => {
   const settings = useSiteSettings();
   const { siteName } = settings.brand;
   const contactEmail = settings.connect.contactEmail;
+  const socialLinks = validSocialLinks(settings.connect.links);
 
   return (
     <footer className="border-t border-line bg-surface px-[3%] py-10 lg:px-[14%]">
@@ -45,6 +48,29 @@ const Footer = () => {
           </a>
         )}
       </nav>
+      {socialLinks.length > 0 && (
+        <nav aria-label="Tautan sosial" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-4">
+          {socialLinks.map((link) => {
+            const Icon = socialIcon(link.name);
+            const label = link.label || link.name;
+            const accessibleLabel = link.handle ? `${label}, ${link.handle}` : label;
+            return (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={accessibleLabel}
+                className="inline-flex min-h-11 min-w-11 items-center gap-2 px-1 text-xs text-quiet transition-colors duration-200 hover:text-ink"
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                <span>{label}</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            );
+          })}
+        </nav>
+      )}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-6">
         <p className="text-xs text-quiet">
           &copy; {currentYear}
