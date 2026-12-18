@@ -21,7 +21,18 @@ import { api } from "../api";
 import SeoHead from "./SeoHead";
 import useSiteSettings from "../site/settingsStore";
 import { getPageMeta, TECH_NOTES } from "../site/seoMeta";
-import { HOME_SERVICES, PROJECT_CTA } from "../site/homeContent";
+import { HOME_SERVICES, HOME_STANDARDS, PROJECT_CTA } from "../site/homeContent";
+
+const RELATED_LINKS = [
+  { href: "/#Portofolio", label: "Daftar portofolio" },
+  { href: "/about", label: "Tentang Maceng" },
+  { href: "/cv", label: "CV dan pengalaman" },
+  { href: "/#Contact", label: "Hubungi saya" },
+  { href: "/", label: "Beranda" },
+];
+
+const relatedLinkClass =
+  "inline-flex min-h-11 min-w-11 items-center justify-center text-accent underline decoration-accent/40 underline-offset-4 hover:text-accentbright";
 
 const CACHE_KEY = "projects";
 
@@ -355,18 +366,23 @@ const ProjectDetails = () => {
                 )}
               </div>
 
-              {project.TechStack.filter((tech) => TECH_NOTES[tech]).length > 0 && (
-                <div className="space-y-3">
-                  <SectionLabel>Catatan Teknologi</SectionLabel>
-                  <ul className="space-y-1 text-sm leading-relaxed text-muted">
+              <div className="space-y-3">
+                <SectionLabel>Pendekatan Teknis</SectionLabel>
+                <p className="text-sm leading-relaxed text-muted">
+                  Proyek ini dikerjakan melalui tahap diskusi kebutuhan, perancangan struktur halaman dan API, implementasi, pengujian, lalu rilis.
+                  {project.TechStack.length > 0 &&
+                    ` Teknologi yang tercatat dipakai: ${project.TechStack.join(", ")}.`}
+                </p>
+                {project.TechStack.filter((tech) => TECH_NOTES[tech]).length > 0 && (
+                  <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
                     {project.TechStack.filter((tech) => TECH_NOTES[tech]).map((tech) => (
                       <li key={tech}>
                         <span className="text-ink">{tech}</span>: {TECH_NOTES[tech]}.
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
+                )}
+              </div>
             </div>
 
             <div className="space-y-8">
@@ -385,7 +401,7 @@ const ProjectDetails = () => {
 
               {hasCaseStudy && (
                 <div className="space-y-4">
-                  <SectionLabel>Studi Kasus</SectionLabel>
+                  <SectionLabel>Konteks Proyek</SectionLabel>
                   <dl className="divide-y divide-line border border-line bg-surface">
                     {project.Problem && (
                       <div className="p-5 space-y-2">
@@ -433,6 +449,44 @@ const ProjectDetails = () => {
             </div>
           </div>
 
+          <section className="space-y-3 border-t border-line pt-10">
+            <h2 className="font-display text-2xl font-bold tracking-tight2 text-ink">
+              Kualitas dan aksesibilitas
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              Standar yang saya terapkan saat mengerjakan proyek ini:
+            </p>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+              {HOME_STANDARDS.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="space-y-3 border-t border-line pt-10">
+            <h2 className="font-display text-2xl font-bold tracking-tight2 text-ink">
+              Hal yang bisa dipelajari atau dipakai ulang
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              Proyek {project.Title} dapat menjadi referensi bila Anda ingin membangun aplikasi dengan kebutuhan serupa. Bagian yang bisa dipakai ulang:
+            </p>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+              {project.TechStack.length > 0 && (
+                <li>
+                  Susunan teknologi: {project.TechStack.join(", ")}. Peran tiap teknologi dijelaskan di bagian Pendekatan Teknis.
+                </li>
+              )}
+              {project.Features.length > 0 && (
+                <li>
+                  Daftar fitur utama di halaman ini dapat dijadikan acuan ruang lingkup awal, lalu disesuaikan dengan kebutuhan Anda.
+                </li>
+              )}
+              <li>
+                Alur kerja yang sama dapat diterapkan di proyek lain: diskusi kebutuhan, rancang struktur, implementasi, uji, lalu rilis.
+              </li>
+            </ul>
+          </section>
+
           <section className="space-y-6 border-t border-line pt-10">
             <div className="space-y-3">
               <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
@@ -462,6 +516,27 @@ const ProjectDetails = () => {
                 Tentang saya
               </Link>
             </div>
+          </section>
+
+          <section className="space-y-3 border-t border-line pt-10">
+            <h2 className="font-display text-2xl font-bold tracking-tight2 text-ink">
+              Tautan terkait
+            </h2>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              {RELATED_LINKS.map((link) => (
+                <li key={link.href}>
+                  {link.href.startsWith("/#") ? (
+                    <a href={link.href} className={relatedLinkClass}>
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link to={link.href} className={relatedLinkClass}>
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
           </section>
         </div>
       </div>

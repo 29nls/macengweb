@@ -25,6 +25,10 @@ export const TECH_NOTES = {
   'Node.js': 'runtime JavaScript di server',
 }
 
+export const TECH_SUMMARY = `Teknologi yang saya pakai beserta perannya: ${Object.entries(TECH_NOTES)
+  .map(([tech, note]) => `${tech} untuk ${note}`)
+  .join(', ')}.`
+
 export const FAQ_ITEMS = [
   {
     question: 'Siapa Maceng?',
@@ -120,6 +124,17 @@ export const homeJsonLd = (settings = {}) => {
         logo: `${SITE_URL}/Photo-opt-320w.webp`,
         email,
         description: 'Portofolio pribadi Maceng, Front-End Web Developer.',
+        address: {
+          '@type': 'PostalAddress',
+          addressCountry: 'ID',
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'Pertanyaan umum',
+          email,
+          availableLanguage: ['Indonesian'],
+          areaServed: { '@type': 'Country', name: 'Indonesia' },
+        },
         ...(sameAs.length ? { sameAs } : {}),
       },
       {
@@ -131,6 +146,18 @@ export const homeJsonLd = (settings = {}) => {
         jobTitle: 'Front-End Web Developer',
         email,
         description: HOME_DESCRIPTION,
+        knowsAbout: [
+          'React',
+          'Vite',
+          'Tailwind CSS',
+          'Hono',
+          'Cloudflare Workers',
+          'D1',
+          'R2',
+          'JavaScript',
+          'TypeScript',
+          'Node.js',
+        ],
         worksFor: { '@id': `${SITE_URL}/#organization` },
         ...(sameAs.length ? { sameAs } : {}),
       },

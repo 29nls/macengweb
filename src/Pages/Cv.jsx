@@ -8,7 +8,16 @@ import useSiteSettings from "../site/settingsStore";
 import SeoHead from "../components/SeoHead";
 import Footer from "../components/Footer";
 import SocialLinks from "../components/SocialLinks";
-import { getPageMeta } from "../site/seoMeta";
+import { getPageMeta, TECH_SUMMARY } from "../site/seoMeta";
+
+const relatedLinks = [
+  { href: "/about", label: "Tentang Maceng" },
+  { href: "/#Portofolio", label: "Portofolio proyek" },
+  { href: "/#Contact", label: "Kontak" },
+  { href: "/privacy-policy", label: "Kebijakan Privasi" },
+  { href: "/terms-of-service", label: "Syarat dan Ketentuan" },
+  { href: "/", label: "Beranda" },
+];
 
 const SectionLabel = ({ children }) => (
   <h2 className="flex items-center gap-3 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
@@ -22,6 +31,9 @@ const actionPrimary =
 
 const actionSecondary =
   "inline-flex h-11 items-center justify-center border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink";
+
+const relatedLinkClass =
+  "inline-flex min-h-11 min-w-11 items-center justify-center text-accent underline decoration-accent/40 underline-offset-4 hover:text-accentbright";
 
 export default function CvPage() {
   const settings = useSiteSettings();
@@ -165,6 +177,7 @@ export default function CvPage() {
                     </div>
                   ))}
                 </div>
+                <p className="text-sm leading-relaxed text-muted">{TECH_SUMMARY}</p>
               </section>
             )}
 
@@ -272,6 +285,24 @@ export default function CvPage() {
             </section>
 
             <section className="space-y-3 border-t border-line pt-6">
+              <SectionLabel>Cara Membaca Arsip Sertifikat</SectionLabel>
+              {cv.archiveUrl ? (
+                <>
+                  <p className="text-sm leading-relaxed text-muted">
+                    Tautan atau tombol Arsip Sertifikat di bagian atas halaman membuka folder Google Drive berisi sertifikat kursus di tab baru. Gunakan tautan tersebut untuk melihat berkas asli atau mengunduhnya. Jumlah sertifikat yang tercatat di portofolio ditampilkan di bagian Pendidikan di atas.
+                  </p>
+                  <p className="text-sm leading-relaxed text-muted">
+                    Selain arsip Drive, sertifikat yang sudah diunggah lewat dashboard tampil di tab Sertifikat pada bagian portofolio halaman utama. Jika ada tautan arsip yang tidak dapat dibuka, sampaikan melalui email kontak agar dapat diperiksa.
+                  </p>
+                </>
+              ) : (
+                <p className="text-sm leading-relaxed text-muted">
+                  Arsip sertifikat eksternal belum ditautkan di halaman ini. Sertifikat yang sudah diunggah lewat dashboard tampil di tab Sertifikat pada bagian portofolio halaman utama, dan jumlahnya tercatat di bagian Pendidikan di atas.
+                </p>
+              )}
+            </section>
+
+            <section className="space-y-3 border-t border-line pt-6">
               <SectionLabel>Kontak</SectionLabel>
               {contactEmail && (
                 <p className="text-sm leading-relaxed text-muted">
@@ -292,11 +323,6 @@ export default function CvPage() {
                   .
                 </p>
               )}
-              {cv.archiveUrl && (
-                <p className="text-sm leading-relaxed text-muted">
-                  Arsip sertifikat kursus tersimpan di Google Drive dan dapat dibuka melalui tautan Arsip Sertifikat di bagian atas halaman ini.
-                </p>
-              )}
               <p className="text-sm leading-relaxed text-muted">
                 Halaman ini dapat dicetak atau disimpan sebagai PDF melalui tombol Cetak / Simpan PDF.
               </p>
@@ -309,6 +335,27 @@ export default function CvPage() {
                   Hubungi saya
                 </a>
               </div>
+            </section>
+
+            <section className="space-y-3 border-t border-line pt-6">
+              <h2 className="font-display text-2xl font-bold tracking-tight2 text-ink">
+                Tautan terkait
+              </h2>
+              <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                {relatedLinks.map((link) => (
+                  <li key={link.href}>
+                    {link.href.startsWith("/#") ? (
+                      <a href={link.href} className={relatedLinkClass}>
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link to={link.href} className={relatedLinkClass}>
+                        {link.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </section>
             </div>
           </main>

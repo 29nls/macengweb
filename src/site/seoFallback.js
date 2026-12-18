@@ -1,6 +1,6 @@
 // Static, crawlable HTML rendered into #root for crawlers and browsers before
 // React mounts. The client app replaces this content on hydration.
-import { DEFAULT_EMAIL, FAQ_ITEMS, SITE_URL, TECH_NOTES, validSocialLinks } from './seoMeta.js'
+import { DEFAULT_EMAIL, FAQ_ITEMS, SITE_URL, TECH_NOTES, TECH_SUMMARY, validSocialLinks } from './seoMeta.js'
 import { HOME_PROCESS, HOME_SERVICES, HOME_STANDARDS, PROJECT_CTA } from './homeContent.js'
 import { toSlug } from '../utils/slug.js'
 
@@ -36,7 +36,7 @@ const siteNameOf = (settings) => settings?.brand?.siteName || 'Maceng'
 const emailOf = (settings) => settings?.connect?.contactEmail || DEFAULT_EMAIL
 
 const navClass =
-  'inline-flex min-h-11 items-center text-xs font-extrabold uppercase leading-none tracking-tight2 text-muted transition-colors duration-200 hover:text-accent'
+  'inline-flex min-h-11 min-w-11 items-center justify-center text-xs font-extrabold uppercase leading-none tracking-tight2 text-muted transition-colors duration-200 hover:text-accent'
 
 const primaryAction =
   'inline-flex min-h-11 items-center justify-center rounded-full border border-accent bg-accent px-5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-accentbright'
@@ -45,6 +45,58 @@ const secondaryAction =
   'inline-flex min-h-11 items-center justify-center rounded-full border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink'
 
 const linkClass = 'text-accent underline decoration-accent/40 underline-offset-4 hover:text-accentbright'
+
+const relatedLinkClass = `inline-flex min-h-11 min-w-11 items-center justify-center ${linkClass}`
+
+const PRIVACY_RELATED_LINKS = [
+  ['/about', 'Tentang Maceng'],
+  ['/cv', 'CV dan pengalaman'],
+  ['/#Portofolio', 'Portofolio proyek'],
+  ['/#Contact', 'Kontak'],
+  ['/terms-of-service', 'Syarat dan Ketentuan'],
+  ['/', 'Beranda'],
+]
+
+const TERMS_RELATED_LINKS = [
+  ['/privacy-policy', 'Kebijakan Privasi'],
+  ['/about', 'Tentang Maceng'],
+  ['/cv', 'CV dan pengalaman'],
+  ['/#Portofolio', 'Portofolio proyek'],
+  ['/#Contact', 'Kontak'],
+  ['/', 'Beranda'],
+]
+
+const ABOUT_RELATED_LINKS = [
+  ['/cv', 'CV dan pengalaman'],
+  ['/privacy-policy', 'Kebijakan Privasi'],
+  ['/terms-of-service', 'Syarat dan Ketentuan'],
+  ['/#Portofolio', 'Portofolio proyek'],
+  ['/#FAQ', 'Pertanyaan umum'],
+  ['/#Contact', 'Kontak'],
+]
+
+const CV_RELATED_LINKS = [
+  ['/about', 'Tentang Maceng'],
+  ['/#Portofolio', 'Portofolio proyek'],
+  ['/#Contact', 'Kontak'],
+  ['/privacy-policy', 'Kebijakan Privasi'],
+  ['/terms-of-service', 'Syarat dan Ketentuan'],
+  ['/', 'Beranda'],
+]
+
+const PROJECT_RELATED_LINKS = [
+  ['/#Portofolio', 'Daftar portofolio'],
+  ['/about', 'Tentang Maceng'],
+  ['/cv', 'CV dan pengalaman'],
+  ['/#Contact', 'Hubungi saya'],
+  ['/', 'Beranda'],
+]
+
+const relatedLinksList = (links, heading = 'Halaman terkait') => `
+  <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">${esc(heading)}</h2>
+  <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+    ${links.map(([href, label]) => `<li><a class="${relatedLinkClass}" href="${esc(href)}">${esc(label)}</a></li>`).join('\n    ')}
+  </ul>`
 
 const headerHtml = (settings) => {
   const siteName = siteNameOf(settings)
@@ -101,7 +153,7 @@ const footerHtml = (settings, year) => {
     <p class="font-display text-[clamp(2.6rem,9vw,8rem)] font-black uppercase leading-[0.9] tracking-tighter text-ink">${esc(siteName)}</p>
     <div class="mt-6 flex flex-col gap-4 border-t border-line pt-6">
       <nav aria-label="Navigasi footer" class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        ${links.map(([href, label]) => `<a class="inline-flex min-h-11 items-center text-muted transition-colors duration-200 hover:text-ink" href="${href}">${label}</a>`).join('\n        ')}
+        ${links.map(([href, label]) => `<a class="inline-flex min-h-11 min-w-11 items-center justify-center text-muted transition-colors duration-200 hover:text-ink" href="${href}">${label}</a>`).join('\n        ')}
       </nav>
       ${socialLinksHtml(settings)}
       <p class="text-xs text-quiet">&copy; ${year} ${esc(siteName)}. Semua hak dilindungi.</p>
@@ -417,7 +469,12 @@ export const renderAboutContent = ({ settings = {}, projects = [], certificates 
   ${skillsSectionHtml(settings)}
   ${normProjects.length ? projectsSectionHtml(settings, normProjects) : ''}
   ${processSectionHtml()}
-  ${contactSectionHtml(settings)}`
+  ${contactSectionHtml(settings)}
+  <section class="border-t border-line bg-surface px-[3%] py-16 text-ink lg:px-[14%]">
+    <div class="max-w-3xl space-y-3">
+      ${relatedLinksList(ABOUT_RELATED_LINKS)}
+    </div>
+  </section>`
 
   return body
 }
@@ -465,6 +522,7 @@ export const renderCvFallback = ({ settings = {}, projects = [], certificates = 
             )
             .join('')}
         </div>
+        <p class="text-sm leading-relaxed text-muted">${esc(TECH_SUMMARY)}</p>
       </section>
       <section class="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div class="space-y-3">
@@ -504,15 +562,26 @@ export const renderCvFallback = ({ settings = {}, projects = [], certificates = 
         </div>
       </section>
       <section class="space-y-3 border-t border-line pt-6">
+        <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Cara Membaca Arsip Sertifikat</h2>
+        ${
+          cv.archiveUrl
+            ? `<p class="text-sm leading-relaxed text-muted">Tautan atau tombol Arsip Sertifikat di bagian atas halaman membuka folder Google Drive berisi sertifikat kursus di tab baru. Gunakan tautan tersebut untuk melihat berkas asli atau mengunduhnya. Jumlah sertifikat yang tercatat di portofolio ditampilkan di bagian Pendidikan di atas.</p>
+        <p class="text-sm leading-relaxed text-muted">Selain arsip Drive, sertifikat yang sudah diunggah lewat dashboard tampil di tab Sertifikat pada bagian portofolio halaman utama. Jika ada tautan arsip yang tidak dapat dibuka, sampaikan melalui email kontak agar dapat diperiksa.</p>`
+            : `<p class="text-sm leading-relaxed text-muted">Arsip sertifikat eksternal belum ditautkan di halaman ini. Sertifikat yang sudah diunggah lewat dashboard tampil di tab Sertifikat pada bagian portofolio halaman utama, dan jumlahnya tercatat di bagian Pendidikan di atas.</p>`
+        }
+      </section>
+      <section class="space-y-3 border-t border-line pt-6">
         <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Kontak</h2>
         <p class="text-sm leading-relaxed text-muted">Email: <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a>. Portofolio: <a class="${linkClass}" href="/">${esc(SITE_URL.replace('https://', ''))}</a>.</p>
-        ${cv.archiveUrl ? `<p class="text-sm leading-relaxed text-muted">Arsip sertifikat kursus tersimpan di Google Drive dan dapat dibuka melalui tautan Arsip Sertifikat di bagian atas halaman ini.</p>` : ''}
         <p class="text-sm leading-relaxed text-muted">Halaman ini dapat dicetak atau disimpan sebagai PDF melalui tombol Cetak / Simpan PDF.</p>
         ${socialLinksHtml(settings)}
         <div class="flex flex-wrap gap-3">
           <a class="${secondaryAction}" href="/">Kembali ke beranda</a>
           <a class="${primaryAction}" href="/#Contact">Hubungi saya</a>
         </div>
+      </section>
+      <section class="space-y-3 border-t border-line pt-6">
+        ${relatedLinksList(CV_RELATED_LINKS, 'Tautan terkait')}
       </section>
     </div>
   </section>`
@@ -562,7 +631,7 @@ export const renderProjectFallback = ({ project, settings = {}, projects = [] } 
           ${
             normalized.Problem || normalized.Role || normalized.Impact
               ? `<div class="space-y-4">
-                  <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Studi Kasus</h2>
+                  <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Konteks Proyek</h2>
                   <dl class="divide-y divide-line border border-line bg-surface">
                     ${normalized.Problem ? `<div class="space-y-2 p-5"><dt class="text-xs uppercase tracking-tighter text-quiet">Tantangan</dt><dd class="text-sm leading-relaxed text-muted">${esc(normalized.Problem)}</dd></div>` : ''}
                     ${normalized.Role ? `<div class="space-y-2 p-5"><dt class="text-xs uppercase tracking-tighter text-quiet">Peran Saya</dt><dd class="text-sm leading-relaxed text-muted">${esc(normalized.Role)}</dd></div>` : ''}
@@ -575,18 +644,35 @@ export const renderProjectFallback = ({ project, settings = {}, projects = [] } 
             <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Fitur Utama</h2>
             ${normalized.Features.length ? `<ul class="space-y-2 border border-line bg-surface p-5 text-sm leading-relaxed text-muted">${normalized.Features.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : '<p class="text-sm text-quiet">Belum ada fitur yang dicatat.</p>'}
           </div>
-          ${
-            normalized.TechStack.length
-              ? `<div class="space-y-3">
-                  <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Catatan Teknologi</h2>
-                  <ul class="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
-                    ${normalized.TechStack.map((tech) => `<li><strong class="text-ink">${esc(tech)}</strong>${TECH_NOTES[tech] ? `: ${esc(TECH_NOTES[tech])}` : ''}.</li>`).join('')}
-                  </ul>
-                </div>`
-              : ''
-          }
+          <div class="space-y-3">
+            <h2 class="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Pendekatan Teknis</h2>
+            <p class="text-sm leading-relaxed text-muted">Proyek ini dikerjakan melalui tahap diskusi kebutuhan, perancangan struktur halaman dan API, implementasi, pengujian, lalu rilis.${normalized.TechStack.length ? ` Teknologi yang tercatat dipakai: ${esc(normalized.TechStack.join(', '))}.` : ''}</p>
+            ${
+              normalized.TechStack.some((tech) => TECH_NOTES[tech])
+                ? `<ul class="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
+                    ${normalized.TechStack.filter((tech) => TECH_NOTES[tech]).map((tech) => `<li><strong class="text-ink">${esc(tech)}</strong>: ${esc(TECH_NOTES[tech])}.</li>`).join('')}
+                  </ul>`
+                : ''
+            }
+          </div>
         </div>
       </div>
+      <section class="space-y-3 border-t border-line pt-8">
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Kualitas dan aksesibilitas</h2>
+        <p class="text-sm leading-relaxed text-muted">Standar yang saya terapkan saat mengerjakan proyek ini:</p>
+        <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+          ${HOME_STANDARDS.items.map((item) => `<li>${esc(item)}</li>`).join('')}
+        </ul>
+      </section>
+      <section class="space-y-3 border-t border-line pt-8">
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Hal yang bisa dipelajari atau dipakai ulang</h2>
+        <p class="text-sm leading-relaxed text-muted">Proyek ${esc(normalized.Title)} dapat menjadi referensi bila Anda ingin membangun aplikasi dengan kebutuhan serupa. Bagian yang bisa dipakai ulang:</p>
+        <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+          ${normalized.TechStack.length ? `<li>Susunan teknologi: ${esc(normalized.TechStack.join(', '))}. Peran tiap teknologi dijelaskan di bagian Pendekatan Teknis.</li>` : ''}
+          ${normalized.Features.length ? '<li>Daftar fitur utama di halaman ini dapat dijadikan acuan ruang lingkup awal, lalu disesuaikan dengan kebutuhan Anda.</li>' : ''}
+          <li>Alur kerja yang sama dapat diterapkan di proyek lain: diskusi kebutuhan, rancang struktur, implementasi, uji, lalu rilis.</li>
+        </ul>
+      </section>
       ${projectCtaSectionHtml()}
       ${
         others.length
@@ -596,6 +682,9 @@ export const renderProjectFallback = ({ project, settings = {}, projects = [] } 
             </section>`
           : ''
       }
+      <section class="space-y-3 border-t border-line pt-8">
+        ${relatedLinksList(PROJECT_RELATED_LINKS, 'Tautan terkait')}
+      </section>
       <p class="text-sm text-muted">Dibuat oleh <a class="${linkClass}" href="/about">${esc(siteName)}</a>, Front-End Web Developer. Lihat <a class="${linkClass}" href="/cv">CV</a> untuk pengalaman lengkap.</p>
     </div>
   </section>`
@@ -618,15 +707,30 @@ export const renderPrivacyContent = ({ settings = {} } = {}) => {
     <div class="max-w-3xl space-y-8 text-base leading-relaxed text-muted">
       <p>Situs ${esc(siteName)} di maceng.my.id adalah portofolio pribadi. Kebijakan ini menjelaskan data apa yang dikumpulkan saat Anda memakai situs dan bagaimana data tersebut digunakan.</p>
       <div class="space-y-3">
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Dasar pemrosesan dan persetujuan</h2>
+        <p>Situs ini tidak memiliki pendaftaran akun publik dan tidak memproses transaksi pembayaran. Data yang Anda kirim melalui formulir kontak atau kolom komentar diproses atas persetujuan Anda saat mengirimkan data tersebut, untuk menjawab pesan, menampilkan komentar yang lolos moderasi, dan menjaga keamanan situs.</p>
+        <p>Data teknis seperti alamat IP dan informasi permintaan diproses untuk membatasi permintaan berulang, memverifikasi keamanan, dan mencegah penyalahgunaan formulir maupun API. Jika Anda tidak ingin data Anda diproses, jangan kirimkan formulir kontak atau komentar. Anda tetap dapat membaca seluruh halaman publik situs tanpa mengirim data pribadi.</p>
+      </div>
+      <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Data yang dikumpulkan</h2>
         <ul class="list-disc space-y-2 pl-5">
           <li>Data yang Anda kirim lewat formulir kontak: nama, alamat email, dan isi pesan.</li>
           <li>Data yang Anda kirim lewat fitur komentar: nama, isi komentar, dan foto profil bila tersedia.</li>
           <li>Data teknis seperti alamat IP dan informasi permintaan yang digunakan untuk rate limit, verifikasi keamanan, dan pencegahan penyalahgunaan.</li>
           <li>Token sesi admin yang disimpan di localStorage browser hanya setelah login dan dipakai untuk mengakses dashboard.</li>
-          <li>Cache data publik seperti daftar proyek dan sertifikat disimpan di localStorage browser untuk mempercepat tampilan.</li>
+          <li>Cache data publik seperti pengaturan situs, daftar proyek, dan sertifikat yang disimpan di localStorage browser untuk mempercepat tampilan.</li>
           <li>Situs ini tidak memasang cookie iklan. Statistik trafik agregat dikumpulkan oleh Cloudflare Web Analytics tanpa cookie.</li>
         </ul>
+      </div>
+      <div class="space-y-3">
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Cookie, localStorage, dan cara mengelolanya</h2>
+        <p>Situs ini tidak memasang cookie iklan atau cookie pelacakan lintas situs. Cloudflare Web Analytics mengumpulkan statistik trafik agregat tanpa cookie. Penyimpanan lokal browser (localStorage) dipakai untuk menyimpan data berikut:</p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li><code>maceng_token</code>: token sesi admin setelah login, dipakai untuk mengakses dashboard. Data ini dihapus saat Anda logout atau ketika server menolak token dengan status 401.</li>
+          <li><code>site_settings</code>: salinan pengaturan situs publik seperti nama situs, kontak, dan teks bagian agar halaman tampil lebih cepat. Data ini diperbarui saat situs memuat pengaturan terbaru.</li>
+          <li><code>projects</code> dan <code>certificates</code>: salinan daftar proyek dan sertifikat publik untuk cache tampilan. Data ini diperbarui saat daftar dari server berhasil dimuat.</li>
+        </ul>
+        <p>Anda dapat menghapus penyimpanan lokal kapan saja melalui pengaturan browser, misalnya menu data situs atau hapus data penjelajahan. Menghapus data ini tidak menghapus akun karena situs tidak memiliki akun publik. Jika Anda admin, Anda hanya perlu login ulang. Memblokir cookie atau penyimpanan lokal tidak menghalangi pembacaan halaman publik, tetapi halaman akan mengambil data dari server setiap kali dibuka. Cloudflare juga dapat menetapkan cookie teknis pada challenge keamanan atau pengelolaan bot di edge sesuai kebijakan Cloudflare.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Keamanan data</h2>
@@ -650,14 +754,34 @@ export const renderPrivacyContent = ({ settings = {} } = {}) => {
           <li>FormSubmit untuk mengirim isi formulir kontak ke email tujuan.</li>
           <li>Discord webhook sebagai cadangan notifikasi bila email formulir gagal terkirim.</li>
         </ul>
+        <p>Layanan pihak ketiga memproses data sesuai kebijakan privasi masing-masing. Saya tidak mengendalikan penyimpanan data di layanan tersebut.</p>
       </div>
       <div class="space-y-3">
-        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Penyimpanan dan hak Anda</h2>
-        <p>Komentar yang disetujui disimpan di basis data situs selama ditampilkan. Pesan kontak disimpan di kotak masuk email tujuan. Anda dapat meminta akses, koreksi, atau penghapusan data dengan mengirim email ke <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a>.</p>
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Masa retensi data</h2>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>Komentar yang disetujui disimpan di basis data situs selama ditampilkan dan dapat dihapus saat moderasi atau atas permintaan Anda.</li>
+          <li>Komentar yang ditolak atau ditandai sebagai spam tidak ditampilkan ke publik dan dapat dihapus dari basis data.</li>
+          <li>Pesan kontak dikirim ke kotak masuk email tujuan dan disimpan selama diperlukan untuk menjawab pertanyaan atau menyimpan riwayat komunikasi.</li>
+          <li>Catatan rate limit berisi penghitung permintaan dan waktu reset di basis data. Data ini dipakai untuk membatasi permintaan berulang dan tidak dipakai untuk membuat profil pengguna.</li>
+          <li>Data teknis di log layanan Cloudflare diproses oleh Cloudflare sesuai kebijakan privasi Cloudflare dan masa simpannya.</li>
+          <li>Cache localStorage di browser Anda tetap tersimpan sampai Anda menghapusnya atau browser membersihkannya.</li>
+        </ul>
+      </div>
+      <div class="space-y-3">
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Permintaan akses, koreksi, atau penghapusan</h2>
+        <p>Untuk meminta akses, koreksi, atau penghapusan data yang Anda kirim, kirim email ke <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a> dengan subjek Permintaan Data Pribadi. Sertakan nama atau alamat email yang Anda pakai saat mengirim pesan atau komentar, serta isi pesan atau tautan komentar yang dimaksud agar data yang dicari mudah ditemukan. Saya akan memeriksa permintaan dan menanggapi melalui email yang sama.</p>
+        <p>Untuk komentar yang sudah tampil di halaman publik, Anda dapat meminta penghapusan melalui email tersebut. Data yang tersimpan di browser Anda dapat dihapus sendiri melalui pengaturan browser tanpa perlu menghubungi saya.</p>
+      </div>
+      <div class="space-y-3">
+        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Kontak privasi</h2>
+        <p>Pertanyaan tentang kebijakan privasi, cara data diproses, atau permintaan terkait data dapat dikirim ke <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a>. Situs ini dikelola oleh ${esc(siteName)} sebagai portofolio pribadi.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Perubahan kebijakan</h2>
-        <p>Kebijakan ini dapat diperbarui seiring perubahan fitur situs. Tanggal pembaruan tercantum di bagian atas halaman. Pertanyaan tentang privasi dapat dikirim ke <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a>.</p>
+        <p>Kebijakan ini dapat diperbarui seiring perubahan fitur situs. Tanggal pembaruan tercantum di bagian atas halaman. Versi terbaru selalu tersedia di halaman ini.</p>
+      </div>
+      <div class="space-y-3 border-t border-line pt-6">
+        ${relatedLinksList(PRIVACY_RELATED_LINKS)}
       </div>
       <div class="flex flex-wrap gap-3">
         <a class="${secondaryAction}" href="/">Kembali ke beranda</a>
@@ -724,6 +848,9 @@ export const renderTermsContent = ({ settings = {} } = {}) => {
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Perubahan dan kontak</h2>
         <p>Syarat ini dapat diperbarui sewaktu-waktu. Versi terbaru selalu tersedia di halaman ini. Dengan tetap memakai situs setelah pembaruan, Anda dianggap menerima versi terbaru dari syarat ini. Untuk pertanyaan tentang syarat dan ketentuan, hubungi <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a>.</p>
+      </div>
+      <div class="space-y-3 border-t border-line pt-6">
+        ${relatedLinksList(TERMS_RELATED_LINKS)}
       </div>
       <div class="flex flex-wrap gap-3">
         <a class="${secondaryAction}" href="/">Kembali ke beranda</a>
