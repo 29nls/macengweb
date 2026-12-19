@@ -57,7 +57,6 @@ Local admin: `maceng@local.dev` / `maceng123`, seeded in `server/index.js`.
 ## Gotchas
 
 - `npm run build` rewrites `src/site/techStack.js` (`generatedAt` and the language list). Expect a dirty file after every build; do not commit that timestamp churn unless the content actually changed.
-- The dev SQLite database has a certificate row pointing at `/uploads/sertifikat-dicoding.png`, which is not in `server/uploads/`. The public certificate card shows "Image missing" locally. This is stale dev data, not a layout defect.
 - `README.md` still documents `npm run server` and an old Supabase setup. Trust `package.json` and this file over the README.
 - MUI and Emotion remain in `package.json` but no source imports them. Removing them is a separate cleanup.
 
