@@ -5,7 +5,7 @@ const SCRIPT_SRC_BASE =
 
 const CSP_BASE =
   `default-src 'self'; script-src ${SCRIPT_SRC_BASE}; ` +
-  "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; " +
+  "style-src 'self'; img-src 'self' data: blob: https:; font-src 'self' data:; " +
   "connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com; " +
   "frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; " +
   "form-action 'self' mailto:; frame-ancestors 'self'"

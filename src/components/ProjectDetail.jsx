@@ -13,7 +13,8 @@ import {
   UserCheck,
   TrendingUp,
 } from "lucide-react";
-import Swal from "sweetalert2";
+import Swal from "sweetalert2/dist/sweetalert2.esm.js";
+import "sweetalert2/dist/sweetalert2.min.css";
 import { toSlug } from "../utils/slug";
 import { prepareProjects, isProjectPublished } from "../utils/projects";
 import { responsiveImageProps } from "../utils/imageUpload";

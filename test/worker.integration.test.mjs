@@ -419,7 +419,7 @@ describe('Worker Integration Suite', () => {
     assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff')
     const csp = homeRes.headers.get('content-security-policy') || ''
     assert.match(csp, /default-src 'self'/)
-    assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/)
+    assert.doesNotMatch(csp, /'unsafe-inline'/)
     assert.match(csp, /script-src[^;]*'nonce-[^']+'/)
     assert.match(homeHtml, /<a class="sr-only[^"]*" href="#main-content">Lewati ke konten utama<\/a>/)
     assert.match(homeHtml, /aria-label="GitHub, @Maceng" href="https:\/\/github\.com\/29nls"/)

@@ -9,16 +9,16 @@ import Faq from "./components/Faq";
 import Footer from "./components/Footer";
 import { ProcessSection, ServicesSection, StandardsSection } from "./components/HomeSections";
 import useSiteSettings from "./site/settingsStore";
+import CvPage from "./Pages/Cv";
+import Portofolio from "./Pages/Portofolio";
+import ContactPage from "./Pages/Contact";
+import ProjectDetails from "./components/ProjectDetail";
+import NotFoundPage from "./Pages/404";
+import InfoPages from "./Pages/InfoPages";
 
 const Login = lazy(() => import("./Pages/Login"));
 const Dashboard = lazy(() => import("./Pages/Dashboard"));
 const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
-const CvPage = lazy(() => import("./Pages/Cv"));
-const Portofolio = lazy(() => import("./Pages/Portofolio"));
-const ContactPage = lazy(() => import("./Pages/Contact"));
-const ProjectDetails = lazy(() => import("./components/ProjectDetail"));
-const NotFoundPage = lazy(() => import("./Pages/404"));
-const InfoPages = lazy(() => import("./Pages/InfoPages"));
 
 const fallback = <div className="min-h-screen bg-surface" />;
 
@@ -29,13 +29,11 @@ const LandingPage = () => (
       <Home />
       <About />
       <ServicesSection />
-      <Suspense fallback={<div className="h-40 bg-surface" />}>
-        <Portofolio />
-        <ProcessSection />
-        <StandardsSection />
-        <Faq />
-        <ContactPage />
-      </Suspense>
+      <Portofolio />
+      <ProcessSection />
+      <StandardsSection />
+      <Faq />
+      <ContactPage />
     </main>
     <Footer />
   </>
@@ -44,18 +42,10 @@ const LandingPage = () => (
 const ProjectPageLayout = () => (
   <>
     <main id="main-content">
-      <Suspense fallback={fallback}>
-        <ProjectDetails />
-      </Suspense>
+      <ProjectDetails />
     </main>
     <Footer />
   </>
-);
-
-const InfoPageRoute = ({ page }) => (
-  <Suspense fallback={fallback}>
-    <InfoPages page={page} />
-  </Suspense>
 );
 
 // Favicon statis di index.html tetap dipakai crawler; ini hanya menimpanya
@@ -97,13 +87,10 @@ function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/project/:slug" element={<ProjectPageLayout />} />
-          <Route path="/about" element={<InfoPageRoute page="about" />} />
-          <Route path="/privacy-policy" element={<InfoPageRoute page="privacy" />} />
-          <Route path="/terms-of-service" element={<InfoPageRoute page="terms" />} />
-          <Route
-            path="/cv"
-            element={<Suspense fallback={fallback}><CvPage /></Suspense>}
-          />
+          <Route path="/about" element={<InfoPages page="about" />} />
+          <Route path="/privacy-policy" element={<InfoPages page="privacy" />} />
+          <Route path="/terms-of-service" element={<InfoPages page="terms" />} />
+          <Route path="/cv" element={<CvPage />} />
           <Route
             path="/login"
             element={<Suspense fallback={fallback}><Login /></Suspense>}
@@ -118,10 +105,7 @@ function App() {
               </Suspense>
             }
           />
-          <Route
-            path="*"
-            element={<Suspense fallback={fallback}><NotFoundPage /></Suspense>}
-          />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </HelmetProvider>
