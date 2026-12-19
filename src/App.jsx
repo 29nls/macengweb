@@ -25,7 +25,7 @@ const fallback = <div className="min-h-screen bg-surface" />;
 const LandingPage = () => (
   <>
     <Navbar />
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <Home />
       <About />
       <ServicesSection />
@@ -41,7 +41,7 @@ const LandingPage = () => (
 
 const ProjectPageLayout = () => (
   <>
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <ProjectDetails />
     </main>
     <Footer />
@@ -74,9 +74,9 @@ function App() {
       <FaviconSync />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:border focus:border-accent focus:bg-surface-deep focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:inline-flex focus:min-h-11 focus:items-center focus:border focus:border-accent focus:bg-surface-deep focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
       >
-        Lewati ke konten utama
+        Skip to main content
       </a>
       <BrowserRouter
         future={{

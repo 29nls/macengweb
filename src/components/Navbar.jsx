@@ -3,10 +3,10 @@ import { Menu, X } from "lucide-react";
 import useSiteSettings from "../site/settingsStore";
 
 const NAV_ITEMS = [
-    { href: "#Home", label: "Beranda" },
-    { href: "#About", label: "Tentang" },
-    { href: "#Portofolio", label: "Portofolio" },
-    { href: "#Contact", label: "Kontak" },
+    { href: "#Home", label: "Home" },
+    { href: "#About", label: "About" },
+    { href: "#Portofolio", label: "Portfolio" },
+    { href: "#Contact", label: "Contact" },
 ];
 
 const Navbar = () => {
@@ -42,7 +42,7 @@ const Navbar = () => {
 
     return (
         <nav
-            aria-label="Navigasi utama"
+            aria-label="Main navigation"
             className="fixed inset-x-0 top-0 z-50 border-b border-line-soft bg-surface-deep px-[3%] lg:px-[14%]"
         >
             <div className="relative flex h-14 items-center justify-between pl-1 pr-2 text-ink">
@@ -81,10 +81,10 @@ const Navbar = () => {
                     ref={menuButtonRef}
                     type="button"
                     onClick={() => setIsOpen((v) => !v)}
-                    aria-label={isOpen ? "Tutup menu" : "Buka menu"}
+                    aria-label={isOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isOpen}
                     aria-controls="mobile-nav"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors duration-200 ease-craft hover:border-accent hover:text-accent md:hidden"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-control text-ink transition-colors duration-200 ease-craft hover:border-accent hover:text-accent md:hidden"
                 >
                     {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>

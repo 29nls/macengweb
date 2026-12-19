@@ -31,11 +31,11 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id, featured 
           onClick={handleLiveDemo}
           className="inline-flex h-11 items-center gap-2 text-sm text-accent transition-colors duration-200 ease-craft hover:text-accentbright"
         >
-          <span>Buka Demo</span>
+          <span>Open Demo</span>
           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
         </a>
       ) : (
-        <span className="text-sm text-quiet">Demo belum tersedia</span>
+        <span className="text-sm text-quiet">Live demo not available yet</span>
       )}
 
       {id && slug ? (
@@ -44,11 +44,11 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id, featured 
           onClick={handleDetails}
           className="inline-flex h-11 items-center gap-2 text-sm text-muted transition-colors duration-200 ease-craft hover:text-ink"
         >
-          <span>Detail</span>
+          <span>View Details</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       ) : (
-        <span className="text-sm text-quiet">Detail belum tersedia</span>
+        <span className="text-sm text-quiet">Project details not available yet</span>
       )}
     </div>
   );

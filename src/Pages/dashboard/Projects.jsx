@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { api } from "../../api";
 import { isProjectPublished } from "../../utils/projects";
 import { responsiveImageProps } from "../../utils/imageUpload";
@@ -33,6 +33,8 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
             <img
               {...responsiveImageProps(project.Img)}
               alt={project.Title}
+              width={1280}
+              height={720}
               loading="lazy"
               decoding="async"
               onLoad={() => setImgLoaded(true)}
@@ -51,7 +53,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
             title={published ? "Unpublish project" : "Publish project"}
             className={`inline-flex h-11 items-center gap-1.5 border px-2.5 text-[10px] uppercase tracking-tight2 transition-colors duration-200 ${
               published
-                ? "border-line text-muted hover:border-ink/40 hover:text-ink"
+                ? "border-line-control text-muted hover:border-ink/70 hover:text-ink"
                 : "border-accent text-accent hover:bg-accentbright hover:border-accentbright hover:text-white"
             }`}
           >
@@ -79,7 +81,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open live demo"
-                className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+                className="inline-flex h-11 w-11 items-center justify-center border border-line-control text-quiet transition-colors duration-200 hover:border-ink/70 hover:text-ink"
               >
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
@@ -90,7 +92,7 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open repository"
-                className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+                className="inline-flex h-11 w-11 items-center justify-center border border-line-control text-quiet transition-colors duration-200 hover:border-ink/70 hover:text-ink"
               >
                 <Github className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
@@ -100,14 +102,14 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
             <button
               type="button"
               onClick={() => onEdit(project)}
-              className="inline-flex h-11 items-center gap-1.5 border border-line px-2.5 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+              className="inline-flex h-11 items-center gap-1.5 border border-line-control px-2.5 text-xs text-muted transition-colors duration-200 hover:border-ink/70 hover:text-ink"
             >
               <Pencil className="w-3 h-3" aria-hidden="true" /> Edit
             </button>
             <button
               type="button"
               onClick={() => onDelete(project.id)}
-              className="inline-flex h-11 items-center gap-1.5 border border-line px-2.5 text-xs text-quiet transition-colors duration-200 hover:border-accent hover:text-accent"
+              className="inline-flex h-11 items-center gap-1.5 border border-line-control px-2.5 text-xs text-quiet transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               <Trash2 className="w-3 h-3" aria-hidden="true" /> Delete
             </button>
@@ -119,31 +121,81 @@ const ProjectCard = ({ project, onDelete, onEdit, onTogglePublish }) => {
 };
 
 const Modal = ({ title, onClose, children }) => {
+  const titleId = useId();
+  const dialogRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+    const previouslyFocused = document.activeElement;
+    const focusableSelector =
+      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]):not([type="file"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const getFocusable = () =>
+      [...dialog.querySelectorAll(focusableSelector)].filter((el) => el.offsetParent !== null);
+
+    const firstField = dialog.querySelector(
+      'input:not([type="hidden"]):not([type="file"]), select, textarea',
+    );
+    (firstField || getFocusable()[0] || dialog).focus();
+
     const onKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = getFocusable();
+      if (items.length === 0) {
+        e.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (!dialog.contains(active)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (previouslyFocused instanceof HTMLElement && document.contains(previouslyFocused)) {
+        previouslyFocused.focus();
+      }
+    };
+  }, []);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
       <div className="absolute inset-0 bg-surface-deep/90" onClick={onClose} />
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-labelledby={titleId}
+        tabIndex={-1}
         className="relative z-10 flex w-full max-w-2xl flex-col border border-line bg-surface"
         style={{ maxHeight: "calc(100vh - 24px)" }}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="text-sm font-medium text-ink">{title}</h2>
+          <h2 id={titleId} className="text-sm font-medium text-ink">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-11 w-11 items-center justify-center border border-line text-quiet transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+            className="inline-flex h-11 w-11 items-center justify-center border border-line-control text-quiet transition-colors duration-200 hover:border-ink/70 hover:text-ink"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -187,9 +239,9 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
   const fillCaseStudyTemplate = () => {
     setForm((f) => ({
       ...f,
-      Problem: f.Problem || "Jelaskan tantangan teknis atau kebutuhan pengguna yang memicu proyek ini.",
-      Role: f.Role || "Peran spesifik Anda: arsitektur UI, integrasi API, optimasi performa, atau deployment.",
-      Impact: f.Impact || "Apa yang berubah bagi pengguna setelah proyek ini rilis.",
+      Problem: f.Problem || "Explain the technical challenge or user need that prompted this project.",
+      Role: f.Role || "Your specific role: UI architecture, API integration, performance optimization, or deployment.",
+      Impact: f.Impact || "What changed for users after this project shipped.",
       Features: f.Features || "Responsive UI, Role-based access, Automated testing",
     }));
   };
@@ -228,7 +280,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
           <button
             type="button"
             onClick={fillCaseStudyTemplate}
-            className="inline-flex h-11 items-center gap-1.5 border border-line px-2.5 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+            className="inline-flex h-11 items-center gap-1.5 border border-line-control px-2.5 text-xs text-muted transition-colors duration-200 hover:border-ink/70 hover:text-ink"
           >
             <ClipboardList className="w-3.5 h-3.5" aria-hidden="true" />
             Fill Case Study Template
@@ -239,7 +291,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
           <TextAreaField label="Challenge / Problem" value={form.Problem} onChange={set("Problem")} placeholder="What problem did this project solve" />
         </div>
         <TextAreaField label="My Role" value={form.Role} onChange={set("Role")} placeholder="Your responsibilities and technical ownership" />
-        <TextAreaField label="Result / Impact" value={form.Impact} onChange={set("Impact")} placeholder="Apa yang berubah bagi pengguna setelah rilis" hint="Tulis hasil kualitatif. Jangan tampilkan angka atau data privat." />
+          <TextAreaField label="Result / Impact" value={form.Impact} onChange={set("Impact")} placeholder="What changed for users after release" hint="Write qualitative outcomes. Do not display numbers or private data." />
 
         <div className="space-y-2">
           <label className={labelClass}>Publish Status</label>
@@ -251,14 +303,14 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
             className={`flex min-h-11 w-full items-center justify-between gap-3 border px-4 py-2.5 text-sm transition-colors duration-200 ease-craft ${
               form.is_published
                 ? "border-accent text-accent hover:bg-accentbright hover:border-accentbright hover:text-white"
-                : "border-line text-muted hover:border-ink/40 hover:text-ink"
+                : "border-line-control text-muted hover:border-ink/70 hover:text-ink"
             }`}
           >
             <span className="flex items-center gap-2">
               {form.is_published ? <Eye className="w-4 h-4" aria-hidden="true" /> : <EyeOff className="w-4 h-4" aria-hidden="true" />}
               {form.is_published ? "Published" : "Draft (hidden)"}
             </span>
-            <span className={`relative h-4 w-8 border ${form.is_published ? "border-accent" : "border-line"}`}>
+            <span className={`relative h-4 w-8 border ${form.is_published ? "border-accent" : "border-line-control"}`}>
               <span
                 className={`absolute top-0.5 h-2.5 w-2.5 bg-current transition-transform duration-200 ${
                   form.is_published ? "left-4" : "left-0.5"
@@ -272,7 +324,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
 
         <div className="sm:col-span-2 space-y-2">
           <label className={labelClass} htmlFor="project-image">Project Image</label>
-          <label className="flex w-full cursor-pointer items-center gap-4 border border-line bg-surface-deep px-4 py-4 transition-colors duration-200 hover:border-ink/40">
+          <label className="flex w-full cursor-pointer items-center gap-4 border border-line-control bg-surface-deep px-4 py-4 transition-colors duration-200 hover:border-ink/70">
             {preview ? (
               <img src={preview} alt="Project image preview" width={96} height={64} className="h-16 w-24 border border-line object-cover" />
             ) : (
@@ -299,7 +351,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex h-11 items-center border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+          className="inline-flex h-11 items-center border border-line-control px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 hover:border-ink/70 hover:text-ink"
         >
           Cancel
         </button>
@@ -308,7 +360,7 @@ const ProjectForm = ({ initial, onSubmit, onCancel, submitLabel = "Save Project"
           disabled={uploading}
           className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {uploading ? <span className="h-3.5 w-3.5 animate-spin rounded-full border border-line border-t-accent" /> : <Upload className="w-3.5 h-3.5" aria-hidden="true" />}
+          {uploading ? <span className="h-3.5 w-3.5 animate-spin rounded-full border border-line-control border-t-accent" /> : <Upload className="w-3.5 h-3.5" aria-hidden="true" />}
           <span>{uploading ? "Saving" : submitLabel}</span>
         </button>
       </div>

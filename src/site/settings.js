@@ -6,25 +6,25 @@ export const SITE_GROUPS = ['hero', 'about', 'cv', 'connect', 'showcase', 'brand
 
 export const DEFAULT_SETTINGS = {
   hero: {
-    eyebrow: 'Portofolio / 2026',
+    eyebrow: 'Portfolio / 2026',
     titleTop: 'Frontend',
     titleBottom: 'Developer',
     tagline:
-      'Membangun antarmuka web yang jelas dan aksesibel dengan React dan Cloudflare.',
-    roles: ['Mahasiswa Jaringan & Telekomunikasi', 'Penggemar Teknologi'],
+      'I build clear, accessible web interfaces with React and Cloudflare.',
+    roles: ['Networks & Telecommunications Student', 'Technology Enthusiast'],
     techStack: ['React', 'Javascript', 'Node.js', 'Tailwind'],
   },
   about: {
-    heading: 'Saya membangun antarmuka web yang cepat, jelas, dan enak dipakai.',
+    heading: 'I build web interfaces that are fast, clear, and easy to use.',
     summary:
-      'Saya adalah mahasiswa Teknik Informatika yang berfokus pada pengembangan Front-End. Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan.',
-    quote: 'Memanfaatkan AI sebagai alat profesional, bukan pengganti.',
+      'I am an Informatics Engineering student focused on Front-End development. I care about creating engaging digital experiences and always aim to deliver the best solution for every project I work on.',
+    quote: 'Using AI as a professional tool, not a replacement.',
     photoUrl: '/Photo-opt.webp',
     photoThumbUrl: '/Photo-opt-320w.webp',
   },
   cv: {
     summary:
-      'Mahasiswa Teknik Informatika yang fokus pada pengembangan Front-End Web dan aplikasi web berbasis edge. Membangun antarmuka React yang responsif dan aksesibel, dipadukan dengan Cloudflare Workers, D1, dan R2, dengan prioritas pada performa, arsitektur bersih, dan pengiriman yang andal.',
+      'Informatics Engineering student focused on Front-End Web development and edge-based web applications. I build responsive, accessible React interfaces paired with Cloudflare Workers, D1, and R2, with an emphasis on performance, clean architecture, and reliable delivery.',
     skills: [
       {
         group: 'Front-End',
@@ -35,24 +35,24 @@ export const DEFAULT_SETTINGS = {
         items: ['Node.js', 'Hono', 'Cloudflare Workers', 'D1 / SQLite', 'R2 Storage'],
       },
       {
-        group: 'Tooling & Kualitas',
+        group: 'Tooling & Quality',
         items: ['Git', 'GitHub Actions', 'ESLint', 'Miniflare', 'REST APIs'],
       },
     ],
     experience: {
-      role: 'Pengembang Web Front-End & Edge',
-      period: '2021 sampai sekarang',
-      org: 'Proyek independen',
+      role: 'Front-End & Edge Web Developer',
+      period: '2021 to present',
+      org: 'Independent projects',
       bullets: [
-        'Membangun SPA interaktif dengan React, Vite, dan Tailwind CSS.',
-        'Mengembangkan REST API dan dashboard CMS di Cloudflare Workers, D1, dan R2.',
-        'Menerapkan injeksi metadata SEO, pengujian otomatis, dan pipeline CI.',
+        'Built interactive SPAs with React, Vite, and Tailwind CSS.',
+        'Developed REST APIs and CMS dashboards on Cloudflare Workers, D1, and R2.',
+        'Implemented SEO metadata injection, automated testing, and CI pipelines.',
       ],
     },
     education: {
-      school: 'Teknik Informatika',
-      status: 'Mahasiswa',
-      note: 'Fokus pada Rekayasa Web, Jaringan Komputer, dan Sistem Perangkat Lunak.',
+      school: 'Informatics Engineering',
+      status: 'Student',
+      note: 'Focus on Web Engineering, Computer Networks, and Software Systems.',
     },
     archiveUrl: 'https://drive.google.com/drive/folders/1VY120YxtPM9WOocbYPP3dxISybcN8Akx?usp=sharing',
   },
@@ -74,8 +74,8 @@ export const DEFAULT_SETTINGS = {
     ],
   },
   showcase: {
-    heading: 'Portofolio',
-    subheading: 'Proyek, sertifikat, dan teknologi yang saya pakai.',
+    heading: 'Portfolio',
+    subheading: 'Projects, certificates, and technologies I use.',
   },
   brand: {
     siteName: 'Maceng',

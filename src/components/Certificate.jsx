@@ -29,7 +29,7 @@ const Certificate = ({ ImgSertif }) => {
     return (
       <div className="flex aspect-[16/11.5] flex-col items-center justify-center gap-2 border border-dashed border-line text-quiet">
         <Maximize2 className="w-4 h-4" aria-hidden="true" />
-        <p className="text-[11px] uppercase tracking-tight2">Gambar tidak tersedia</p>
+        <p className="text-[11px] uppercase tracking-tight2">Image unavailable</p>
       </div>
     );
   }
@@ -40,12 +40,12 @@ const Certificate = ({ ImgSertif }) => {
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Lihat sertifikat"
-        className="group relative block w-full overflow-hidden rounded-panel border border-line bg-surface-deep transition-colors duration-200 ease-craft hover:border-ink/40 cursor-pointer"
+        aria-label="View certificate"
+        className="group relative block w-full overflow-hidden rounded-panel border border-line-control bg-surface-deep transition-colors duration-200 ease-craft hover:border-ink/70 cursor-pointer"
       >
         <img
           {...imgProps}
-          alt="Sertifikat"
+          alt="Certificate"
           loading="lazy"
           decoding="async"
           width={1280}
@@ -56,7 +56,7 @@ const Certificate = ({ ImgSertif }) => {
 
         <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface-deep/85 text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100">
           <Maximize2 className="w-6 h-6" aria-hidden="true" />
-          <span className="text-xs uppercase font-medium leading-none tracking-tighter">Lihat Sertifikat</span>
+          <span className="text-xs uppercase font-medium leading-none tracking-tighter">View Certificate</span>
         </span>
       </button>
 
@@ -64,7 +64,7 @@ const Certificate = ({ ImgSertif }) => {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Tampilan penuh sertifikat"
+          aria-label="Full certificate view"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-deep/95"
           onClick={() => setOpen(false)}
         >
@@ -76,14 +76,14 @@ const Certificate = ({ ImgSertif }) => {
               ref={closeRef}
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Tutup pratinjau sertifikat"
-              className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center border border-line bg-surface text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+              aria-label="Close certificate preview"
+              className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center border border-line-control bg-surface text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
             <img
               src={ImgSertif}
-              alt="Tampilan penuh sertifikat"
+              alt="Full certificate view"
               width={1280}
               height={920}
               decoding="async"

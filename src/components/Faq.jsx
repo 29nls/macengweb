@@ -10,7 +10,7 @@ export default function Faq() {
             FAQ
           </p>
           <h2 className="font-display text-3xl font-black uppercase leading-heading tracking-tighter text-ink sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
-            Pertanyaan yang sering diajukan
+            Frequently asked questions
           </h2>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">

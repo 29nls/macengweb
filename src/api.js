@@ -19,7 +19,7 @@ const request = async (path, options = {}) => {
   // Token kedaluwarsa atau tidak valid: bersihkan dan beri tahu halaman login.
   if (res.status === 401 && token) {
     localStorage.removeItem('maceng_token')
-    sessionStorage.setItem(SESSION_KEY, 'Sesi berakhir. Silakan masuk lagi.')
+    sessionStorage.setItem(SESSION_KEY, 'Session expired. Please sign in again.')
   }
 
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)

@@ -48,7 +48,7 @@ Local admin: `maceng@local.dev` / `maceng123`, seeded in `server/index.js`.
 
 ## Conventions
 
-- UI copy is Indonesian; code identifiers and API fields stay English. Match the surrounding language rather than translating.
+- UI copy, metadata, and status/empty/error strings are English; code identifiers and API fields stay English. Content stored in the database (project descriptions, comments) is authored separately.
 - Visual tokens live in `tailwind.config.js` and `:root` in `src/index.css`, both derived from `design.md`. Do not add a second color, radius, or motion system.
 - Radius `0` for panels and inputs, `2px` for chips. One accent (`#f65893`). One glass element per page, the fixed nav.
 - Controls are at least 44x44. Every form field gets a visible label. Dialogs close on Escape and restore focus to their trigger.

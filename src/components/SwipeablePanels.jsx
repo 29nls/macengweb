@@ -14,7 +14,7 @@ import { animate, motion, useDragControls, useMotionValue } from "framer-motion"
  * Swipe sentuh/pen memakai drag framer-motion dengan constraints berupa ref
  * viewport sehingga track bisa mengikuti jari lalu terkunci di panel
  * terdekat. Drag mouse sengaja dinonaktifkan agar seleksi teks dan klik di
- * desktop tidak terganggu. Navigasi keyboard (arrow kiri/kanan) tetap aktif.
+ * desktop tidak terganggu. Navigasi keyboard ditangani oleh tablist di induk.
  */
 export default function SwipeablePanels({
   index,
@@ -66,15 +66,6 @@ export default function SwipeablePanels({
     [index, onChangeIndex, clampIndex]
   );
 
-  // Navigasi keyboard (pengganti fitur aksesibilitas SwipeableViews).
-  const handleKeyDown = useCallback(
-    (e) => {
-      if (e.key === "ArrowLeft") commitIndex(index + (isRtl ? 1 : -1));
-      if (e.key === "ArrowRight") commitIndex(index + (isRtl ? -1 : 1));
-    },
-    [index, commitIndex, isRtl]
-  );
-
   // Mulai drag hanya untuk sentuh/pen (bukan mouse).
   const handlePointerDown = useCallback(
     (e) => {
@@ -104,11 +95,9 @@ export default function SwipeablePanels({
   return (
     <div
       ref={viewportRef}
-      tabIndex={0}
-      onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       aria-live="polite"
-      style={{ overflow: "hidden", outline: "none", ...containerStyle }}
+      style={{ overflow: "hidden", ...containerStyle }}
       {...rest}
     >
       <motion.div

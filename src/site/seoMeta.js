@@ -6,59 +6,59 @@ export const SITE_URL = 'https://maceng.my.id'
 export const DEFAULT_EMAIL = 'niellsamosir@gmail.com'
 export const DEFAULT_IMAGE = `${SITE_URL}/Meta.jpg`
 
-export const HOME_TITLE = 'Front-End Web Developer React dan Cloudflare | Maceng'
+export const HOME_TITLE = 'Front-End Web Developer React and Cloudflare | Maceng'
 export const HOME_DESCRIPTION =
-  'Maceng, Front-End Web Developer Indonesia. Membangun antarmuka React dan Cloudflare yang cepat, aksesibel, dan rapi. Lihat portofolio dan CV saya sekarang.'
+  'Maceng, an Indonesia-based Front-End Web Developer building fast, accessible, and polished React and Cloudflare interfaces. View my portfolio and CV now.'
 export const HOME_KEYWORDS =
-  'Maceng, Front-End Web Developer, React, Vite, Tailwind CSS, Cloudflare Workers, portofolio'
+  'Maceng, Front-End Web Developer, React, Vite, Tailwind CSS, Cloudflare Workers, portfolio'
 
 export const TECH_NOTES = {
-  React: 'antarmuka berbasis komponen',
-  Vite: 'build dan server pengembangan yang cepat',
-  'Tailwind CSS': 'sistem utilitas CSS',
-  Hono: 'framework routing API yang ringan',
-  'Cloudflare Workers': 'runtime edge tanpa mengelola server',
-  D1: 'basis data SQLite yang terdistribusi',
-  R2: 'penyimpanan objek untuk gambar',
-  JavaScript: 'bahasa utama sisi klien',
-  TypeScript: 'JavaScript dengan tipe statis',
-  'Node.js': 'runtime JavaScript di server',
+  React: 'component-based interfaces',
+  Vite: 'fast builds and development server',
+  'Tailwind CSS': 'utility-first CSS system',
+  Hono: 'lightweight API routing framework',
+  'Cloudflare Workers': 'serverless edge runtime',
+  D1: 'distributed SQLite database',
+  R2: 'object storage for images',
+  JavaScript: 'primary client-side language',
+  TypeScript: 'JavaScript with static types',
+  'Node.js': 'JavaScript runtime on the server',
 }
 
-export const TECH_SUMMARY = `Teknologi yang saya pakai beserta perannya: ${Object.entries(TECH_NOTES)
-  .map(([tech, note]) => `${tech} untuk ${note}`)
+export const TECH_SUMMARY = `Technologies I use and their roles: ${Object.entries(TECH_NOTES)
+  .map(([tech, note]) => `${tech} for ${note}`)
   .join(', ')}.`
 
 export const FAQ_ITEMS = [
   {
-    question: 'Siapa Maceng?',
+    question: 'Who is Maceng?',
     answer:
-      'Maceng adalah mahasiswa Teknik Informatika dan Front-End Web Developer yang membangun antarmuka web dengan React, Vite, dan Tailwind CSS.',
+      'Maceng is an Informatics Engineering student and Front-End Web Developer who builds web interfaces with React, Vite, and Tailwind CSS.',
   },
   {
-    question: 'Apa fokus pengembangan web yang Anda kerjakan?',
+    question: 'What kind of web development work do you do?',
     answer:
-      'Saya mengerjakan antarmuka React yang responsif dan aksesibel, dashboard admin, serta REST API di Cloudflare Workers dengan D1 dan R2.',
+      'I build responsive, accessible React interfaces, admin dashboards, and REST APIs on Cloudflare Workers with D1 and R2.',
   },
   {
-    question: 'Teknologi apa yang digunakan di portofolio ini?',
+    question: 'What technologies does this portfolio use?',
     answer:
-      'Situs ini memakai React, Vite, Tailwind CSS, Hono, Cloudflare Workers, D1, dan R2. Proyek lain juga memakai JavaScript, TypeScript, Python, Node.js, Git, dan GitHub Actions.',
+      'This site uses React, Vite, Tailwind CSS, Hono, Cloudflare Workers, D1, and R2. Other projects also use JavaScript, TypeScript, Python, Node.js, Git, and GitHub Actions.',
   },
   {
-    question: 'Bagaimana cara melihat CV dan portofolio?',
+    question: 'How can I view the CV and portfolio?',
     answer:
-      'Buka halaman CV di /cv untuk ringkasan pengalaman dan keahlian, lalu lihat detail proyek di halaman Portofolio. Semua tautan tersedia di navigasi atas.',
+      'Open the CV page at /cv for a summary of experience and skills, then view project details in the Portfolio section. All links are available in the top navigation.',
   },
   {
-    question: 'Bagaimana cara menghubungi Maceng?',
+    question: 'How can I contact Maceng?',
     answer:
-      'Kirim pesan melalui formulir kontak di halaman utama atau email ke alamat yang tertera di bagian Kontak dan footer situs.',
+      'Send a message through the contact form on the home page or email the address listed in the Contact section and site footer.',
   },
   {
-    question: 'Apakah kode sumber proyek tersedia?',
+    question: 'Is the project source code available?',
     answer:
-      'Profil GitHub 29nls berisi repositori publik yang dapat dilihat. Beberapa proyek mungkin memiliki kode sumber privat.',
+      'The GitHub profile 29nls contains public repositories you can view. Some projects may have private source code.',
   },
 ]
 
@@ -113,7 +113,7 @@ export const homeJsonLd = (settings = {}) => {
         url: `${SITE_URL}/`,
         name: siteName,
         description: HOME_DESCRIPTION,
-        inLanguage: 'id-ID',
+        inLanguage: 'en-US',
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       {
@@ -123,16 +123,16 @@ export const homeJsonLd = (settings = {}) => {
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/Photo-opt-320w.webp`,
         email,
-        description: 'Portofolio pribadi Maceng, Front-End Web Developer.',
+        description: 'Personal portfolio of Maceng, Front-End Web Developer.',
         address: {
           '@type': 'PostalAddress',
           addressCountry: 'ID',
         },
         contactPoint: {
           '@type': 'ContactPoint',
-          contactType: 'Pertanyaan umum',
+          contactType: 'General inquiries',
           email,
-          availableLanguage: ['Indonesian'],
+          availableLanguage: ['English', 'Indonesian'],
           areaServed: { '@type': 'Country', name: 'Indonesia' },
         },
         ...(sameAs.length ? { sameAs } : {}),
@@ -183,7 +183,7 @@ export const webPageJsonLd = (type, { name, description, url, settings = {} }) =
     name,
     description,
     url,
-    inLanguage: 'id-ID',
+    inLanguage: 'en-US',
     isPartOf: { '@id': `${SITE_URL}/#website`, name: siteName, url: `${SITE_URL}/` },
   }
 }
@@ -194,7 +194,7 @@ export const cvJsonLd = (settings = {}) => {
   return {
     ...webPageJsonLd('ProfilePage', {
       name: `CV ${siteName}, Front-End Web Developer`,
-      description: `Curriculum Vitae ${siteName}, Front-End Web Developer dan mahasiswa Teknik Informatika.`,
+      description: `Curriculum Vitae of ${siteName}, Front-End Web Developer and Informatics Engineering student.`,
       url: `${SITE_URL}/cv`,
       settings,
     }),
@@ -246,7 +246,7 @@ export const getPageMeta = (page, { settings = {}, project = null } = {}) => {
     const slug = toSlug(project.Title)
     const canonical = `${SITE_URL}/project/${slug}`
     const description = clipText(
-      project.Description || `Proyek ${project.Title} oleh ${siteName}, Front-End Web Developer.`,
+      project.Description || `Project ${project.Title} by ${siteName}, Front-End Web Developer.`,
       155,
     )
     const image = project.Img
@@ -275,54 +275,54 @@ export const getPageMeta = (page, { settings = {}, project = null } = {}) => {
     },
     cv: {
       title: `CV | ${siteName}, Front-End Web Developer`,
-      description: `Curriculum Vitae ${siteName}, Front-End Web Developer dan mahasiswa Teknik Informatika. Lihat pengalaman, keahlian React, dan proyek pilihan.`,
+      description: `Curriculum Vitae of ${siteName}, Front-End Web Developer and Informatics Engineering student. Explore experience, React skills, and selected projects.`,
       canonical: `${SITE_URL}/cv`,
       image: DEFAULT_IMAGE,
       robots: 'index, follow',
       jsonLd: cvJsonLd(settings),
     },
     about: {
-      title: `Tentang ${siteName} | Front-End Web Developer`,
-      description: `Kenali ${siteName}, mahasiswa Teknik Informatika dan Front-End Web Developer yang membangun antarmuka React dan aplikasi edge Cloudflare.`,
+      title: `About ${siteName} | Front-End Web Developer`,
+      description: `Get to know ${siteName}, an Informatics Engineering student and Front-End Web Developer building React interfaces and edge applications on Cloudflare.`,
       canonical: `${SITE_URL}/about`,
       image: DEFAULT_IMAGE,
       robots: 'index, follow',
       jsonLd: webPageJsonLd('AboutPage', {
-        name: `Tentang ${siteName}`,
-        description: `Tentang ${siteName}, Front-End Web Developer dan mahasiswa Teknik Informatika.`,
+        name: `About ${siteName}`,
+        description: `About ${siteName}, Front-End Web Developer and Informatics Engineering student.`,
         url: `${SITE_URL}/about`,
         settings,
       }),
     },
     privacy: {
-      title: `Kebijakan Privasi | ${siteName}`,
-      description: `Kebijakan privasi ${siteName}: data yang dikumpulkan lewat formulir kontak, komentar, Turnstile, dan cara data digunakan.`,
+      title: `Privacy Policy | ${siteName}`,
+      description: `Privacy policy for ${siteName}: data collected through the contact form, comments, and Turnstile, and how that data is used.`,
       canonical: `${SITE_URL}/privacy-policy`,
       image: DEFAULT_IMAGE,
       robots: 'index, follow',
       jsonLd: webPageJsonLd('WebPage', {
-        name: `Kebijakan Privasi ${siteName}`,
-        description: `Kebijakan privasi situs ${siteName}.`,
+        name: `Privacy Policy for ${siteName}`,
+        description: `Privacy policy for the ${siteName} website.`,
         url: `${SITE_URL}/privacy-policy`,
         settings,
       }),
     },
     terms: {
-      title: `Syarat dan Ketentuan | ${siteName}`,
-      description: `Syarat dan ketentuan penggunaan situs portofolio ${siteName}, termasuk konten, komentar, tautan eksternal, dan batasan tanggung jawab.`,
+      title: `Terms of Service | ${siteName}`,
+      description: `Terms of service for the ${siteName} portfolio website, covering content, comments, external links, and liability limits.`,
       canonical: `${SITE_URL}/terms-of-service`,
       image: DEFAULT_IMAGE,
       robots: 'index, follow',
       jsonLd: webPageJsonLd('WebPage', {
-        name: `Syarat dan Ketentuan ${siteName}`,
-        description: `Syarat dan ketentuan situs ${siteName}.`,
+        name: `Terms of Service for ${siteName}`,
+        description: `Terms of service for the ${siteName} website.`,
         url: `${SITE_URL}/terms-of-service`,
         settings,
       }),
     },
     notFound: {
-      title: `Halaman Tidak Ditemukan | ${siteName}`,
-      description: `Halaman yang Anda cari tidak tersedia di ${siteName}. Kembali ke beranda atau lihat portofolio.`,
+      title: `Page Not Found | ${siteName}`,
+      description: `The page you are looking for is not available on ${siteName}. Return home or view the portfolio.`,
       canonical: null,
       image: DEFAULT_IMAGE,
       robots: 'noindex, follow',
@@ -331,4 +331,34 @@ export const getPageMeta = (page, { settings = {}, project = null } = {}) => {
   }
 
   return pages[page] || pages.notFound
+}
+
+const ADMIN_SECTIONS = {
+  projects: 'Projects',
+  certificates: 'Certificates',
+  comments: 'Comments',
+  site: 'Site',
+}
+
+export const getAdminMeta = (path = '/dashboard') => {
+  if (path === '/login') {
+    return {
+      title: 'Sign In | Maceng',
+      description: 'Admin sign-in for the Maceng portfolio dashboard.',
+      canonical: null,
+      image: DEFAULT_IMAGE,
+      robots: 'noindex, nofollow',
+      jsonLd: null,
+    }
+  }
+  const section = path.startsWith('/dashboard/') ? path.split('/')[2] : ''
+  const label = ADMIN_SECTIONS[section]
+  return {
+    title: label ? `${label} | Dashboard | Maceng` : 'Dashboard | Maceng',
+    description: 'Content management dashboard for maceng.my.id.',
+    canonical: null,
+    image: DEFAULT_IMAGE,
+    robots: 'noindex, nofollow',
+    jsonLd: null,
+  }
 }

@@ -25,11 +25,11 @@ import { getPageMeta, TECH_NOTES } from "../site/seoMeta";
 import { HOME_SERVICES, HOME_STANDARDS, PROJECT_CTA } from "../site/homeContent";
 
 const RELATED_LINKS = [
-  { href: "/#Portofolio", label: "Daftar portofolio" },
-  { href: "/about", label: "Tentang Maceng" },
-  { href: "/cv", label: "CV dan pengalaman" },
-  { href: "/#Contact", label: "Hubungi saya" },
-  { href: "/", label: "Beranda" },
+  { href: "/#Portofolio", label: "Project portfolio" },
+  { href: "/about", label: "About Maceng" },
+  { href: "/cv", label: "CV and experience" },
+  { href: "/#Contact", label: "Contact Me" },
+  { href: "/", label: "Home" },
 ];
 
 const relatedLinkClass =
@@ -80,13 +80,13 @@ const FeatureItem = ({ feature }) => (
 const ProjectStats = ({ project }) => (
   <dl className="grid grid-cols-2 divide-x divide-line border border-line bg-surface">
     <div className="p-4">
-      <dt className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Total Teknologi</dt>
+      <dt className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Total Technologies</dt>
       <dd className="mt-1 text-2xl font-medium tabular-nums text-ink">
         {project?.TechStack?.length || 0}
       </dd>
     </div>
     <div className="p-4">
-      <dt className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Fitur Utama</dt>
+      <dt className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Key Features</dt>
       <dd className="mt-1 text-2xl font-medium tabular-nums text-ink">
         {project?.Features?.length || 0}
       </dd>
@@ -98,9 +98,9 @@ const handleGithubClick = (githubLink) => {
   if (githubLink === "Private") {
     Swal.fire({
       icon: "info",
-      title: "Kode Sumber Privat",
-      text: "Maaf, kode sumber proyek ini bersifat privat.",
-      confirmButtonText: "Mengerti",
+      title: "Private Source Code",
+      text: "Sorry, this project's source code is private.",
+      confirmButtonText: "Got it",
       confirmButtonColor: "#0a66c2",
       background: "#ffffff",
       color: "#191919",
@@ -114,7 +114,7 @@ const actionPrimary =
   "inline-flex h-11 items-center gap-2 border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white";
 
 const actionSecondary =
-  "inline-flex h-11 items-center gap-2 border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink";
+  "inline-flex h-11 items-center gap-2 border border-line-control px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/70 hover:text-ink";
 
 const StatusScreen = ({ code, title, description, actions }) => (
   <div className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
@@ -135,7 +135,8 @@ const scrollToPortfolioSection = () => {
     const section = document.querySelector("#Portofolio");
     if (section) {
       clearInterval(timer);
-      section.scrollIntoView({ behavior: "smooth" });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      section.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     } else if (++attempts > 120) {
       clearInterval(timer);
     }
@@ -153,32 +154,32 @@ const ProjectNotFound = ({ slug }) => {
   return (
     <>
       <SeoHead
-        title="Proyek Tidak Ditemukan | Maceng"
-        description="Tautan proyek tidak cocok dengan proyek yang sudah dipublikasikan di maceng.my.id."
+        title="Project Not Found | Maceng"
+        description="The project link does not match any published project on maceng.my.id."
         canonical={null}
         robots="noindex, follow"
         jsonLd={null}
       />
       <StatusScreen
         code="404"
-        title="Proyek tidak ditemukan"
+        title="Project not found"
         description={
           <>
-            Tautan dengan alamat{" "}
-            <span className="text-ink break-all">{slug}</span> tidak cocok dengan
-            proyek mana pun. Mungkin tautannya salah ketik, atau proyeknya sudah
-            tidak ada lagi.
+            The link{" "}
+            <span className="text-ink break-all">{slug}</span> does not match any
+            project. The address may be mistyped, or the project may no longer
+            exist.
           </>
         }
         actions={
           <>
             <Link to="/" className={actionPrimary}>
               <Home className="w-4 h-4" aria-hidden="true" />
-              <span>Kembali ke Beranda</span>
+              <span>Back to Home</span>
             </Link>
             <button type="button" onClick={goToProjects} className={actionSecondary}>
               <Layers className="w-4 h-4" aria-hidden="true" />
-              <span>Lihat Semua Proyek</span>
+              <span>View All Projects</span>
             </button>
           </>
         }
@@ -190,25 +191,25 @@ const ProjectNotFound = ({ slug }) => {
 const ProjectLoadError = ({ onRetry }) => (
   <>
     <SeoHead
-      title="Gagal Memuat Proyek | Maceng"
-      description="Data proyek gagal dimuat dari server maceng.my.id. Coba muat ulang halaman."
+      title="Failed to Load Project | Maceng"
+      description="Project data failed to load from the maceng.my.id server. Try reloading the page."
       canonical={null}
       robots="noindex, follow"
       jsonLd={null}
     />
     <StatusScreen
       code="Error"
-      title="Gagal memuat proyek"
-      description="Kami tidak bisa mengambil data proyek dari server. Periksa koneksi internetmu, lalu coba lagi."
+      title="Failed to load project"
+      description="We could not fetch project data from the server. Check your internet connection and try again."
       actions={
         <>
           <button type="button" onClick={onRetry} className={actionPrimary}>
             <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            <span>Coba Lagi</span>
+            <span>Try Again</span>
           </button>
           <Link to="/" className={actionSecondary}>
             <Home className="w-4 h-4" aria-hidden="true" />
-            <span>Kembali ke Beranda</span>
+            <span>Back to Home</span>
           </Link>
         </>
       }
@@ -249,7 +250,7 @@ const ProjectDetails = () => {
           setStatus("notfound");
         }
       } catch (error) {
-        console.error("Gagal memuat project dari API:", error.message);
+        console.error("Failed to load project from API:", error.message);
         if (cancelled) return;
         if (!cachedProject) setStatus("error");
       }
@@ -274,7 +275,7 @@ const ProjectDetails = () => {
     return (
       <div className="flex min-h-screen items-center justify-center bg-surface">
         <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet" role="status">
-          Memuat proyek
+          Loading project
         </p>
       </div>
     );
@@ -303,10 +304,10 @@ const ProjectDetails = () => {
               className={actionSecondary}
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Kembali</span>
+              <span>Back</span>
             </button>
             <div className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
-              <span>Proyek</span>
+              <span>Project</span>
               <ChevronRight className="w-3 h-3" aria-hidden="true" />
               <span className="truncate text-muted">{project.Title}</span>
             </div>
@@ -336,7 +337,7 @@ const ProjectDetails = () => {
                     className={actionPrimary}
                   >
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    <span>Buka Demo</span>
+                    <span>Open Demo</span>
                   </a>
                 )}
 
@@ -355,7 +356,7 @@ const ProjectDetails = () => {
               </div>
 
               <div className="space-y-3">
-                <SectionLabel>Teknologi yang Dipakai</SectionLabel>
+                <SectionLabel>Technologies Used</SectionLabel>
                 {project.TechStack.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
                     {project.TechStack.map((tech) => (
@@ -363,16 +364,16 @@ const ProjectDetails = () => {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-quiet">Belum ada teknologi yang dicatat.</p>
+                  <p className="text-sm text-quiet">No technologies recorded yet.</p>
                 )}
               </div>
 
               <div className="space-y-3">
-                <SectionLabel>Pendekatan Teknis</SectionLabel>
+                <SectionLabel>Technical Approach</SectionLabel>
                 <p className="text-sm leading-relaxed text-muted">
-                  Proyek ini dikerjakan melalui tahap diskusi kebutuhan, perancangan struktur halaman dan API, implementasi, pengujian, lalu rilis.
+                  This project went through requirements discussion, page and API structure design, implementation, testing, and release.
                   {project.TechStack.length > 0 &&
-                    ` Teknologi yang tercatat dipakai: ${project.TechStack.join(", ")}.`}
+                    ` Technologies recorded for this project: ${project.TechStack.join(", ")}.`}
                 </p>
                 {project.TechStack.filter((tech) => TECH_NOTES[tech]).length > 0 && (
                   <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
@@ -402,13 +403,13 @@ const ProjectDetails = () => {
 
               {hasCaseStudy && (
                 <div className="space-y-4">
-                  <SectionLabel>Konteks Proyek</SectionLabel>
+                  <SectionLabel>Project Context</SectionLabel>
                   <dl className="divide-y divide-line border border-line bg-surface">
                     {project.Problem && (
                       <div className="p-5 space-y-2">
                         <dt className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           <Target className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Tantangan</span>
+                          <span>Challenge</span>
                         </dt>
                         <dd className="text-sm text-muted leading-relaxed">{project.Problem}</dd>
                       </div>
@@ -417,7 +418,7 @@ const ProjectDetails = () => {
                       <div className="p-5 space-y-2">
                         <dt className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Peran Saya</span>
+                          <span>My Role</span>
                         </dt>
                         <dd className="text-sm text-muted leading-relaxed">{project.Role}</dd>
                       </div>
@@ -426,7 +427,7 @@ const ProjectDetails = () => {
                       <div className="p-5 space-y-2">
                         <dt className="flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-quiet">
                           <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Hasil</span>
+                          <span>Outcome</span>
                         </dt>
                         <dd className="text-sm text-muted leading-relaxed">{project.Impact}</dd>
                       </div>
@@ -436,7 +437,7 @@ const ProjectDetails = () => {
               )}
 
               <div className="space-y-3">
-                <SectionLabel>Fitur Utama</SectionLabel>
+                <SectionLabel>Key Features</SectionLabel>
                 {project.Features.length > 0 ? (
                   <ul className="border border-line bg-surface px-5">
                     {project.Features.map((feature) => (
@@ -444,7 +445,7 @@ const ProjectDetails = () => {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-sm text-quiet">Belum ada fitur yang dicatat.</p>
+                  <p className="text-sm text-quiet">No features recorded yet.</p>
                 )}
               </div>
             </div>
@@ -452,10 +453,10 @@ const ProjectDetails = () => {
 
           <section className="space-y-3 border-t border-line pt-10">
             <h2 className="font-display text-2xl font-bold tracking-tight2 text-ink">
-              Kualitas dan aksesibilitas
+              Quality and accessibility
             </h2>
             <p className="text-sm leading-relaxed text-muted">
-              Standar yang saya terapkan saat mengerjakan proyek ini:
+              Standards I apply when working on this project:
             </p>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
               {HOME_STANDARDS.items.map((item) => (
@@ -466,24 +467,24 @@ const ProjectDetails = () => {
 
           <section className="space-y-3 border-t border-line pt-10">
             <h2 className="font-display text-2xl font-bold tracking-tight2 text-ink">
-              Hal yang bisa dipelajari atau dipakai ulang
+              What can be learned or reused
             </h2>
             <p className="text-sm leading-relaxed text-muted">
-              Proyek {project.Title} dapat menjadi referensi bila Anda ingin membangun aplikasi dengan kebutuhan serupa. Bagian yang bisa dipakai ulang:
+              The {project.Title} project can serve as a reference if you want to build an application with similar needs. Reusable parts:
             </p>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
               {project.TechStack.length > 0 && (
                 <li>
-                  Susunan teknologi: {project.TechStack.join(", ")}. Peran tiap teknologi dijelaskan di bagian Pendekatan Teknis.
+                  Technology stack: {project.TechStack.join(", ")}. The role of each technology is explained in the Technical Approach section.
                 </li>
               )}
               {project.Features.length > 0 && (
                 <li>
-                  Daftar fitur utama di halaman ini dapat dijadikan acuan ruang lingkup awal, lalu disesuaikan dengan kebutuhan Anda.
+                  The key feature list on this page can serve as an initial scope reference, then be adapted to your needs.
                 </li>
               )}
               <li>
-                Alur kerja yang sama dapat diterapkan di proyek lain: diskusi kebutuhan, rancang struktur, implementasi, uji, lalu rilis.
+                The same workflow can be applied to other projects: discuss requirements, design the structure, implement, test, then release.
               </li>
             </ul>
           </section>
@@ -508,20 +509,20 @@ const ProjectDetails = () => {
             </ul>
             <div className="flex flex-wrap gap-3">
               <a href="/#Contact" className={actionPrimary}>
-                Hubungi saya
+                Contact Me
               </a>
               <a href="/cv" className={actionSecondary}>
-                Lihat CV
+                View CV
               </a>
               <Link to="/about" className={actionSecondary}>
-                Tentang saya
+                About Me
               </Link>
             </div>
           </section>
 
           <section className="space-y-3 border-t border-line pt-10">
             <h2 className="font-display text-2xl font-bold tracking-tight2 text-ink">
-              Tautan terkait
+              Related links
             </h2>
             <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
               {RELATED_LINKS.map((link) => (

@@ -3,11 +3,14 @@ import { api, takeSessionMessage } from "../api";
 import { useNavigate } from 'react-router-dom'
 import { Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react'
 import TurnstileWidget from '../components/TurnstileWidget'
+import SeoHead from '../components/SeoHead'
 import { hasTurnstileKey } from '../site/turnstileKey'
+import { getAdminMeta } from '../site/seoMeta'
 
 
+const LOGIN_META = getAdminMeta('/login')
 const fieldClass =
-  'w-full border border-line bg-surface-deep py-3 pl-11 pr-4 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent'
+  'w-full border border-line-control bg-surface-deep py-3 pl-11 pr-4 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -53,7 +56,9 @@ export default function Login() {
   }
 
   return (
-    <main id="main-content" className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
+    <>
+      <SeoHead {...LOGIN_META} />
+      <main id="main-content" tabIndex={-1} className="flex min-h-screen items-center justify-center bg-surface px-[3%]">
       <div className="w-full max-w-sm border border-line bg-surface p-8 space-y-6">
         <div className="space-y-2">
           <p className="text-xs uppercase font-medium leading-none tracking-tighter text-quiet">Admin</p>
@@ -104,7 +109,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setShowPassword(prev => !prev)}
-                aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
                 className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center text-quiet transition-colors duration-200 hover:text-ink"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -119,7 +124,7 @@ export default function Login() {
           />
           {needsToken && widgetState === 'loading' && !turnstileToken && (
             <p className="text-xs text-quiet" role="status">
-              Menyiapkan verifikasi.
+              Preparing verification.
             </p>
           )}
 
@@ -135,7 +140,7 @@ export default function Login() {
             className="inline-flex h-11 w-full items-center justify-center gap-2 border border-accent text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading ? (
-              <span className="h-4 w-4 animate-spin rounded-full border border-line border-t-accent" />
+              <span className="h-4 w-4 animate-spin rounded-full border border-line-control border-t-accent" />
             ) : (
               <>
                 <span>Sign In</span>
@@ -145,6 +150,7 @@ export default function Login() {
           </button>
         </form>
       </div>
-    </main>
+      </main>
+    </>
   )
 }

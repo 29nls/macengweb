@@ -25,10 +25,10 @@ function RetryButton({ onRetry }) {
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+        className="inline-flex h-11 items-center gap-2 border border-line-control px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/70 hover:text-ink"
       >
         <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-        Coba Lagi
+        Try Again
       </button>
     </div>
   );
@@ -37,7 +37,7 @@ function RetryButton({ onRetry }) {
 export function PortfolioSkeleton({ variant = "projects" }) {
   const isCertificates = variant === "certificates";
   return (
-    <div className="w-full" role="status" aria-live="polite" aria-label="Memuat data">
+    <div className="w-full" role="status" aria-live="polite" aria-label="Loading data">
       <div className={`grid gap-4 ${isCertificates ? "md:grid-cols-3" : "md:grid-cols-2 2xl:grid-cols-3"}`}>
         {Array.from({ length: isCertificates ? 3 : 4 }).map((_, i) => (
           <div key={i} className="border border-line bg-surface p-5">
@@ -67,11 +67,11 @@ export function PortfolioEmpty({ variant = "projects" }) {
           <Code className="w-5 h-5" aria-hidden="true" />
         )
       }
-      title={isCertificates ? "Belum Ada Sertifikat" : "Belum Ada Proyek"}
+      title={isCertificates ? "No Certificates Yet" : "No Projects Yet"}
       message={
         isCertificates
-          ? "Sertifikat akan ditampilkan di sini begitu tersedia. Silakan cek kembali nanti."
-          : "Proyek akan ditampilkan di sini begitu tersedia. Silakan cek kembali nanti."
+          ? "Certificates will appear here once available. Please check back later."
+          : "Projects will appear here once available. Please check back later."
       }
     />
   );
@@ -83,8 +83,8 @@ export function PortfolioError({ variant = "projects", onRetry }) {
     <div>
       <PanelHeading
         icon={<CloudOff className="w-5 h-5" aria-hidden="true" />}
-        title={isCertificates ? "Gagal Memuat Sertifikat" : "Gagal Memuat Proyek"}
-        message="Terjadi kendala saat mengambil data. Periksa koneksi internet Anda lalu coba lagi."
+        title={isCertificates ? "Failed to Load Certificates" : "Failed to Load Projects"}
+        message="There was a problem loading the data. Check your internet connection and try again."
       />
       <RetryButton onRetry={onRetry} />
     </div>

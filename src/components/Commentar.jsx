@@ -26,14 +26,14 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => {
     {isPinned && (
       <div className="mb-3 flex items-center gap-2 text-xs uppercase font-medium leading-none tracking-tighter text-accent">
         <Pin className="w-3.5 h-3.5" aria-hidden="true" />
-        <span>Disematkan</span>
+        <span>Pinned</span>
       </div>
     )}
     <div className="flex items-start gap-3">
       {comment.profile_image && !avatarBroken ? (
         <img
           src={comment.profile_image}
-          alt={`Foto profil ${comment.user_name}`}
+          alt={`Profile photo of ${comment.user_name}`}
           width={40}
           height={40}
           className="h-10 w-10 shrink-0 rounded-full border border-line object-cover"
@@ -59,7 +59,7 @@ const Comment = memo(({ comment, formatDate, isPinned = false }) => {
           <div className="mt-3 border-l border-accent bg-surface-deep py-2 pl-3 pr-3">
             <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-tight2 text-accent">
               <CornerDownRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Balasan dari Maceng</span>
+              <span>Reply from Maceng</span>
             </p>
             <p className="mt-1 text-xs leading-relaxed text-muted break-words">
               {comment.admin_reply}
@@ -103,13 +103,13 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
   const submitDisabled = isSubmitting || (NEEDS_TOKEN && !turnstileToken);
 
   const fieldClass =
-    'w-full border border-line bg-surface-deep px-4 py-3 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent';
+    'w-full border border-line-control bg-surface-deep px-4 py-3 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent';
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-2">
         <label htmlFor="comment-name" className="block text-sm font-medium text-muted">
-          Nama
+          Name
         </label>
         <input
           id="comment-name"
@@ -117,7 +117,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
           value={userName}
           onChange={(e) => setUserName(e.target.value)}
           maxLength={30}
-          placeholder="Nama Anda"
+          placeholder="Your name"
           className={fieldClass}
           required
         />
@@ -125,14 +125,14 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
 
       <div className="space-y-2">
         <label htmlFor="comment-message" className="block text-sm font-medium text-muted">
-          Pesan
+          Message
         </label>
         <textarea
           id="comment-message"
           value={newComment}
           maxLength={500}
           onChange={(e) => setNewComment(e.target.value)}
-          placeholder="Tulis pesan Anda"
+          placeholder="Write your message"
           rows={4}
           className={`${fieldClass} resize-none`}
           required
@@ -146,7 +146,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
       />
       {NEEDS_TOKEN && widgetState === 'loading' && !turnstileToken && (
         <p className="text-xs text-quiet" role="status">
-          Menyiapkan verifikasi.
+          Preparing verification.
         </p>
       )}
 
@@ -170,12 +170,12 @@ const CommentForm = memo(({ onSubmit, isSubmitting }) => {
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-            <span>Mengirim</span>
+            <span>Sending...</span>
           </>
         ) : (
           <>
             <Send className="w-4 h-4" aria-hidden="true" />
-            <span>Kirim Komentar</span>
+            <span>Post Comment</span>
           </>
         )}
       </button>
@@ -227,7 +227,7 @@ const Komentar = () => {
       const now = Date.now();
       if (now - lastSubmitRef.current < 60_000) {
         setSuccessMsg('');
-        setError('Tunggu satu menit sebelum mengirim komentar lagi.');
+        setError('Wait one minute before posting another comment.');
         return false;
       }
 
@@ -244,10 +244,10 @@ const Komentar = () => {
         });
 
         lastSubmitRef.current = now;
-        setSuccessMsg('Komentar dikirim dan menunggu persetujuan admin.');
+        setSuccessMsg('Comment submitted and awaiting admin approval.');
         return true;
       } catch (err) {
-        setError(err.message || 'Komentar gagal dikirim. Coba lagi.');
+        setError(err.message || 'Comment could not be sent. Try again.');
         console.error('Error adding comment: ', err);
         return false;
       } finally {
@@ -261,7 +261,7 @@ const Komentar = () => {
     if (!timestamp) return '';
     const date = new Date(timestamp);
     if (Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat('id-ID', {
+    return new Intl.DateTimeFormat('en-US', {
       year: 'numeric',
       month: 'short',
       day: '2-digit',
@@ -275,7 +275,7 @@ const Komentar = () => {
       <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-line pb-3">
         <h3 className="flex items-center gap-2 text-sm uppercase tracking-tight2 text-quiet">
           <MessageCircle className="w-4 h-4" aria-hidden="true" />
-          Komentar
+          Comments
         </h3>
         <span className="text-xs text-quiet tabular-nums">{totalComments}</span>
       </div>
@@ -303,7 +303,7 @@ const Komentar = () => {
           {comments.length === 0 && !pinnedComment ? (
             <div className="border border-line bg-surface py-10 text-center">
               <UserCircle2 className="mx-auto mb-2 h-8 w-8 text-quiet" aria-hidden="true" />
-              <p className="text-xs text-quiet">Belum ada komentar yang tampil.</p>
+              <p className="text-xs text-quiet">No comments to show yet.</p>
             </div>
           ) : (
             comments.map((comment) => (

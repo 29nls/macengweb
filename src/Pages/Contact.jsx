@@ -8,7 +8,7 @@ import { api } from "../api";
 import useSiteSettings from "../site/settingsStore";
 
 const fieldClass =
-  "w-full border border-line bg-surface-deep py-3 pl-11 pr-4 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent";
+  "w-full border border-line-control bg-surface-deep py-3 pl-11 pr-4 text-sm text-ink placeholder:text-quiet transition-colors duration-200 ease-craft focus:border-accent";
 
 const ContactPage = () => {
   const settings = useSiteSettings();
@@ -31,11 +31,11 @@ const ContactPage = () => {
     setFeedback(null);
 
     if (!contactEmail) {
-      setFeedback({ type: "error", text: "Email tujuan belum diatur." });
+      setFeedback({ type: "error", text: "Destination email is not configured." });
       return;
     }
     if (needsToken && !turnstileToken) {
-      setFeedback({ type: "error", text: "Selesaikan verifikasi lalu kirim lagi." });
+      setFeedback({ type: "error", text: "Complete the verification and try again." });
       return;
     }
 
@@ -50,15 +50,15 @@ const ContactPage = () => {
         turnstileToken,
       });
 
-      setFeedback({ type: "success", text: "Pesan Anda telah terkirim." });
+      setFeedback({ type: "success", text: "Your message has been sent." });
       setFormData({ name: "", email: "", message: "", website: "" });
     } catch (error) {
       setFeedback({
         type: "error",
         text:
           error.message === "Message could not be delivered"
-            ? "Pesan gagal dikirim ke email tujuan. Coba lagi nanti."
-            : "Pesan tidak dapat dikirim. Periksa koneksi internetmu, lalu coba lagi.",
+            ? "The message could not be delivered to the destination email. Try again later."
+            : "The message could not be sent. Check your internet connection and try again.",
       });
     } finally {
       setIsSubmitting(false);
@@ -74,13 +74,13 @@ const ContactPage = () => {
         <div className="space-y-4">
           <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
-            Kontak
+            Contact
           </p>
           <h2 className="font-display text-3xl font-black uppercase leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
-            Hubungi Saya
+            Contact Me
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            Punya pertanyaan? Kirimi saya pesan, dan saya akan segera membalasnya.
+            Have a question? Send me a message and I will get back to you soon.
           </p>
         </div>
 
@@ -90,7 +90,7 @@ const ContactPage = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
                 <label htmlFor="contact-name" className="block text-sm font-medium text-muted">
-                  Nama
+                  Name
                 </label>
                 <div className="relative">
                   <User
@@ -101,7 +101,7 @@ const ContactPage = () => {
                     id="contact-name"
                     type="text"
                     name="name"
-                    placeholder="Nama Anda"
+                    placeholder="Your name"
                     value={formData.name}
                     onChange={handleChange}
                     disabled={isSubmitting}
@@ -124,7 +124,7 @@ const ContactPage = () => {
                     id="contact-email"
                     type="email"
                     name="email"
-                    placeholder="Email Anda"
+                    placeholder="Your email"
                     value={formData.email}
                     onChange={handleChange}
                     disabled={isSubmitting}
@@ -136,7 +136,7 @@ const ContactPage = () => {
 
               <div className="space-y-2">
                 <label htmlFor="contact-message" className="block text-sm font-medium text-muted">
-                  Pesan
+                  Message
                 </label>
                 <div className="relative">
                   <MessageSquare
@@ -146,7 +146,7 @@ const ContactPage = () => {
                   <textarea
                     id="contact-message"
                     name="message"
-                    placeholder="Pesan Anda"
+                    placeholder="Your message"
                     value={formData.message}
                     onChange={handleChange}
                     disabled={isSubmitting}
@@ -164,7 +164,7 @@ const ContactPage = () => {
               />
               {needsToken && widgetState === "loading" && !turnstileToken && (
                 <p className="text-xs text-quiet" role="status">
-                  Menyiapkan verifikasi.
+                  Preparing verification.
                 </p>
               )}
 
@@ -200,12 +200,12 @@ const ContactPage = () => {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    <span>Mengirim</span>
+                    <span>Sending...</span>
                   </>
                 ) : (
                   <>
                     <Send className="h-4 w-4" aria-hidden="true" />
-                    <span>Kirim Pesan</span>
+                    <span>Send Message</span>
                   </>
                 )}
               </button>

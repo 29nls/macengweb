@@ -421,17 +421,17 @@ describe('Worker Integration Suite', () => {
     assert.match(csp, /default-src 'self'/)
     assert.doesNotMatch(csp, /'unsafe-inline'/)
     assert.match(csp, /script-src[^;]*'nonce-[^']+'/)
-    assert.match(homeHtml, /<a class="sr-only[^"]*" href="#main-content">Lewati ke konten utama<\/a>/)
+    assert.match(homeHtml, /<a class="sr-only[^"]*" href="#main-content">Skip to main content<\/a>/)
     assert.match(homeHtml, /aria-label="GitHub, @Maceng" href="https:\/\/github\.com\/29nls"/)
     assert.match(homeHtml, /aria-label="Discord, Let&#39;s connect" href="https:\/\/discord\.com\/users\/879164703878807612"/)
 
     const privacyRes = await req('/privacy-policy')
     assert.equal(privacyRes.status, 200)
-    assert.match(await privacyRes.text(), /<h1[^>]*>Kebijakan Privasi<\/h1>/)
+    assert.match(await privacyRes.text(), /<h1[^>]*>Privacy Policy<\/h1>/)
 
     const unknownRes = await req('/halaman-tidak-ada')
     assert.equal(unknownRes.status, 404)
-    assert.match(await unknownRes.text(), /Halaman tidak ditemukan/)
+    assert.match(await unknownRes.text(), /Page not found/)
 
     const missingAssetRes = await req('/assets/definitely-missing-bundle.js')
     assert.equal(missingAssetRes.status, 404)
@@ -451,7 +451,7 @@ describe('Worker Integration Suite', () => {
     const initial = await initialRes.json()
     assert.equal(
       initial.hero.tagline,
-      'Membangun antarmuka web yang jelas dan aksesibel dengan React dan Cloudflare.',
+      'I build clear, accessible web interfaces with React and Cloudflare.',
     )
     assert.equal(initial.brand.siteName, 'Maceng')
 
@@ -487,13 +487,13 @@ describe('Worker Integration Suite', () => {
     const delBody = await delRes.json()
     assert.equal(
       delBody.hero.tagline,
-      'Membangun antarmuka web yang jelas dan aksesibel dengan React dan Cloudflare.',
+      'I build clear, accessible web interfaces with React and Cloudflare.',
     )
 
     const afterDelete = await (await req('/api/settings')).json()
     assert.equal(
       afterDelete.hero.tagline,
-      'Membangun antarmuka web yang jelas dan aksesibel dengan React dan Cloudflare.',
+      'I build clear, accessible web interfaces with React and Cloudflare.',
     )
 
     const unknownGroup = await req('/api/admin/settings/nope', {

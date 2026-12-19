@@ -41,6 +41,8 @@ const CertCard = ({ cert, onDelete }) => {
       <img
         {...responsiveImageProps(cert.Img)}
         alt="Certificate"
+        width={1280}
+        height={920}
         loading="lazy"
         decoding="async"
         onLoad={() => setImgLoaded(true)}
@@ -158,7 +160,7 @@ export default function Certificates() {
             onDragLeave={() => setDragOver(false)}
             onDrop={e => { e.preventDefault(); setDragOver(false); handleFile(e.dataTransfer.files[0]) }}
             className={`flex min-h-[160px] w-full cursor-pointer flex-col items-center justify-center border border-dashed transition-colors duration-200 ${
-              dragOver ? 'border-accent bg-surface-deep' : 'border-line bg-surface-deep hover:border-ink/40'
+              dragOver ? 'border-accent bg-surface-deep' : 'border-line-control bg-surface-deep hover:border-ink/70'
             }`}
           >
             {preview ? (
@@ -180,7 +182,7 @@ export default function Certificates() {
                 <button
                   type="button"
                   onClick={() => { setFile(null); replacePreview(null) }}
-                  className="inline-flex h-11 items-center border border-line px-3 text-xs text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+                  className="inline-flex h-11 items-center border border-line-control px-3 text-xs text-muted transition-colors duration-200 hover:border-ink/70 hover:text-ink"
                 >
                   Clear
                 </button>

@@ -11,12 +11,12 @@ import SocialLinks from "../components/SocialLinks";
 import { getPageMeta, TECH_SUMMARY } from "../site/seoMeta";
 
 const relatedLinks = [
-  { href: "/about", label: "Tentang Maceng" },
-  { href: "/#Portofolio", label: "Portofolio proyek" },
-  { href: "/#Contact", label: "Kontak" },
-  { href: "/privacy-policy", label: "Kebijakan Privasi" },
-  { href: "/terms-of-service", label: "Syarat dan Ketentuan" },
-  { href: "/", label: "Beranda" },
+  { href: "/about", label: "About Maceng" },
+  { href: "/#Portofolio", label: "Project portfolio" },
+  { href: "/#Contact", label: "Contact" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-of-service", label: "Terms of Service" },
+  { href: "/", label: "Home" },
 ];
 
 const SectionLabel = ({ children }) => (
@@ -30,7 +30,7 @@ const actionPrimary =
   "inline-flex h-11 items-center justify-center border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white";
 
 const actionSecondary =
-  "inline-flex h-11 items-center justify-center border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink";
+  "inline-flex h-11 items-center justify-center border border-line-control px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/70 hover:text-ink";
 
 const relatedLinkClass =
   "inline-flex min-h-11 min-w-11 items-center justify-center text-accent underline decoration-accent/40 underline-offset-4 hover:text-accentbright";
@@ -88,10 +88,10 @@ export default function CvPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
             <Link
               to="/"
-              className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+              className="inline-flex h-11 items-center gap-2 border border-line-control px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/70 hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Kembali</span>
+              <span>Back</span>
             </Link>
 
             <div className="flex items-center gap-2.5">
@@ -100,10 +100,10 @@ export default function CvPage() {
                   href={cv.archiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+                  className="inline-flex h-11 items-center gap-2 border border-line-control px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/70 hover:text-ink"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Arsip Sertifikat</span>
+                  <span>Certificate Archive</span>
                 </a>
               )}
               <button
@@ -112,19 +112,19 @@ export default function CvPage() {
                 className="inline-flex h-11 items-center gap-2 border border-accent px-4 text-xs uppercase font-medium leading-none tracking-tighter text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Cetak / Simpan PDF</span>
+                <span>Print / Save PDF</span>
               </button>
             </div>
           </div>
 
-          <main id="main-content">
+          <main id="main-content" tabIndex={-1}>
             <div id="cv-sheet" className="space-y-8 border border-line bg-surface p-6 sm:p-10">
             <header className="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
               <div>
                 <h1 className="text-3xl font-medium tracking-tightest text-ink sm:text-4xl">
                   {settings.brand.siteName}
                 </h1>
-                <p className="mt-1 text-sm text-muted">Front-End Web Developer, Teknik Informatika</p>
+                <p className="mt-1 text-sm text-muted">Front-End Web Developer, Informatics Engineering</p>
               </div>
               <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted">
                 <a href="https://maceng.my.id" className="inline-flex h-11 items-center gap-1.5 hover:text-ink transition-colors">
@@ -136,7 +136,7 @@ export default function CvPage() {
 
             {cv.summary && (
               <section className="space-y-3">
-                <SectionLabel>Profil</SectionLabel>
+                <SectionLabel>Profile</SectionLabel>
                 {settings.about?.heading && (
                   <p className="text-sm font-medium text-ink">{settings.about.heading}</p>
                 )}
@@ -150,11 +150,11 @@ export default function CvPage() {
                   </blockquote>
                 )}
                 <p className="text-sm leading-relaxed text-muted">
-                  Fokus kerja: antarmuka React, dashboard admin, REST API, serta optimasi metadata dan aksesibilitas.
+                  Focus: React interfaces, admin dashboards, REST APIs, and metadata and accessibility optimization.
                 </p>
                 {settings.techstack?.items?.length > 0 && (
                   <p className="text-sm leading-relaxed text-muted">
-                    Bahasa yang dipakai di repositori publik: {settings.techstack.items.map((item) => item.label).join(", ")}.
+                    Languages used in public repositories: {settings.techstack.items.map((item) => item.label).join(", ")}.
                   </p>
                 )}
               </section>
@@ -162,7 +162,7 @@ export default function CvPage() {
 
             {skills.length > 0 && (
               <section className="space-y-4">
-                <SectionLabel>Keahlian Teknis</SectionLabel>
+                <SectionLabel>Technical Skills</SectionLabel>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   {skills.map((group) => (
                     <div key={group.group} className="cv-card space-y-2 border border-line p-4">
@@ -186,7 +186,7 @@ export default function CvPage() {
                 <div className="space-y-3">
                   <SectionLabel>
                     <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-                    Pengalaman
+                    Experience
                   </SectionLabel>
                   <div className="cv-card space-y-2 border border-line p-4">
                     <div className="flex items-baseline justify-between gap-2">
@@ -211,7 +211,7 @@ export default function CvPage() {
                 <div className="space-y-3">
                   <SectionLabel>
                     <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                    Pendidikan
+                    Education
                   </SectionLabel>
                   <div className="cv-card space-y-3 border border-line p-4">
                     <div>
@@ -229,8 +229,8 @@ export default function CvPage() {
                       <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-quiet" aria-hidden="true" />
                       <span>
                         {certCount > 0
-                          ? `${certCount} sertifikat kursus terdaftar di arsip portofolio.`
-                          : "Belum ada sertifikat yang terdaftar."}
+                          ? `${certCount} course certificates registered in the portfolio archive.`
+                          : "No certificates registered yet."}
                       </span>
                     </div>
                   </div>
@@ -241,10 +241,10 @@ export default function CvPage() {
             <section className="space-y-4">
               <SectionLabel>
                 <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Proyek Pilihan
+                Selected Projects
               </SectionLabel>
               {featuredProjects.length === 0 ? (
-                <p className="text-xs text-quiet">Proyek yang sudah terbit akan tampil di sini.</p>
+                <p className="text-xs text-quiet">Published projects will appear here.</p>
               ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {featuredProjects.map((project) => {
@@ -259,7 +259,7 @@ export default function CvPage() {
                         )}
                         {project.Impact && (
                           <p className="text-sm leading-relaxed text-muted">
-                            <span className="font-medium text-ink">Dampak:</span> {project.Impact}
+                            <span className="font-medium text-ink">Impact:</span> {project.Impact}
                           </p>
                         )}
                         {project.TechStack?.length > 0 && (
@@ -273,7 +273,7 @@ export default function CvPage() {
                               to={`/project/${slug}`}
                               className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center text-xs text-accent hover:text-accentbright"
                             >
-                              Detail
+                              View Details
                             </Link>
                           </div>
                         )}
@@ -285,25 +285,25 @@ export default function CvPage() {
             </section>
 
             <section className="space-y-3 border-t border-line pt-6">
-              <SectionLabel>Cara Membaca Arsip Sertifikat</SectionLabel>
+              <SectionLabel>How to Read the Certificate Archive</SectionLabel>
               {cv.archiveUrl ? (
                 <>
                   <p className="text-sm leading-relaxed text-muted">
-                    Tautan atau tombol Arsip Sertifikat di bagian atas halaman membuka folder Google Drive berisi sertifikat kursus di tab baru. Gunakan tautan tersebut untuk melihat berkas asli atau mengunduhnya. Jumlah sertifikat yang tercatat di portofolio ditampilkan di bagian Pendidikan di atas.
+                    The Certificate Archive link or button at the top of this page opens a Google Drive folder of course certificates in a new tab. Use that link to view the original files or download them. The number of certificates recorded in the portfolio is shown in the Education section above.
                   </p>
                   <p className="text-sm leading-relaxed text-muted">
-                    Selain arsip Drive, sertifikat yang sudah diunggah lewat dashboard tampil di tab Sertifikat pada bagian portofolio halaman utama. Jika ada tautan arsip yang tidak dapat dibuka, sampaikan melalui email kontak agar dapat diperiksa.
+                    Besides the Drive archive, certificates uploaded through the dashboard appear in the Certificates tab of the portfolio section on the home page. If an archive link cannot be opened, report it by email so it can be checked.
                   </p>
                 </>
               ) : (
                 <p className="text-sm leading-relaxed text-muted">
-                  Arsip sertifikat eksternal belum ditautkan di halaman ini. Sertifikat yang sudah diunggah lewat dashboard tampil di tab Sertifikat pada bagian portofolio halaman utama, dan jumlahnya tercatat di bagian Pendidikan di atas.
+                  No external certificate archive is linked on this page. Certificates uploaded through the dashboard appear in the Certificates tab of the portfolio section on the home page, and the count is shown in the Education section above.
                 </p>
               )}
             </section>
 
             <section className="space-y-3 border-t border-line pt-6">
-              <SectionLabel>Kontak</SectionLabel>
+              <SectionLabel>Contact</SectionLabel>
               {contactEmail && (
                 <p className="text-sm leading-relaxed text-muted">
                   Email:{" "}
@@ -313,7 +313,7 @@ export default function CvPage() {
                   >
                     {contactEmail}
                   </a>
-                  . Portofolio:{" "}
+                  . Portfolio:{" "}
                   <a
                     href="https://maceng.my.id"
                     className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-accentbright"
@@ -324,22 +324,22 @@ export default function CvPage() {
                 </p>
               )}
               <p className="text-sm leading-relaxed text-muted">
-                Halaman ini dapat dicetak atau disimpan sebagai PDF melalui tombol Cetak / Simpan PDF.
+                This page can be printed or saved as PDF using the Print / Save PDF button.
               </p>
               <SocialLinks links={settings.connect?.links} />
               <div className="flex flex-wrap gap-3 print:hidden">
                 <Link to="/" className={actionSecondary}>
-                  Kembali ke beranda
+                  Back to Home
                 </Link>
                 <a href="/#Contact" className={actionPrimary}>
-                  Hubungi saya
+                  Contact Me
                 </a>
               </div>
             </section>
 
             <section className="space-y-3 border-t border-line pt-6">
               <h2 className="font-display text-2xl font-bold tracking-tight2 text-ink">
-                Tautan terkait
+                Related links
               </h2>
               <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
                 {relatedLinks.map((link) => (

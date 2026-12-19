@@ -127,14 +127,14 @@ export default function TurnstileWidget({ onVerify, onStatus, resetKey = 0 }) {
     return (
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs leading-relaxed text-accent">
         <p role="alert">
-          Verifikasi gagal dimuat. Periksa koneksi atau matikan pemblokir iklan, lalu coba lagi.
+          Verification failed to load. Check your connection or disable your ad blocker, then try again.
         </p>
         <button
           type="button"
           onClick={() => setAttempt((n) => n + 1)}
           className="inline-flex h-11 shrink-0 items-center border border-accent px-3 text-xs text-accent transition-colors duration-200 hover:bg-accentbright hover:border-accentbright hover:text-white"
         >
-          Muat ulang verifikasi
+          Reload Verification
         </button>
       </div>
     )
@@ -146,14 +146,14 @@ export default function TurnstileWidget({ onVerify, onStatus, resetKey = 0 }) {
       {state === 'stalled' && (
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs leading-relaxed text-quiet">
           <p role="status">
-            Verifikasi belum selesai. Selesaikan tantangan di atas atau muat ulang verifikasi.
+            Verification is not complete yet. Finish the challenge above or reload verification.
           </p>
           <button
             type="button"
             onClick={() => setAttempt((n) => n + 1)}
-            className="inline-flex h-11 shrink-0 items-center border border-line px-3 text-xs text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+            className="inline-flex h-11 shrink-0 items-center border border-line-control px-3 text-xs text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
           >
-            Muat ulang verifikasi
+            Reload Verification
           </button>
         </div>
       )}

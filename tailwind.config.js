@@ -15,6 +15,7 @@ export default {
 			borderColor: {
         line: "rgba(0, 0, 0, 0.15)",
         "line-soft": "rgba(0, 0, 0, 0.08)",
+        "line-control": "var(--line-control)",
 			},
 			borderRadius: {
         panel: "8px",

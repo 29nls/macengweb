@@ -35,7 +35,7 @@ const SocialLink = memo(({ icon: Icon, link, label }) => (
     target="_blank"
     rel="noopener noreferrer"
     aria-label={label}
-    className="inline-flex h-11 w-11 items-center justify-center rounded-panel border border-line text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+    className="inline-flex h-11 w-11 items-center justify-center rounded-panel border border-line-control text-muted transition-colors duration-200 ease-craft hover:border-ink/70 hover:text-ink"
   >
     <Icon className="w-4 h-4" aria-hidden="true" />
   </a>
@@ -64,10 +64,10 @@ const Home = () => {
 
   const ramps = useMemo(
     () => [
-      { key: "recruiter", label: "Rekruter", action: "Lihat CV", href: "/cv" },
-      { key: "client", label: "Klien", action: "Kirim brief", href: "#Contact" },
+      { key: "recruiter", label: "Recruiter", action: "View CV", href: "/cv" },
+      { key: "client", label: "Client", action: "Send Brief", href: "#Contact" },
       ...(githubUrl
-        ? [{ key: "collab", label: "Kolaborator", action: "GitHub", href: githubUrl, external: true }]
+        ? [{ key: "collab", label: "Collaborator", action: "GitHub", href: githubUrl, external: true }]
         : []),
     ],
     [githubUrl],
@@ -81,7 +81,6 @@ const Home = () => {
         className="relative flex min-h-screen items-center overflow-hidden bg-surface px-[3%] lg:px-[14%]"
         id="Home"
         tabIndex={-1}
-        style={{ outline: "none" }}
       >
         <HeroCanvas />
         <div className="relative z-10 grid w-full gap-12 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-center">
@@ -113,18 +112,18 @@ const Home = () => {
                 href="#Portofolio"
                 className="inline-flex h-11 items-center justify-center rounded-full border border-accent bg-accent px-6 text-sm font-semibold text-white transition-colors duration-200 ease-craft hover:bg-accentbright hover:text-white"
               >
-                Lihat Portofolio
+                View Portfolio
               </a>
               <a
                 href="#Contact"
-                className="inline-flex h-11 items-center justify-center rounded-full border border-line px-6 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-line-control px-6 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/70 hover:text-ink"
               >
-                Hubungi Saya
+                Contact Me
               </a>
             </div>
 
             {ramps.length > 0 && (
-              <nav aria-label="Jalur cepat" className="flex flex-wrap items-center gap-x-6 border-t border-line pt-2">
+              <nav aria-label="Quick links" className="flex flex-wrap items-center gap-x-6 border-t border-line pt-2">
                 {ramps.map((item) => (
                   <a
                     key={item.key}
@@ -157,7 +156,7 @@ const Home = () => {
           <div className="relative w-full overflow-hidden rounded-panel border border-line bg-surface-deep">
             <img
               src="/portfolio-cv-preview.webp"
-              alt="Pratinjau halaman CV Maceng"
+              alt="Preview of the Maceng CV page"
               width={900}
               height={900}
               loading="eager"

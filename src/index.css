@@ -6,6 +6,7 @@
 	--text-quiet: #666666;
 	--line: rgba(0, 0, 0, 0.15);
 	--line-soft: rgba(0, 0, 0, 0.08);
+	--line-control: #767676;
 	--accent: #0a66c2;
 	--accent-bright: #0958a6;
 }

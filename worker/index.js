@@ -6,7 +6,7 @@ import { Hono } from 'hono'
 import { sign, verify } from 'hono/jwt'
 import { toSlug } from '../src/utils/slug.js'
 import { DEFAULT_SETTINGS, SITE_GROUPS, mergeSettings } from '../src/site/settings.js'
-import { getPageMeta, SITE_URL } from '../src/site/seoMeta.js'
+import { getAdminMeta, getPageMeta, SITE_URL } from '../src/site/seoMeta.js'
 import {
   renderAboutFallback,
   renderCvFallback,
@@ -719,7 +719,7 @@ app.post('/api/contact', async (c) => {
         name,
         email,
         message,
-        _subject: 'Pesan Baru dari Website Portfolio',
+        _subject: 'New Message from Portfolio Website',
         _template: 'table',
       }),
     }).catch(() => null)
@@ -734,12 +734,12 @@ app.post('/api/contact', async (c) => {
       body: JSON.stringify({
         embeds: [
           {
-            title: 'Pesan Baru dari Form Kontak',
+            title: 'New Contact Form Message',
             color: 0xf65893,
             fields: [
-              { name: 'Nama', value: name.slice(0, 100), inline: true },
+              { name: 'Name', value: name.slice(0, 100), inline: true },
               { name: 'Email', value: email.slice(0, 120), inline: true },
-              { name: 'Pesan', value: message.slice(0, 1000) },
+              { name: 'Message', value: message.slice(0, 1000) },
             ],
           },
         ],
@@ -976,14 +976,7 @@ app.notFound(async (c) => {
 
   if (path === '/login' || path === '/dashboard' || path.startsWith('/dashboard/')) {
     return rewriteShell(c, {
-      meta: {
-        title: 'Admin | Maceng',
-        description: 'Halaman admin situs Maceng.',
-        canonical: null,
-        robots: 'noindex, nofollow',
-        image: `${SITE_URL}/Meta.jpg`,
-        jsonLd: null,
-      },
+      meta: getAdminMeta(path),
       html: '',
     })
   }

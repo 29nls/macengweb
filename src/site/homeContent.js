@@ -2,65 +2,65 @@
 // fallback. Keep it free of em dashes and invented claims.
 export const HOME_SERVICES = {
   id: 'Layanan',
-  label: 'Layanan',
-  title: 'Layanan yang saya kerjakan',
+  label: 'Services',
+  title: 'Services I work on',
   intro:
-    'Saya membantu mengubah kebutuhan menjadi antarmuka web yang jelas, cepat, dan mudah dirawat. Ruang lingkup kerja yang biasa saya tangani:',
+    'I help turn requirements into web interfaces that are clear, fast, and easy to maintain. Typical scope I handle:',
   items: [
-    'Landing page dan portofolio pribadi yang responsif dengan React, Vite, dan Tailwind CSS.',
-    'Aplikasi web satu halaman atau SPA dengan routing, formulir, dan pengelolaan state yang jelas.',
-    'Dashboard admin dan CMS untuk mengelola konten, unggahan gambar, serta moderasi komentar.',
-    'REST API di Cloudflare Workers dengan basis data D1 dan penyimpanan gambar R2.',
-    'Optimasi metadata SEO, structured data, dan pengujian otomatis sebelum rilis.',
-    'Integrasi verifikasi Turnstile, rate limit, dan relay formulir kontak yang aman.',
+    'Responsive landing pages and personal portfolios with React, Vite, and Tailwind CSS.',
+    'Single-page web applications with routing, forms, and clear state management.',
+    'Admin dashboards and CMS tools for managing content, image uploads, and comment moderation.',
+    'REST APIs on Cloudflare Workers with D1 databases and R2 image storage.',
+    'SEO metadata, structured data, and automated testing before release.',
+    'Turnstile verification, rate limiting, and secure contact form relays.',
   ],
 }
 
 export const HOME_PROCESS = {
   id: 'Proses',
-  label: 'Proses',
-  title: 'Cara saya bekerja',
+  label: 'Process',
+  title: 'How I work',
   steps: [
     {
-      title: 'Diskusi kebutuhan',
-      body: 'Saya memahami tujuan, audiens, isi halaman, dan batasan teknis sebelum menulis kode.',
+      title: 'Discuss requirements',
+      body: 'I understand the goals, audience, page content, and technical constraints before writing code.',
     },
     {
-      title: 'Rancang struktur',
-      body: 'Informasi disusun menjadi bagian yang jelas, dengan hierarki heading, navigasi, dan jalur menuju kontak.',
+      title: 'Design the structure',
+      body: 'Information is organized into clear sections with heading hierarchy, navigation, and paths to contact.',
     },
     {
-      title: 'Implementasi',
-      body: 'Antarmuka dibangun dengan React, Vite, dan Tailwind CSS, lalu dihubungkan ke API Hono di Cloudflare Workers.',
+      title: 'Implement',
+      body: 'Interfaces are built with React, Vite, and Tailwind CSS, then connected to a Hono API on Cloudflare Workers.',
     },
     {
-      title: 'Uji dan tinjau',
-      body: 'Saya memeriksa tampilan desktop dan ponsel, aksesibilitas keyboard, metadata SEO, serta perilaku formulir.',
+      title: 'Test and review',
+      body: 'I check desktop and mobile views, keyboard accessibility, SEO metadata, and form behavior.',
     },
     {
-      title: 'Rilis dan dokumentasi',
-      body: 'Perubahan dideploy, lalu dicek langsung di domain produksi agar hasilnya sesuai dengan build lokal.',
+      title: 'Release and document',
+      body: 'Changes are deployed, then checked on the production domain to confirm they match the local build.',
     },
   ],
 }
 
 export const HOME_STANDARDS = {
   id: 'Standar',
-  label: 'Standar',
-  title: 'Standar yang saya terapkan',
+  label: 'Standards',
+  title: 'Standards I apply',
   items: [
-    'Markup semantik dengan heading berurutan, landmark, dan tautan lewati ke konten utama.',
-    'Kontras warna WCAG AA, fokus keyboard yang terlihat, dan dukungan prefers-reduced-motion.',
-    'Gambar dengan dimensi eksplisit dan lazy loading di bawah fold untuk mengurangi pergeseran layout.',
-    'Metadata halaman, canonical, Open Graph, dan JSON-LD yang sesuai dengan konten terlihat.',
-    'Pengujian otomatis dan build yang direproduksi sebelum perubahan dideploy.',
-    'Formulir dengan label terlihat, honeypot, verifikasi Turnstile, dan rate limit di sisi server.',
+    'Semantic markup with ordered headings, landmarks, and a skip link to the main content.',
+    'WCAG AA color contrast, visible keyboard focus, and prefers-reduced-motion support.',
+    'Images with explicit dimensions and below-the-fold lazy loading to reduce layout shift.',
+    'Page metadata, canonical URLs, Open Graph, and JSON-LD that match visible content.',
+    'Automated tests and reproducible builds before changes are deployed.',
+    'Forms with visible labels, honeypots, Turnstile verification, and server-side rate limits.',
   ],
 }
 
 export const PROJECT_CTA = {
-  label: 'Kolaborasi',
-  title: 'Butuh proyek serupa?',
+  label: 'Collaboration',
+  title: 'Need a similar project?',
   intro:
-    'Punya kebutuhan dengan ruang lingkup seperti proyek ini? Saya mengerjakan landing page, aplikasi web, dashboard admin, dan API edge. Setiap proyek dimulai dari diskusi kebutuhan, dilanjutkan dengan rancangan struktur, implementasi, pengujian, lalu rilis di domain produksi. Kirim detail kebutuhan melalui halaman kontak, atau lihat CV dan halaman tentang untuk pengalaman lengkap.',
+    'Have a need with a scope like this project? I work on landing pages, web applications, admin dashboards, and edge APIs. Every project starts with a requirements discussion, followed by structure design, implementation, testing, and a release on the production domain. Send the details through the contact page, or view my CV and About page for the full experience.',
 }

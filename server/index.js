@@ -11,7 +11,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { toSlug } from '../src/utils/slug.js'
 import { DEFAULT_SETTINGS, SITE_GROUPS, mergeSettings } from '../src/site/settings.js'
-import { getPageMeta, SITE_URL } from '../src/site/seoMeta.js'
+import { getAdminMeta, getPageMeta, SITE_URL } from '../src/site/seoMeta.js'
 import {
   renderAboutFallback,
   renderCvFallback,
@@ -524,7 +524,7 @@ app.post('/api/contact', async (c) => {
         name,
         email,
         message,
-        _subject: 'Pesan Baru dari Website Portfolio',
+        _subject: 'New Message from Portfolio Website',
         _template: 'table',
       }),
     }).catch(() => null)
@@ -539,12 +539,12 @@ app.post('/api/contact', async (c) => {
       body: JSON.stringify({
         embeds: [
           {
-            title: 'Pesan Baru dari Form Kontak',
+            title: 'New Contact Form Message',
             color: 0xf65893,
             fields: [
-              { name: 'Nama', value: name.slice(0, 100), inline: true },
+              { name: 'Name', value: name.slice(0, 100), inline: true },
               { name: 'Email', value: email.slice(0, 120), inline: true },
-              { name: 'Pesan', value: message.slice(0, 1000) },
+              { name: 'Message', value: message.slice(0, 1000) },
             ],
           },
         ],
@@ -832,7 +832,10 @@ app.get('*', (c, next) => {
   const pathname = c.req.path
   if (/\.[a-z0-9]+$/i.test(pathname)) return next()
   if (pathname === '/login' || pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
-    return serveStatic({ path: './dist/index.html' })(c, next)
+    return renderShellHtml(c, {
+      meta: getAdminMeta(pathname),
+      body: '',
+    })
   }
   const settings = readSettings()
   return renderShellHtml(c, {

@@ -1,26 +1,26 @@
 # Maceng
 
-> Maceng adalah Front-End Web Developer dan mahasiswa Teknik Informatika yang membangun antarmuka web dengan React, Vite, Tailwind CSS, Hono, dan Cloudflare Workers.
+> Maceng is a Front-End Web Developer and Informatics Engineering student who builds web interfaces with React, Vite, Tailwind CSS, Hono, and Cloudflare Workers.
 
-Maceng membuat landing page, portofolio, aplikasi web satu halaman, dashboard admin, serta REST API di Cloudflare Workers dengan D1 dan R2. Situs ini adalah portofolio pribadi yang memuat profil singkat, CV, proyek, sertifikat, dan formulir kontak.
+Maceng builds landing pages, portfolios, single-page web applications, admin dashboards, and REST APIs on Cloudflare Workers with D1 and R2. This site is a personal portfolio containing a short profile, CV, projects, certificates, and a contact form.
 
-## Halaman utama
+## Main pages
 
-- [Beranda](https://maceng.my.id/): profil singkat, layanan, teknologi, proyek, FAQ, dan kontak.
-- [Tentang](https://maceng.my.id/about): latar belakang, pendidikan, pengalaman, dan keahlian teknis.
-- [CV](https://maceng.my.id/cv): curriculum vitae, keahlian, pengalaman, pendidikan, dan proyek pilihan.
-- [Website Portfolio Maceng](https://maceng.my.id/project/website-portfolio-maceng): studi kasus proyek portofolio ini.
-- [Kebijakan Privasi](https://maceng.my.id/privacy-policy): data yang dikumpulkan dan cara penggunaannya.
-- [Syarat dan Ketentuan](https://maceng.my.id/terms-of-service): ketentuan penggunaan situs.
+- [Home](https://maceng.my.id/): short profile, services, technologies, projects, FAQ, and contact.
+- [About](https://maceng.my.id/about): background, education, experience, and technical skills.
+- [CV](https://maceng.my.id/cv): curriculum vitae, skills, experience, education, and selected projects.
+- [Website Portfolio Maceng](https://maceng.my.id/project/website-portfolio-maceng): case study of this portfolio project.
+- [Privacy Policy](https://maceng.my.id/privacy-policy): data collected and how it is used.
+- [Terms of Service](https://maceng.my.id/terms-of-service): terms for using the site.
 - [Sitemap](https://maceng.my.id/sitemap.xml)
 
-## Kontak
+## Contact
 
 - Email: niellsamosir@gmail.com
 - GitHub: https://github.com/29nls
 - Discord: https://discord.com/users/879164703878807612
-- Arsip Sertifikat: https://drive.google.com/drive/folders/1VY120YxtPM9WOocbYPP3dxISybcN8Akx?usp=sharing
+- Certificate Archive: https://drive.google.com/drive/folders/1VY120YxtPM9WOocbYPP3dxISybcN8Akx?usp=sharing
 
-## Penggunaan konten
+## Content use
 
-Konten boleh dibaca dan dirujuk dengan tautan ke sumber aslinya. Kutipan singkat harus menyebut Maceng dan maceng.my.id. Untuk penggunaan ulang skala besar, hubungi pemilik melalui email.
+Content may be read and referenced with a link to the original source. Short quotes must credit Maceng and maceng.my.id. For large-scale reuse, contact the owner by email.

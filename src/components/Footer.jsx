@@ -4,14 +4,14 @@ import { validSocialLinks } from "../site/seoMeta";
 import { socialIcon } from "../site/socialIcons";
 
 const FOOTER_LINKS = [
-  { href: "/", label: "Beranda" },
-  { href: "/about", label: "Tentang" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/cv", label: "CV" },
-  { href: "/#Portofolio", label: "Portofolio" },
+  { href: "/#Portofolio", label: "Portfolio" },
   { href: "/#FAQ", label: "FAQ" },
-  { href: "/#Contact", label: "Kontak" },
-  { href: "/privacy-policy", label: "Kebijakan Privasi" },
-  { href: "/terms-of-service", label: "Syarat dan Ketentuan" },
+  { href: "/#Contact", label: "Contact" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-of-service", label: "Terms of Service" },
   { href: "/sitemap.xml", label: "Sitemap" },
 ];
 
@@ -29,7 +29,7 @@ const Footer = () => {
           {siteName}
         </p>
       )}
-      <nav aria-label="Navigasi footer" className="mt-8 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-6">
+      <nav aria-label="Footer navigation" className="mt-8 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-6">
         {FOOTER_LINKS.map((item) => (
           <a
             key={item.href}
@@ -49,7 +49,7 @@ const Footer = () => {
         )}
       </nav>
       {socialLinks.length > 0 && (
-        <nav aria-label="Tautan sosial" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-4">
+        <nav aria-label="Social links" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-4">
           {socialLinks.map((link) => {
             const Icon = socialIcon(link.name);
             const label = link.label || link.name;
@@ -74,7 +74,7 @@ const Footer = () => {
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-6">
         <p className="text-xs text-quiet">
           &copy; {currentYear}
-          {siteName ? ` ${siteName}` : ""}. Semua hak dilindungi.
+          {siteName ? ` ${siteName}` : ""}. All rights reserved.
         </p>
         <a
           href="https://maceng.my.id"

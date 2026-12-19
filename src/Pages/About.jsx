@@ -21,7 +21,7 @@ const ProfileImage = memo(({ src, thumb, alt }) => {
   if (!imgOk) {
     return (
       <div className="flex h-72 w-72 items-center justify-center border border-dashed border-line text-xs uppercase font-medium leading-none tracking-tighter text-quiet sm:h-80 sm:w-80">
-        Foto tidak tersedia
+        Photo unavailable
       </div>
     );
   }
@@ -59,7 +59,7 @@ const AboutPage = () => {
     >
       <div className="space-y-12">
         <div className="space-y-4">
-          <SectionLabel>Tentang</SectionLabel>
+          <SectionLabel>About</SectionLabel>
           {about.heading && (
             <h2 className="max-w-3xl font-display text-3xl font-black uppercase leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
               {about.heading}
@@ -85,14 +85,14 @@ const AboutPage = () => {
                 className="inline-flex h-11 items-center justify-center gap-2 border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-craft hover:bg-accentbright hover:border-accentbright hover:text-white"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
-                <span>Lihat / Unduh CV</span>
+                <span>View / Download CV</span>
               </Link>
               <a
                 href="#Portofolio"
-                className="inline-flex h-11 items-center justify-center gap-2 border border-line px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+                className="inline-flex h-11 items-center justify-center gap-2 border border-line-control px-5 text-sm font-medium text-muted transition-colors duration-200 ease-craft hover:border-ink/70 hover:text-ink"
               >
                 <Code className="h-4 w-4" aria-hidden="true" />
-                <span>Lihat Proyek</span>
+                <span>View Projects</span>
               </a>
             </div>
           </div>
@@ -101,7 +101,7 @@ const AboutPage = () => {
             <ProfileImage
               src={about.photoUrl}
               thumb={about.photoThumbUrl}
-              alt={`Foto profil ${settings.brand.siteName}`}
+              alt={`Profile photo of ${settings.brand.siteName}`}
             />
           )}
         </div>

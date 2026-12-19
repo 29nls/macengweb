@@ -56,7 +56,7 @@ function InfoPage({ page }) {
       <SeoHead {...meta} siteName={settings.brand?.siteName || "Maceng"} />
       <Navbar />
       <div className="pt-14">
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
           <div dangerouslySetInnerHTML={{ __html: html }} />
         </main>
       </div>

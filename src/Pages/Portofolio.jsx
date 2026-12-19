@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { api } from "../api";
 import { prepareProjects } from "../utils/projects";
 import SwipeablePanels from "../components/SwipeablePanels";
@@ -17,9 +17,9 @@ const ToggleButton = ({ onClick, isShowingMore }) => (
   <button
     type="button"
     onClick={onClick}
-    className="inline-flex h-11 items-center gap-2 border border-line px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/40 hover:text-ink"
+    className="inline-flex h-11 items-center gap-2 border border-line-control px-4 text-xs uppercase font-medium leading-none tracking-tighter text-muted transition-colors duration-200 ease-craft hover:border-ink/70 hover:text-ink"
   >
-    {isShowingMore ? "Lihat Lebih Sedikit" : "Lihat Lebih Banyak"}
+    {isShowingMore ? "Show Less" : "Show More"}
   </button>
 );
 
@@ -38,9 +38,9 @@ function TabPanel({ children, value, index }) {
 }
 
 const TABS = [
-  { label: "Proyek", icon: Code },
-  { label: "Sertifikat", icon: Award },
-  { label: "Teknologi", icon: Boxes },
+  { label: "Projects", icon: Code },
+  { label: "Certificates", icon: Award },
+  { label: "Tech Stack", icon: Boxes },
 ];
 
 export default function FullWidthTabs() {
@@ -54,6 +54,18 @@ export default function FullWidthTabs() {
   const [status, setStatus] = useState("idle");
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllCertificates, setShowAllCertificates] = useState(false);
+  const tabRefs = useRef([]);
+  const handleTabKeyDown = useCallback((event, index) => {
+    let next = null;
+    if (event.key === "ArrowRight") next = (index + 1) % TABS.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + TABS.length) % TABS.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = TABS.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    setValue(next);
+    tabRefs.current[next]?.focus();
+  }, []);
   const isMobile = typeof window !== "undefined" ? window.innerWidth < 768 : false;
   const initialItems = isMobile ? 4 : 6;
 
@@ -120,7 +132,7 @@ export default function FullWidthTabs() {
         <div className="space-y-4">
           <p className="flex items-center gap-3 font-display text-xs font-extrabold uppercase leading-none tracking-tight2 text-quiet">
             <span className="h-px w-6 bg-line" aria-hidden="true" />
-            Karya
+            Work
           </p>
           {showcase.heading && (
             <h2 className="font-display text-3xl font-black uppercase leading-heading tracking-tighter sm:text-4xl sm:leading-heading lg:text-[44px] lg:leading-[1.05]">
@@ -137,7 +149,7 @@ export default function FullWidthTabs() {
         <div>
           <div
             role="tablist"
-            aria-label="Bagian portofolio"
+            aria-label="Portfolio sections"
             className="flex flex-wrap gap-1 border-b border-line"
           >
             {TABS.map((tab, index) => {
@@ -146,12 +158,17 @@ export default function FullWidthTabs() {
               return (
                 <button
                   key={tab.label}
+                  ref={(node) => {
+                    tabRefs.current[index] = node;
+                  }}
                   type="button"
                   role="tab"
                   id={`full-width-tab-${index}`}
                   aria-selected={selected}
                   aria-controls={`full-width-tabpanel-${index}`}
+                  tabIndex={selected ? 0 : -1}
                   onClick={() => setValue(index)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={`-mb-px inline-flex h-11 items-center gap-2 border-b px-4 text-sm font-medium transition-colors duration-200 ease-craft ${
                     selected
                       ? "border-accent text-ink"
@@ -247,7 +264,7 @@ export default function FullWidthTabs() {
             <TabPanel value={value} index={2}>
               {techStackItems.length === 0 ? (
                 <p className="border border-line bg-surface p-6 text-xs text-quiet">
-                  Tech stack belum tersedia. Jalankan sync GitHub saat build.
+                  Tech stack is not available yet. Run the GitHub sync at build time.
                 </p>
               ) : (
                 <>
@@ -262,7 +279,7 @@ export default function FullWidthTabs() {
                     ))}
                   </div>
                   <p className="mt-4 text-[11px] uppercase tracking-tight2 text-quiet">
-                    Sumber: github.com/{settings.techstack?.user || "29nls"}
+                    Source: github.com/{settings.techstack?.user || "29nls"}
                   </p>
                 </>
               )}

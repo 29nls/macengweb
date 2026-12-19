@@ -54,9 +54,9 @@ const joinList = (value) => (Array.isArray(value) ? value.join("\n") : "");
 const buttonBase =
   "inline-flex h-11 items-center gap-2 border px-4 text-xs uppercase font-medium leading-none tracking-tighter transition-colors duration-200 ease-craft disabled:cursor-not-allowed disabled:opacity-40";
 const buttonPrimary = `${buttonBase} border-accent text-accent hover:bg-accentbright hover:border-accentbright hover:text-white`;
-const buttonLine = `${buttonBase} border-line text-muted hover:border-ink/40 hover:text-ink`;
+const buttonLine = `${buttonBase} border-line-control text-muted hover:border-ink/70 hover:text-ink`;
 const clearButton =
-  "inline-flex h-11 items-center gap-1 border border-line px-2 text-[11px] text-quiet transition-colors duration-200 hover:border-accent hover:text-accent";
+  "inline-flex h-11 items-center gap-1 border border-line-control px-2 text-[11px] text-quiet transition-colors duration-200 hover:border-accent hover:text-accent";
 
 function Panel({ title, description, onSave, onReset, saving, children }) {
   return (
