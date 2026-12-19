@@ -194,7 +194,7 @@ const aboutSectionHtml = (settings) => {
       </div>
       ${
         about.photoUrl
-          ? `<div class="flex justify-start lg:justify-end"><img src="${esc(about.photoUrl)}" alt="Foto profil ${esc(siteName)}" width="640" height="1046" loading="lazy" decoding="async" class="h-80 w-72 border border-line bg-surface-deep object-cover" /></div>`
+          ? `<div class="flex justify-start lg:justify-end"><img src="${esc(about.photoUrl)}" alt="Foto profil ${esc(siteName)}" width="640" height="640" loading="lazy" decoding="async" class="h-80 w-72 border border-line bg-surface-deep object-cover" /></div>`
           : ''
       }
     </div>`,

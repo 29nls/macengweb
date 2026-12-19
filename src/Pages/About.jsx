@@ -35,7 +35,7 @@ const ProfileImage = memo(({ src, thumb, alt }) => {
           src={src}
           alt={alt}
           width={640}
-          height={1046}
+          height={640}
           className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"
