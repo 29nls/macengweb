@@ -12,7 +12,7 @@ export const HOME_SERVICES = {
     'Admin dashboards and CMS tools for managing content, image uploads, and comment moderation.',
     'REST APIs on Cloudflare Workers with D1 databases and R2 image storage.',
     'SEO metadata, structured data, and automated testing before release.',
-    'Turnstile verification, rate limiting, and secure contact form relays.',
+    'Turnstile verification, rate limiting, and secure API endpoints.',
   ],
 }
 
