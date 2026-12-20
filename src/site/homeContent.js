@@ -62,5 +62,5 @@ export const PROJECT_CTA = {
   label: 'Collaboration',
   title: 'Need a similar project?',
   intro:
-    'Have a need with a scope like this project? I work on landing pages, web applications, admin dashboards, and edge APIs. Every project starts with a requirements discussion, followed by structure design, implementation, testing, and a release on the production domain. Send the details through the contact page, or view my CV and About page for the full experience.',
+    'Have a need with a scope like this project? I work on landing pages, web applications, admin dashboards, and edge APIs. Every project starts with a requirements discussion, followed by structure design, implementation, testing, and a release on the production domain. Send the details by email through the Contact section, or view my CV and About page for the full experience.',
 }

@@ -334,63 +334,27 @@ const faqSectionHtml = () => sectionShell(
   </div>`,
 )
 
-const commentsSectionHtml = (comments) => {
-  const list = Array.isArray(comments) ? comments.filter((item) => item?.content) : []
-  if (!list.length) return ''
-  return sectionShell(
-    'Komentar',
-    `${sectionHeading('Comments', 'Visitor comments')}
-    <ul class="space-y-4">
-      ${list
-        .map(
-          (comment) => `<li class="border border-line bg-surface-deep p-5">
-            <p class="text-sm font-medium text-ink">${esc(comment.user_name || 'Visitor')}</p>
-            <p class="mt-2 text-base leading-relaxed text-muted">${esc(comment.content)}</p>
-            ${comment.admin_reply ? `<p class="mt-3 border-l border-accent pl-3 text-sm leading-relaxed text-muted">Admin reply: ${esc(comment.admin_reply)}</p>` : ''}
-          </li>`,
-        )
-        .join('')}
-    </ul>`,
-  )
-}
-
 const contactSectionHtml = (settings) => {
   const email = emailOf(settings)
+  const hireHref = `mailto:${esc(email)}?subject=${encodeURIComponent('Project or role inquiry')}`
   return sectionShell(
     'Contact',
     `${sectionHeading('Contact', 'Contact me')}
-    <p class="max-w-2xl text-base leading-relaxed text-muted">Have a question, a project idea, or want to discuss something? Send a message through the form below or email <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a> directly. I usually reply by email.</p>
-    <div class="grid gap-8 lg:grid-cols-2">
-      <form action="mailto:${esc(email)}" method="post" enctype="text/plain" class="space-y-5 border border-line bg-surface-deep p-6">
-        <div class="space-y-2">
-          <label for="contact-name" class="block text-sm font-medium text-muted">Name</label>
-          <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required class="w-full border border-line-control bg-surface-deep px-4 py-3 text-sm text-ink" />
+    <p class="max-w-2xl text-base leading-relaxed text-muted">Have a question or an opportunity in mind? Email me and I will get back to you.</p>
+    <div class="rounded-panel border border-accent bg-accent px-7 py-10 sm:px-12 sm:py-14">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <div class="max-w-lg space-y-3">
+          <p class="font-display text-[clamp(1.75rem,3.6vw,3.25rem)] font-black uppercase leading-[0.98] tracking-tighter text-white">Let&#39;s work together.</p>
+          <p class="text-sm leading-relaxed text-white sm:text-base">Share the scope and timeline, and I will take it from there.</p>
         </div>
-        <div class="space-y-2">
-          <label for="contact-email" class="block text-sm font-medium text-muted">Email</label>
-          <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="Your email" required class="w-full border border-line-control bg-surface-deep px-4 py-3 text-sm text-ink" />
-        </div>
-        <div class="space-y-2">
-          <label for="contact-message" class="block text-sm font-medium text-muted">Message</label>
-          <textarea id="contact-message" name="message" rows="5" placeholder="Tell me about your needs or question" required class="w-full border border-line-control bg-surface-deep px-4 py-3 text-sm text-ink"></textarea>
-        </div>
-        <button type="submit" class="${primaryAction} w-full">Send Message</button>
-        <p class="text-xs leading-relaxed text-quiet">This form opens your email app. In the interactive version, messages are sent through the site API with Turnstile verification and rate limiting.</p>
-      </form>
-      <div class="space-y-4 border border-line bg-surface-deep p-6">
-        <h3 class="text-base font-semibold text-ink">Contact and links</h3>
-        ${socialLinksHtml(settings)}
-        <p class="text-sm leading-relaxed text-muted">Location: Indonesia. Response time may vary depending on class and project schedules.</p>
-        <div class="flex flex-wrap gap-3">
-          <a class="${secondaryAction}" href="/cv">View CV</a>
-          <a class="${secondaryAction}" href="/#Portofolio">View Portfolio</a>
-        </div>
+        <a class="inline-flex min-h-14 w-full shrink-0 items-center justify-center gap-3 rounded-full border border-surface-deep bg-surface-deep px-9 text-lg font-bold tracking-tight2 text-accent transition-colors duration-200 hover:bg-surface sm:w-auto sm:px-10 sm:text-xl" style="outline-color:#ffffff;outline-offset:4px" href="${hireHref}">Hire Me!</a>
       </div>
-    </div>`,
+    </div>
+    ${socialLinksHtml(settings)}`,
   )
 }
 
-export const renderHomeFallback = ({ settings = {}, projects = [], certificates = [], comments = [] } = {}) => {
+export const renderHomeFallback = ({ settings = {}, projects = [], certificates = [] } = {}) => {
   const hero = settings.hero || {}
   const roles = asList(hero.roles)
   const techStack = asList(hero.techStack)
@@ -424,7 +388,6 @@ export const renderHomeFallback = ({ settings = {}, projects = [], certificates 
   ${processSectionHtml()}
   ${standardsSectionHtml()}
   ${faqSectionHtml()}
-  ${commentsSectionHtml(comments)}
   ${contactSectionHtml(settings)}`
 
   return layout(settings, body)
@@ -708,14 +671,13 @@ export const renderPrivacyContent = ({ settings = {} } = {}) => {
       <p>The ${esc(siteName)} site at maceng.my.id is a personal portfolio. This policy explains what data is collected when you use the site and how that data is used.</p>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Processing basis and consent</h2>
-        <p>This site has no public account registration and does not process payment transactions. Data you submit through the contact form or comment field is processed with your consent when you submit it, to answer messages, display comments that pass moderation, and keep the site secure.</p>
-        <p>Technical data such as IP addresses and request information is processed to limit repeated requests, verify security, and prevent form and API abuse. If you do not want your data processed, do not submit the contact form or comments. You can still read every public page of the site without submitting personal data.</p>
+        <p>This site has no public account registration, no public forms, and does not process payment transactions. Personal data you send by email through the Hire Me or Contact link is processed to answer your message and keep the site secure.</p>
+        <p>Technical data such as IP addresses and request information is processed to limit repeated requests, verify security, and prevent API abuse. You can read every public page of the site without submitting personal data.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Data collected</h2>
         <ul class="list-disc space-y-2 pl-5">
-          <li>Data you submit through the contact form: name, email address, and message content.</li>
-          <li>Data you submit through the comment feature: name, comment content, and profile photo when available.</li>
+          <li>Email you send through the Hire Me or Contact link: your email address, name, and message content you include.</li>
           <li>Technical data such as IP addresses and request information used for rate limiting, security verification, and abuse prevention.</li>
           <li>Admin session tokens stored in browser localStorage only after login and used to access the dashboard.</li>
           <li>Public data caches such as site settings, project lists, and certificates stored in browser localStorage to speed up display.</li>
@@ -734,13 +696,12 @@ export const renderPrivacyContent = ({ settings = {} } = {}) => {
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Data security</h2>
-        <p>The site uses HTTPS, browser security headers, Turnstile verification, and rate limiting to protect the contact form, comments, and API. Data is accessed only by the site owner for moderation and operational purposes.</p>
+        <p>The site uses HTTPS, browser security headers, Turnstile verification, and rate limiting to protect the login, API, and site operations. Data is accessed only by the site owner for operational purposes.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">How data is used</h2>
         <ul class="list-disc space-y-2 pl-5">
-          <li>To answer messages you send through the contact form.</li>
-          <li>To display comments that have been moderated and approved.</li>
+          <li>To answer emails you send through the Hire Me or Contact link.</li>
           <li>To limit spam, repeated requests, and API abuse.</li>
           <li>To keep the site and admin dashboard secure.</li>
         </ul>
@@ -751,17 +712,13 @@ export const renderPrivacyContent = ({ settings = {} } = {}) => {
         <ul class="list-disc space-y-2 pl-5">
           <li>Cloudflare for hosting, the D1 database, R2 image storage, and Turnstile verification. Requests and Turnstile challenges are processed by Cloudflare.</li>
           <li>Cloudflare Web Analytics for aggregate traffic statistics without cookies.</li>
-          <li>FormSubmit to send contact form content to the destination email.</li>
-          <li>A Discord webhook as a notification fallback if the form email fails to deliver.</li>
         </ul>
         <p>Third-party services process data under their own privacy policies. I do not control data storage within those services.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Data retention</h2>
         <ul class="list-disc space-y-2 pl-5">
-          <li>Approved comments are stored in the site database while displayed and can be removed during moderation or at your request.</li>
-          <li>Comments that are rejected or marked as spam are not shown publicly and can be removed from the database.</li>
-          <li>Contact messages are sent to the destination email inbox and kept as long as needed to answer the inquiry or keep a communication record.</li>
+          <li>Emails sent through the Hire Me or Contact link are kept in the destination email inbox as long as needed to answer the inquiry or keep a communication record.</li>
           <li>Rate limit records contain request counters and reset times in the database. This data is used to limit repeated requests and is not used to profile users.</li>
           <li>Technical data in Cloudflare service logs is processed by Cloudflare under its privacy policy and retention terms.</li>
           <li>localStorage caches in your browser remain until you clear them or the browser removes them.</li>
@@ -769,8 +726,8 @@ export const renderPrivacyContent = ({ settings = {} } = {}) => {
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Access, correction, or deletion requests</h2>
-        <p>To request access, correction, or deletion of data you submitted, email <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a> with the subject Personal Data Request. Include the name or email address you used when sending a message or comment, plus the message content or comment link so the data can be found easily. I will review the request and respond through the same email address.</p>
-        <p>For comments already shown on public pages, you can request deletion through that email. Data stored in your browser can be cleared yourself through browser settings without contacting me.</p>
+        <p>To request access, correction, or deletion of data you submitted, email <a class="${linkClass}" href="mailto:${esc(email)}">${esc(email)}</a> with the subject Personal Data Request. Include the email address you used and the message details so the data can be found easily. I will review the request and respond through the same email address.</p>
+        <p>Data stored in your browser can be cleared yourself through browser settings without contacting me.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Privacy contact</h2>
@@ -820,18 +777,14 @@ export const renderTermsContent = ({ settings = {} } = {}) => {
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Permitted use</h2>
         <ul class="list-disc space-y-2 pl-5">
           <li>Viewing the portfolio, CV, and contact information for recruitment, collaboration, or project discussions.</li>
-          <li>Sending relevant messages or comments that do not violate the law.</li>
+          <li>Sending relevant emails about recruitment, collaboration, or project discussions that do not violate the law.</li>
           <li>Not engaging in spam, automated attacks, unauthorized load testing, or attempts to access admin areas without authorization.</li>
         </ul>
-        <p>You are responsible for the content of messages or comments you send through this site. Do not include other people's personal data without permission, and do not send misleading, threatening, or copyright-infringing content.</p>
+        <p>You are responsible for the content of emails you send through the Hire Me or Contact link. Do not include other people's personal data without permission, and do not send misleading, threatening, or copyright-infringing content.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Data and privacy</h2>
-        <p>Personal data handling is explained separately on the <a class="${linkClass}" href="/privacy-policy">Privacy Policy</a> page. By sending a message through the contact form or comment field, you understand that the submitted data is processed under that policy. Do not send confidential or sensitive information through the form because messages are forwarded to the destination email and may be stored in the inbox.</p>
-      </div>
-      <div class="space-y-3">
-        <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">Visitor comments</h2>
-        <p>Comments go through moderation before being displayed. I may edit or remove comments containing spam, harmful links, hate speech, or other people's personal data. Submitted comments are not published automatically.</p>
+        <p>Personal data handling is explained separately on the <a class="${linkClass}" href="/privacy-policy">Privacy Policy</a> page. By sending an email through the Hire Me or Contact link, you understand that the email is processed under that policy. Do not send confidential or sensitive information you do not want stored in an email inbox.</p>
       </div>
       <div class="space-y-3">
         <h2 class="font-display text-2xl font-bold tracking-tight2 text-ink">External links</h2>

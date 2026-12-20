@@ -414,7 +414,8 @@ describe('Worker Integration Suite', () => {
     assert.equal(homeRes.status, 200)
     const homeHtml = await homeRes.text()
     assert.match(homeHtml, /<h1[^>]*>Maceng, Front-End Web Developer<\/h1>/)
-    assert.match(homeHtml, /<form action="mailto:/)
+    assert.match(homeHtml, /href="mailto:[^"]+"[^>]*>Hire Me!<\/a>/)
+    assert.doesNotMatch(homeHtml, /<form action="mailto:/)
     assert.match(homeHtml, /"@type":"FAQPage"/)
     assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff')
     const csp = homeRes.headers.get('content-security-policy') || ''

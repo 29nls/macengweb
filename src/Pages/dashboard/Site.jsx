@@ -486,14 +486,14 @@ export default function Site() {
 
       <Panel
         title="Connect"
-        description="Contact form destination email and the four connect links."
+        description="Destination email for the Hire Me button and the four connect links."
         onSave={() => save("connect")}
         onReset={() => reset("connect")}
         saving={savingGroup === "connect"}
       >
         {groupFeedback("connect")}
         <InputField
-          label="Contact form email"
+          label="Contact email"
           value={connect.contactEmail}
           onChange={(e) => patch("connect", "contactEmail", e.target.value)}
           placeholder="name@example.com"

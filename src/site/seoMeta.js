@@ -53,7 +53,7 @@ export const FAQ_ITEMS = [
   {
     question: 'How can I contact Maceng?',
     answer:
-      'Send a message through the contact form on the home page or email the address listed in the Contact section and site footer.',
+      'Use the Hire Me! button in the Contact section on the home page, or email the address listed there and in the site footer.',
   },
   {
     question: 'Is the project source code available?',
@@ -296,7 +296,7 @@ export const getPageMeta = (page, { settings = {}, project = null } = {}) => {
     },
     privacy: {
       title: `Privacy Policy | ${siteName}`,
-      description: `Privacy policy for ${siteName}: data collected through the contact form, comments, and Turnstile, and how that data is used.`,
+      description: `Privacy policy for ${siteName}: how email contact, technical data, and site security are handled.`,
       canonical: `${SITE_URL}/privacy-policy`,
       image: DEFAULT_IMAGE,
       robots: 'index, follow',
@@ -309,7 +309,7 @@ export const getPageMeta = (page, { settings = {}, project = null } = {}) => {
     },
     terms: {
       title: `Terms of Service | ${siteName}`,
-      description: `Terms of service for the ${siteName} portfolio website, covering content, comments, external links, and liability limits.`,
+      description: `Terms of service for the ${siteName} portfolio website, covering content, contact, external links, and liability limits.`,
       canonical: `${SITE_URL}/terms-of-service`,
       image: DEFAULT_IMAGE,
       robots: 'index, follow',

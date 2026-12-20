@@ -2,7 +2,7 @@
 
 > Maceng is a Front-End Web Developer and Informatics Engineering student who builds web interfaces with React, Vite, Tailwind CSS, Hono, and Cloudflare Workers.
 
-Maceng builds landing pages, portfolios, single-page web applications, admin dashboards, and REST APIs on Cloudflare Workers with D1 and R2. This site is a personal portfolio containing a short profile, CV, projects, certificates, and a contact form.
+Maceng builds landing pages, portfolios, single-page web applications, admin dashboards, and REST APIs on Cloudflare Workers with D1 and R2. This site is a personal portfolio containing a short profile, CV, projects, certificates, and a Hire Me email link.
 
 ## Main pages
 
