@@ -153,7 +153,7 @@ const Home = () => {
             )}
           </div>
 
-          <div className="group relative w-full overflow-hidden rounded-panel border border-line bg-surface-deep">
+          <div className="relative w-full overflow-visible rounded-panel border border-line bg-surface-deep transition-transform duration-300 ease-craft hover:scale-[1.05] motion-reduce:!transform-none">
             <img
               src="/portfolio-cv-preview.webp"
               alt="Preview of the Maceng CV page"
@@ -162,7 +162,7 @@ const Home = () => {
               loading="eager"
               {...{ fetchpriority: "high" }}
               decoding="async"
-              className="h-auto w-full object-cover transition-transform duration-300 ease-craft group-hover:scale-[1.05] motion-reduce:!transform-none"
+              className="h-auto w-full object-cover"
             />
           </div>
         </div>

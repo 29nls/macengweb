@@ -377,8 +377,8 @@ export const renderHomeFallback = ({ settings = {}, projects = [], certificates 
           <a class="${secondaryAction}" href="/cv">View &amp; Download CV</a>
         </div>
       </div>
-      <div class="group relative w-full overflow-hidden rounded-panel border border-line bg-surface-deep">
-        <img src="/portfolio-cv-preview.webp" alt="Preview of the ${esc(siteName)} CV page" width="900" height="900" loading="eager" fetchpriority="high" decoding="async" class="h-auto w-full object-cover transition-transform duration-300 ease-craft group-hover:scale-[1.05] motion-reduce:!transform-none" />
+      <div class="relative w-full overflow-visible rounded-panel border border-line bg-surface-deep transition-transform duration-300 ease-craft hover:scale-[1.05] motion-reduce:!transform-none">
+        <img src="/portfolio-cv-preview.webp" alt="Preview of the ${esc(siteName)} CV page" width="900" height="900" loading="eager" fetchpriority="high" decoding="async" class="h-auto w-full object-cover" />
       </div>
     </div>
   </section>
